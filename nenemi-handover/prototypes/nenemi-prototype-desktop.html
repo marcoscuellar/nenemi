@@ -2230,7 +2230,7 @@
      Replaces the dark v5. No photo, no illustration, no gradient. */
   @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  #pane-home, .second-home {
+  #pane-home, .second-home, #pane-rooms {
     --pf-canvas: #F3F3F3; --pf-card: #FFFFFF; --pf-ink: #0F2A1D; --pf-muted: #66717A; --pf-line: rgba(15,42,29,.08); --pf-surface: #F7F8F7;
     --pf-forest: #0F2A1D; --pf-on-forest: #FFFFFF; --pf-on-forest-muted: #C5D3CB;
     --pf-terra: #C36238; --pf-terra-strong: #B85530; --pf-sage: #7B9E87; --pf-sage-tint: #DDE2DB; --pf-sage-ink: #2F5A44; --pf-stone: #F3F1EC;
@@ -2574,6 +2574,65 @@
     /* every other screen leaves room for the bar (the old tab bar's clearances were larger) */
   }
   @media (prefers-reduced-motion: no-preference) { .nx-tab { transition: color .15s ease; } }
+  /* ===== The Rooms list v7 (Nov 2026): Porch language, scoped to #pane-rooms. Lead card + quiet rows; nothing else changes. ===== */
+  #pane-rooms { background: var(--pf-canvas); color: var(--pf-ink); font-family: var(--font-body); padding-bottom: calc(var(--navh, 64px) + 48px); }
+  #pane-rooms .hub-header, #pane-rooms .rl-lead-wrap, #pane-rooms .loose-shelf, #pane-rooms .room-grid { max-width: 596px; margin-left: auto; margin-right: auto; width: 100%; }
+  #pane-rooms .rl-lead-wrap { margin-top: 24px; } #pane-rooms .rl-lead-wrap:empty { display: none; }
+  #pane-rooms .hub-header { padding: 4px 0 0; }
+  #pane-rooms .kicker { font: 600 12px/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--pf-ink); margin: 0; padding-bottom: 12px; position: relative; }
+  #pane-rooms .kicker::after { content: ''; position: absolute; left: 0; bottom: 0; width: 36px; height: 2px; border-radius: 2px; background: var(--pf-terra); }
+  #pane-rooms .hub-title { font: 700 38px/1.1 var(--font-body); letter-spacing: -.02em; text-transform: none; color: var(--pf-ink); margin: 22px 0 0; }
+  #pane-rooms .hub-sub { font: 400 16px/1.4 var(--font-body); letter-spacing: 0; color: var(--pf-muted); margin: 8px 0 0; }
+  #pane-rooms.rl-has-lead .hub-sub { display: none; } /* the lead card says it */
+  #pane-rooms .room-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; padding: 0; border: 0; overflow: visible; }
+  /* the lead card */
+  #pane-rooms .rl-lead { background: var(--pf-card); border-radius: 24px; box-shadow: var(--pf-shadow-float); padding: 20px 20px 18px; }
+  #pane-rooms .rl-lead-label { font: 600 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-sage-ink); }
+  #pane-rooms .rl-lead-top { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  #pane-rooms .rl-lead-id { min-width: 0; }
+  #pane-rooms .rl-lead-name { font: 700 24px/1.2 var(--font-body); letter-spacing: -.015em; color: var(--pf-ink); overflow-wrap: anywhere; }
+  #pane-rooms .rl-meta { font: 400 14px/1.3 var(--font-body); color: var(--pf-muted); margin-top: 2px; }
+  #pane-rooms .rl-k { display: block; font: 600 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); margin-bottom: 6px; }
+  #pane-rooms .rl-note, #pane-rooms .rl-next { margin-top: 16px; font: 400 16px/1.45 var(--font-body); color: var(--pf-ink); overflow-wrap: anywhere; }
+  #pane-rooms .rl-note { font-style: italic; }
+  #pane-rooms .rl-next { font-style: normal; font-weight: 600; }
+  #pane-rooms .rl-open { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 20px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--pf-terra-strong); color: #FFFFFF; font: 600 16px/1.2 var(--font-body); cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+  #pane-rooms .rl-open:hover { background: #A9492A; }
+  /* the mark: the room's own colour dot or initial */
+  #pane-rooms .rl-mark { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pf-sage-tint); color: var(--pf-sage-ink); font: 700 18px/1 var(--font-body); }
+  #pane-rooms .rl-mark[style*="--rc"] { background: color-mix(in srgb, var(--rc) 22%, #FFFFFF); color: var(--pf-ink); }
+  #pane-rooms .rl-lead .rl-mark { width: 48px; height: 48px; font-size: 20px; }
+  /* the other rooms: quiet rows */
+  #pane-rooms .room-card.rl-row, #pane-rooms .room-card.rl-new { display: flex; flex-direction: row; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px 10px 12px; background: var(--pf-card); border: 0; border-radius: 18px; box-shadow: var(--pf-shadow-card); cursor: pointer; }
+  #pane-rooms .room-card.rl-row:hover, #pane-rooms .room-card.rl-new:hover { background: #FAFAFA; border: 0; }
+  #pane-rooms .rc-body { gap: 2px; }
+  #pane-rooms .rc-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #pane-rooms .rc-name { font: 600 16px/1.3 var(--font-body); letter-spacing: 0; color: var(--pf-ink); overflow-wrap: anywhere; }
+  #pane-rooms .rl-open-n { font: 500 12px/1 var(--font-body); color: var(--pf-sage-ink); background: var(--pf-sage-tint); border-radius: 999px; padding: 4px 8px; }
+  #pane-rooms .rc-oneliner { font: 400 14px/1.35 var(--font-body); color: var(--pf-muted); overflow-wrap: anywhere; }
+  #pane-rooms .rc-quiet { font: 400 13px/1.35 var(--font-body); color: var(--pf-muted); margin: 0; }
+  #pane-rooms .rc-chev { color: var(--pf-muted); }
+  #pane-rooms .rl-plus { background: transparent; border: 1.5px dashed #C9D0CB; color: var(--pf-muted); }
+  #pane-rooms .room-card.rl-new { background: transparent; box-shadow: none; border: 0; }
+  #pane-rooms .room-card.rl-new .rc-name { color: var(--pf-muted); font-weight: 500; }
+  #pane-rooms .room-card.rl-new:hover { background: rgba(255,255,255,.6); }
+  /* the free-plan note: one quiet line, same limits and the same paywall link */
+  #pane-rooms .new-room-card.limit { background: transparent; border: 0; box-shadow: none; padding: 6px 4px 0; margin: 6px 0 0; max-width: none; min-height: 0; font: 400 14px/1.5 var(--font-body); color: var(--pf-muted); text-align: left; }
+  #pane-rooms .new-room-card.limit b { color: var(--pf-ink); font-weight: 600; }
+  #pane-rooms .new-room-card.limit .mini-btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; padding: 0; background: none; border: 0; box-shadow: none; color: var(--pf-forest); font: 600 14px/1 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  /* loose shelf, archived: same content, quieter type */
+  #pane-rooms .loose-shelf { margin-top: 20px; padding-left: 0; padding-right: 0; } /* aligned with the cards above and below */
+  #pane-rooms .loose-label, #pane-rooms .toggle-row { font: 600 12px/1.3 var(--font-body); letter-spacing: .08em; color: var(--pf-muted); text-transform: uppercase; }
+  #pane-rooms .loose-chip { background: var(--pf-card); border: 0; border-radius: 16px; box-shadow: var(--pf-shadow-card); }
+  #pane-rooms .loose-chip .lb { min-height: 44px; display: inline-flex; align-items: center; }
+  #pane-rooms .toggle-row, #pane-rooms .archived-row { min-height: 44px; display: flex; align-items: center; }
+  #pane-rooms .archived-restore { min-height: 44px; display: inline-flex; align-items: center; color: var(--pf-forest); text-decoration: underline; text-underline-offset: 3px; }
+  #pane-rooms :focus-visible { outline: 2px solid var(--pf-forest); outline-offset: 2px; }
+  #pane-rooms svg { stroke-width: 1.8; }
+  @media (prefers-reduced-motion: no-preference) { #pane-rooms .rl-open, #pane-rooms .room-card.rl-row { transition: background-color .15s ease, transform .15s ease; } #pane-rooms .rl-open:active, #pane-rooms .room-card.rl-row:active { transform: scale(.985); } }
+  @media (prefers-reduced-motion: reduce) { #pane-rooms, #pane-rooms * { transition: none !important; animation: none !important; } #pane-rooms .rl-open:active, #pane-rooms .room-card.rl-row:active { transform: none !important; } }
+  @media (max-width: 359px) { #pane-rooms { padding-left: 12px; padding-right: 12px; } #pane-rooms .hub-title { font-size: 32px; } #pane-rooms .rl-lead { padding: 16px; border-radius: 20px; } }
+  @media (min-width: 900px) { #pane-rooms .hub-header, #pane-rooms .rl-lead-wrap, #pane-rooms .loose-shelf, #pane-rooms .room-grid { max-width: 640px; } }
 </style>
 </head>
 <body>
@@ -3122,6 +3181,7 @@
         <div class="sync-badge" id="syncBadge" onclick="changeSync()" title="Click to change your sync code">Saved on this device</div>
       </div>
       <div class="hub-section-row"><h2>All rooms</h2><span class="mono" id="roomCount">0 rooms · ordered by recency</span></div>
+      <div class="rl-lead-wrap" id="roomLead"></div>
       <div class="loose-shelf" id="looseShelf"></div>
       <div class="room-grid" id="roomList"></div>
     </div>
@@ -3667,6 +3727,21 @@
     loose.unshift({ text, source, ts: Date.now() }); save(); renderLoose();
     btn.parentElement.outerHTML = `<div class="bubble dos confirm">Holding it loose. It's on the Rooms page whenever you want it.</div>`;
   }
+  // Rooms list v7 (Nov 2026): a lead card for the room visited most recently (only with real visit history), quieter rows for the rest.
+  function rlMark(r) {
+    const g = r.icon && !r.icon.startsWith('i:') ? r.icon : (firstGlyph(r.name) || '·');
+    return `<span class="rl-mark"${roomStyleAttr(r)} aria-hidden="true">${escapeHtml(String(g).toUpperCase())}</span>`;
+  }
+  function rlNote(r) {
+    const e = (r.log || []).find(x => x && x.text && (x.source === 'typed' || x.source === 'voice') && !/^(Finished|Reopened|Opened an email|Left it here|Sat with)\b/.test(x.text));
+    if (!e) return '';
+    const t = String(e.text); return t.length > 140 ? t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : t;
+  }
+  function rlVisited(r) {
+    const h = (Date.now() - r.lastVisited) / 3600e3;
+    if (h < 1) return 'Visited just now'; if (h < 24) return 'Visited earlier today';
+    const d = Math.round(h / 24); return d === 1 ? 'Visited yesterday' : `Visited ${d} days ago`;
+  }
   function renderRoomList() {
     renderLoose();
     const active = rooms.filter(r => !r.archived);
@@ -3674,33 +3749,45 @@
     const countEl = document.getElementById('roomCount');
     if (countEl) countEl.textContent = `${active.length} ${active.length === 1 ? 'room' : 'rooms'} · ordered by recency`;
     const el = document.getElementById('roomList');
-    el.innerHTML = active.slice().sort(roomOrder).map((r, i) => {
+    const lead = active.filter(r => r.lastVisited > 0).sort((a, b) => b.lastVisited - a.lastVisited)[0] || null; // no visit history, no lead card, nothing invented
+    const pane = document.getElementById('pane-rooms'); if (pane) pane.classList.toggle('rl-has-lead', !!lead);
+    let leadHtml = '';
+    if (lead) {
+      const next = lead.loops.find(l => !l.resolved), note = rlNote(lead);
+      leadHtml = `
+      <section class="rl-lead" aria-labelledby="rlLeadH">
+        <div class="rl-lead-label" id="rlLeadH">Pick up where you left off</div>
+        <div class="rl-lead-top">${rlMark(lead)}<div class="rl-lead-id"><div class="rl-lead-name">${escapeHtml(lead.name)}</div><div class="rl-meta">${rlVisited(lead)}</div></div></div>
+        ${note ? `<div class="rl-note"><span class="rl-k">Last note</span>“${escapeHtml(note)}”</div>` : ''}
+        ${next ? `<div class="rl-next"><span class="rl-k">Next step</span>${escapeHtml(next.text)}</div>` : ''}
+        <button type="button" class="rl-open" onclick="openRoom('${lead.id}')">Open ${escapeHtml(lead.name)}</button>
+      </section>`;
+    }
+    const rest = active.filter(r => r !== lead).sort(roomOrder);
+    const leadEl = document.getElementById('roomLead'); if (leadEl) leadEl.innerHTML = leadHtml;
+    el.innerHTML = rest.map((r, i) => {
       const nextLoop = r.loops.find(l => !l.resolved);
       const openCount = r.loops.filter(l => !l.resolved).length;
-      const status = openCount > 0 ? `${openCount} to pick up` : 'resting';
       const quietDays = daysQuiet(r);
       const isDormant = openCount > 0 && quietDays >= 3;
-      const quiet = isDormant ? `<div class="room-quiet">Quiet for ${quietDays} days. Easy re-entry — it's all still here.</div>` : '';
-      const next = nextLoop ? `<div class="room-next">${escapeHtml(nextLoop.text)}</div>` : '';
-      const resume = i === 0 && openCount > 0 ? `<div class="room-resume-kicker">Where you left off · ${escapeHtml(awayLine(r))}</div>` : '';
+      const sub = nextLoop ? nextLoop.text : (r.one_liner || '');
       return `
-      <div class="room-card${isDormant ? ' card-dormant' : ''}${resume ? ' card-resume' : ''}" onclick="openRoom('${r.id}')"${roomStyleAttr(r)}>
-        <div class="rc-icon">${roomIconHtml(r)}</div>
+      <div class="room-card rl-row${isDormant ? ' card-dormant' : ''}" role="button" tabindex="0" onclick="openRoom('${r.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoom('${r.id}')}"${roomStyleAttr(r)}>
+        ${rlMark(r)}
         <div class="rc-body">
-          <div class="rc-name-row"><span class="rc-name">${escapeHtml(r.name)}</span>${openCount > 0 ? `<span class="rc-dot" title="${status}"></span>` : ''}</div>
-          <div class="rc-oneliner">${escapeHtml(r.one_liner)}</div>
-          ${isDormant ? `<div class="rc-quiet">Quiet for ${quietDays} days — it's all still here.</div>` : ''}
+          <div class="rc-name-row"><span class="rc-name">${escapeHtml(r.name)}</span>${openCount > 0 ? `<span class="rl-open-n">${openCount} open</span>` : ''}</div>
+          <div class="rc-oneliner">${escapeHtml(sub)}</div>
+          ${isDormant ? `<div class="rc-quiet">Last visited ${quietDays} days ago. It's all still here.</div>` : ''}
         </div>
-        <svg class="rc-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        <svg class="rc-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </div>`;
     }).join('') + (canAddRoom() ? `
-      <div class="room-card new-room-card" onclick="go('home')">
-        <div class="rc-icon nr"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 2.5v11M2.5 8h11" stroke-linecap="round"/></svg></div>
+      <div class="room-card new-room-card rl-new" role="button" tabindex="0" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}">
+        <span class="rl-mark rl-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v11M2.5 8h11" stroke-linecap="round"/></svg></span>
         <div class="rc-body"><div class="rc-name">New room</div><div class="rc-oneliner">Create a space for what's next</div></div>
-        <svg class="rc-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>` : `
       <div class="new-room-card limit">
-        <div>That's your <b>${auth.roomLimit} free rooms</b>. ${fullAccessLine()}<br>The calendar is always free.${auth.billing ? `<br><span class="mini-btn" onclick="event.stopPropagation(); openFullAccess()">Open full access</span>` : ''}</div>
+        <div>That's your <b>${auth.roomLimit} free rooms</b>. ${fullAccessLine()}<br>The calendar is always free.${auth.billing ? `<br><span class="mini-btn" role="button" tabindex="0" onclick="event.stopPropagation(); openFullAccess()">Open full access</span>` : ''}</div>
       </div>`) + (archived.length ? `
       <div class="toggle-row${showArchived ? ' open' : ''}" onclick="toggleArchived()">
         <span>${archived.length} archived</span>

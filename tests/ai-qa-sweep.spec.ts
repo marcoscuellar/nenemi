@@ -112,7 +112,7 @@ async function colorAudit(page: Page, rootSel = 'body'): Promise<Violation[]> {
     const ownText = (el: Element) => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
     // the Porch v7 palette (forest, terracotta, sage ink): allowed by exact value, and only on the Porch and Second Home
     const PORCH_PALETTE = new Set(['15,42,29', '22,58,42', '195,98,56', '184,85,48', '169,73,42', '123,158,135', '47,90,68']);
-    const inPorch = (el: Element) => !!el.closest('#pane-home, #secondHome, #nxNav');
+    const inPorch = (el: Element) => !!el.closest('#pane-home, #secondHome, #nxNav, #pane-rooms');
     const els = [root, ...root.querySelectorAll('*')];
     for (const el of els) {
       if (!visible(el) || allowed(el)) continue;
@@ -536,6 +536,7 @@ test('Planner cues: walk-in, intention, pace', async ({ context, page }, info) =
       { text: 'Laundry', dest: 'today', start: null, end: null, room_id: null, walk_in: null } ] }),
     plan: body => { plans.push(body); return { items: [], day_start: null, pace: null, intention: null, heard_but_left_out: [], reply: '' }; },
   });
+  await page.clock.setFixedTime(new Date('2026-06-10T10:00:00')); // midday, so this test never depends on when the suite runs
   await asReturning(context);
   const errors = watchConsole(page);
   await page.goto(ORIGIN + '/', { waitUntil: 'domcontentloaded' });
@@ -640,5 +641,23 @@ test('Demo: sample space, no sync, make it yours', async ({ context, page }, inf
   expect(await page.evaluate('rooms.some(r => r.sample)')).toBe(false);
   const ok = errors.length === 0;
   record(info, { view: 'Demo: sample space, no sync, make it yours', consoleErrors: errors.length, tokenAudit: '—', status: ok ? 'PASS' : 'FAIL' });
+  expect(errors, 'console errors').toEqual([]);
+});
+
+// The late-night rule is intentional product behaviour (planDay builds tomorrow from 23:00 local): covered on purpose, at a fixed 23:30.
+test('Planner late at night: from 23:00 the plan and a spoken pace land on tomorrow', async ({ context, page }, info) => {
+  const plans: any[] = [];
+  await serve(context, { plan: body => { plans.push(body); return { items: [], day_start: null, pace: null, intention: null, heard_but_left_out: [], reply: '' }; } });
+  await page.clock.setFixedTime(new Date('2026-06-10T23:30:00'));
+  await asReturning(context);
+  const errors = watchConsole(page);
+  await page.goto(ORIGIN + '/', { waitUntil: 'domcontentloaded' });
+  await pastSplash(page);
+  const before = await page.evaluate('dayPace(today)');
+  await page.evaluate("planDay('deep work day, finish the slides')");
+  await page.waitForTimeout(800);
+  expect(await page.evaluate('dayPace(new Date(2026, 5, 11))'), 'said out loud at 23:30, it is tomorrow\'s pace').toBe('deep');
+  expect(await page.evaluate('dayPace(today)'), 'today is left as it was').toBe(before);
+  record(info, { view: 'Planner late at night: builds tomorrow', consoleErrors: errors.length, tokenAudit: '—', status: errors.length === 0 ? 'PASS' : 'FAIL' });
   expect(errors, 'console errors').toEqual([]);
 });
