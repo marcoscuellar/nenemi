@@ -1,6 +1,7 @@
 // NENEMI account deletion — Apple requires it in any app that lets people make an account.
 //
 // DELETE /api/account   headers: Authorization: Bearer <clerk token>
+//   optional: ?device=<sync code> (or the x-nenemi-sync header) so what this device held before signing in goes too
 //   -> { ok: true } once everything is gone:
 //      1. any Stripe subscription is cancelled, so nobody keeps paying for an account that no longer exists
 //      2. every uploaded file (Blob, under the user's own prefix)
@@ -10,18 +11,9 @@
 // The page clears its own browser copy and signs out after this answers.
 
 import Stripe from 'stripe';
-import { list, del } from '@vercel/blob';
-import { neon } from '@neondatabase/serverless';
-import { getIdentity, deleteUser } from '../lib/auth.js';
+import { getIdentity, deleteUser, readSyncCode } from '../lib/auth.js';
+import { lookupCode, purgeState } from '../lib/codes.js';
 
-const DB_URL =
-  process.env.DATABASE_URL ||
-  process.env.POSTGRES_URL ||
-  process.env.STORAGE_URL ||
-  process.env.NEON_DATABASE_URL ||
-  process.env.DATABASE_URL_UNPOOLED ||
-  '';
-const BLOB = process.env.BLOB_READ_WRITE_TOKEN || '';
 const STRIPE = process.env.STRIPE_SECRET_KEY || '';
 
 async function cancelStripe(customerId) {
@@ -33,22 +25,11 @@ async function cancelStripe(customerId) {
   }
 }
 
-async function deleteFiles(key) {
-  if (!BLOB) return;
-  // same prefix api/upload.js writes under
-  const prefix = String(key).replace(/[^a-zA-Z0-9_-]/g, '_') + '/';
-  let cursor;
-  do {
-    const page = await list({ prefix, cursor, limit: 1000, token: BLOB });
-    if (page.blobs.length) await del(page.blobs.map(b => b.url), { token: BLOB });
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-}
-
-async function deleteRooms(key) {
-  if (!DB_URL) return;
-  const sql = neon(DB_URL);
-  await sql`delete from nenemi_state where device_id = ${key}`;
+// What a sync code opens, if anything: a strong code resolves through its registration; an older code is its own key.
+async function keyForSyncCode(req) {
+  const sync = readSyncCode(req); if (!sync) return null;
+  if (sync.strong) { try { const k = await lookupCode(sync.strong); if (k) return k; } catch (e) { return null; } }
+  return sync.code;
 }
 
 export default async function handler(req, res) {
@@ -62,8 +43,9 @@ export default async function handler(req, res) {
 
   try {
     await cancelStripe(who.meta?.stripeCustomerId);
-    await deleteFiles(who.key);
-    await deleteRooms(who.key);
+    await purgeState(who.key);
+    const deviceKey = await keyForSyncCode(req); // rows and files saved under this device's sync code before it signed in
+    if (deviceKey && deviceKey !== who.key) await purgeState(deviceKey);
     await deleteUser(who.userId);
     console.log('nenemi account deleted', who.userId);
     return res.status(200).json({ ok: true });

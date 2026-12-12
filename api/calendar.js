@@ -12,6 +12,7 @@
 import { neon } from '@neondatabase/serverless';
 import { randomBytes } from 'node:crypto';
 import { getIdentity } from '../lib/auth.js';
+import { fail, guardDevice, guardNewRow } from '../lib/limits.js';
 import { buildIcs, dayKeyDaysAgo } from '../lib/ics.js';
 
 const URL =
@@ -62,7 +63,9 @@ export default async function handler(req, res) {
     if (req.method === 'POST') {
       const who = await getIdentity(req);
       if (!who) return res.status(400).json({ error: 'missing sign-in or sync code' });
-      if (who.error) return res.status(who.status).json({ error: who.error });
+      if (who.error) return fail(req, res, who);
+      if (!await guardDevice(req, res, who)) return;
+      if (!await guardNewRow(req, res, who)) return;
       const fresh = randomBytes(16).toString('hex');
       const rotate = String(req.query?.rotate || '') === '1';
       const rows = rotate

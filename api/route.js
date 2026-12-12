@@ -42,6 +42,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { getIdentity } from '../lib/auth.js';
+import { fail, guardDevice, guardQuota } from '../lib/limits.js';
 import { sourceVocabulary, isGrounded, calm } from '../lib/grounding.js';
 import { cleanCue, CUE_RULES } from '../lib/cues.js';
 
@@ -214,7 +215,9 @@ export default async function handler(req, res) {
 
   const who = await getIdentity(req);
   if (!who) return res.status(400).json({ error: 'missing sign-in or sync code' });
-  if (who.error) return res.status(who.status).json({ error: who.error });
+  if (who.error) return fail(req, res, who);
+  if (!await guardDevice(req, res, who)) return;
+  if (!await guardQuota(req, res, who)) return; // Claude is paid for: signed-out callers have a daily budget
 
   const body = req.body || {};
   const MODES = ['end_of_day_recap', 'wrap_up', 'shrink_move', 'room_update', 'porch'];

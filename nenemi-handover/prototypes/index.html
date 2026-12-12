@@ -3,14 +3,21 @@
 <head>
 <script>
   // Arriving from www with saved data in the link: keep it here (never overwrites what this address already holds).
+  // The fragment is cleared first, only these known keys are read, and a sync code must look like a sync code.
   (function () {
     if (location.hash.indexOf('#handoff=') !== 0) return;
-    try {
-      const b = atob(location.hash.slice(9).replace(/-/g, '+').replace(/_/g, '/'));
-      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
-      Object.keys(o).forEach(k => { if (/^nenemi\./.test(k) && localStorage.getItem(k) == null) localStorage.setItem(k, o[k]); });
-    } catch (e) {}
+    const raw = location.hash.slice(9);
     history.replaceState(null, '', location.pathname + location.search);
+    try {
+      const b = atob(raw.replace(/-/g, '+').replace(/_/g, '/'));
+      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+      ['nenemi.v1', 'nenemi.sync', 'nenemi.sync.reg', 'nenemi.seen', 'nenemi.onboarded', 'nenemi.lastRoom'].forEach(k => {
+        const v = o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null;
+        if (typeof v !== 'string' || localStorage.getItem(k) != null) return;
+        if (k === 'nenemi.sync' && !/^[A-Za-z0-9_-]{4,64}$/.test(v)) return;
+        localStorage.setItem(k, v);
+      });
+    } catch (e) {}
   })();
 </script>
 
@@ -6133,11 +6140,34 @@
 
   // ---------- sync (Vercel function + Neon at /api/state; falls back to this device only) ----------
   // The sync code is the key. Type the same code on another device and both share one brain.
-  const SYNC_KEY = 'nenemi.sync';
-  const SYNC_WORDS = ['sage','river','moss','cedar','lark','ember','quiet','north','amber','fern','stone','willow','harbor','meadow'];
+  const SYNC_KEY = 'nenemi.sync', SYNC_REG = 'nenemi.sync.reg';
   let syncTimer = null, syncOn = false;
-  function newSyncCode() { const w = () => SYNC_WORDS[Math.floor(Math.random() * SYNC_WORDS.length)]; return `${w()}-${w()}-${Math.floor(1000 + Math.random() * 9000)}`; }
-  function syncCode() { try { let c = localStorage.getItem(SYNC_KEY); if (!c) { c = newSyncCode(); localStorage.setItem(SYNC_KEY, c); } return c; } catch (e) { return 'local-only'; } }
+  // A strong code is 20 Crockford base32 characters from crypto.getRandomValues (never Math.random). It is registered once with /api/code,
+  // before the first signed-out call, and travels only in the x-nenemi-sync header, never in a URL. Older plain codes keep working as they are.
+  const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function newSyncCode() { const b = new Uint8Array(20); crypto.getRandomValues(b); return Array.from(b, x => B32[x & 31]).join(''); }
+  function strongForm(t) { const c = String(t == null ? '' : t).toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1'); return /^[0-9A-HJKMNP-TV-Z]{20}$/.test(c) ? c : null; }
+  function showCode(c) { const f = strongForm(c); return f && f === String(c).toUpperCase().replace(/[\s-]/g, '') ? f.match(/.{5}/g).join('-') : c; } // 5-character groups, for reading and typing
+  function syncCode() {
+    try {
+      let c = localStorage.getItem(SYNC_KEY);
+      if (!c) { c = newSyncCode(); localStorage.setItem(SYNC_KEY, c); localStorage.setItem(SYNC_REG, 'pending'); }
+      return c;
+    } catch (e) { return 'local-only'; }
+  }
+  // Registered before the first call. A request that is interrupted leaves it pending, and the next call tries again. Plain codes need nothing.
+  let regPromise = null;
+  async function ensureRegistered() {
+    if (auth.signedIn) return true;
+    const c = syncCode(), canon = strongForm(c); if (!canon) return true;
+    let state = null; try { state = localStorage.getItem(SYNC_REG); } catch (e) {}
+    if (state === 'ok') return true;
+    if (!regPromise) regPromise = (async () => {
+      try { const r = await fetch('/api/code', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: canon }) }); if (r.ok) { try { localStorage.setItem(SYNC_REG, 'ok'); } catch (e) {} return true; } } catch (e) {}
+      return false;
+    })().finally(() => { regPromise = null; });
+    return regPromise;
+  }
   // ---------- account (Clerk) — only wakes up when the server has a publishable key ----------
   // inside the iPhone app (Capacitor shell) nothing is sold: Apple requires in-app purchase for that, so the web paywall stays on the web.
   const IN_APP_SHELL = (() => { try { const C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } })();
@@ -6146,10 +6176,11 @@
   const auth = { pk: null, signedIn: false, plan: 'free', roomLimit: 2, fileLimit: 5, ready: false, smart: false, billing: false, price: 10.99, priceAnnual: 59.99, planSource: null, planUntil: null, trialEnd: null };
   function ownRooms() { return rooms.filter(r => !r.demo && !r.archived).length; }
   function canAddRoom() { return auth.roomLimit == null || ownRooms() < auth.roomLimit; }
-  function apiUrl() { return auth.signedIn ? '/api/state' : `/api/state?device=${encodeURIComponent(syncCode())}`; }
+  function apiUrl() { return '/api/state'; } // who is asking travels in headers, never in the address
   async function authHeaders(extra) {
     const h = Object.assign({}, extra || {});
     if (auth.signedIn && window.Clerk && Clerk.session) { try { const t = await Clerk.session.getToken(); if (t) h['Authorization'] = 'Bearer ' + t; } catch (e) {} }
+    else if (!auth.signedIn) { await ensureRegistered(); h['x-nenemi-sync'] = syncCode(); }
     return h;
   }
   function loadScript(src, attrs) {
@@ -6229,7 +6260,8 @@
       `<div class="mi" onclick="window.open('/privacy.html', '_blank'); toggleAcctMenu()">Privacy and terms</div>`,
       `<div class="mi" onclick="exportRooms(); toggleAcctMenu()">Export my data<span class="k">json</span></div>`,
       IN_APP_SHELL ? '' : `<div class="mi" onclick="window.open('${APP_STORE_URL}', '_blank'); toggleAcctMenu()">Find Nenemi in the App Store</div>`,
-      auth.signedIn ? '' : `<div class="mi" onclick="changeSync(); toggleAcctMenu()">Sync code<span class="k">${escapeHtml(syncCode())}</span></div>`,
+      auth.signedIn ? '' : `<div class="mi" onclick="changeSync(); toggleAcctMenu()">Sync code<span class="k">${escapeHtml(showCode(syncCode()))}</span></div>`,
+      auth.signedIn ? '' : `<div class="mi" onclick="toggleAcctMenu(); deleteSyncData()">Delete the data saved on this code</div>`,
       IAP && auth.signedIn ? `<div class="mi" onclick="toggleAcctMenu(); menuRestore()">Restore purchases</div>` : '',
     ];
     let items;
@@ -6252,7 +6284,8 @@
     const appleNote = auth.planSource === 'apple' ? '\n\nAn Apple subscription keeps billing until it’s canceled in Settings, Apple ID, Subscriptions. Deleting the account doesn’t cancel it.' : '';
     if (!confirm('Delete your account and everything in it?\n\nRooms, notes, and files go for good. This can’t be undone.' + appleNote)) return;
     try {
-      const r = await fetch('/api/account', { method: 'DELETE', headers: await authHeaders() });
+      const code = (() => { try { return localStorage.getItem(SYNC_KEY); } catch (e) { return null; } })();
+      const r = await fetch('/api/account', { method: 'DELETE', headers: Object.assign(await authHeaders(), code ? { 'x-nenemi-sync': code } : {}) });
       if (!r.ok) throw new Error(r.status);
     } catch (e) { alert('That didn’t go through. Nothing was deleted.\n\nIf it keeps happening, marcos@ollinos.com can do it by hand.'); return; }
     try { Object.keys(localStorage).filter(k => k.startsWith('nenemi')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
@@ -6299,7 +6332,7 @@
   }
   // the subscription link: one key per person, separate from the sync code
   async function fetchFeedToken(rotate) {
-    const r = await fetch(apiUrl().replace('/api/state', '/api/calendar') + (rotate ? (auth.signedIn ? '?rotate=1' : '&rotate=1') : ''), { method: 'POST', headers: await authHeaders() });
+    const r = await fetch('/api/calendar' + (rotate ? '?rotate=1' : ''), { method: 'POST', headers: await authHeaders() });
     if (!r.ok) throw new Error('calendar ' + r.status);
     return (await r.json()).token;
   }
@@ -6336,7 +6369,7 @@
     el.classList.toggle('on', syncOn);
     if (auth.signedIn) { el.textContent = syncOn ? `Signed in · synced everywhere` : 'Signed in · saving on this device until we reconnect'; el.onclick = null; el.title = ''; renderAccount(); return; }
     el.onclick = changeSync; el.title = 'Click to change your sync code';
-    el.textContent = syncOn ? `Synced · code ${syncCode()} · use it on your phone` : 'Saved on this device only · click to sync';
+    el.textContent = syncOn ? `Synced · code ${showCode(syncCode())} · use it on your phone` : 'Saved on this device only · click to sync';
     renderAccount();
   }
   function applyPlan(j) {
@@ -6485,19 +6518,39 @@
       if (auth.signedIn && accountOwn === 0) {
         // nothing of yours under this account yet: bring over whatever this device's sync code holds
         let code = null; try { code = localStorage.getItem(SYNC_KEY); } catch (e) {}
-        if (code) { try { const r2 = await fetch(`/api/state?device=${encodeURIComponent(code)}`); const j2 = r2.ok ? await r2.json() : null; const codeOwn = j2 && j2.data && Array.isArray(j2.data.rooms) ? j2.data.rooms.filter(r => !r.demo).length : 0; if (codeOwn > 0) { applyState(j2.data); local = j2.data; pushState(); return; } } catch (e) {} }
+        if (code) { try { const r2 = await fetch('/api/state', { headers: { 'x-nenemi-sync': code } }); const j2 = r2.ok ? await r2.json() : null; const codeOwn = j2 && j2.data && Array.isArray(j2.data.rooms) ? j2.data.rooms.filter(r => !r.demo).length : 0; if (codeOwn > 0) { applyState(j2.data); local = j2.data; pushState(); return; } } catch (e) {} }
       }
       if (j.data && (force || !local || (j.data.savedAt || 0) > (local.savedAt || 0))) applyState(j.data);
       else if (local) pushState();
     } catch (e) { syncOn = false; }
     renderSyncBadge();
   }
-  function changeSync() {
-    const c = prompt('Your sync code. Type the same code on your phone or another laptop to share your rooms.\n\nAnyone with the code can see your rooms, so treat it like a password.', syncCode());
+  // Erasing what is stored under this device's code (signed-out people only; signed-in accounts are deleted from the account menu).
+  // Two deliberate confirmations, then the row, its files and the code itself are gone. What is on this device stays.
+  async function deleteSyncData() {
+    if (auth.signedIn) return;
+    if (!confirm('Delete everything saved under this sync code on the server?\n\nYour rooms stay on this device. Other devices using the code lose them. This can\u2019t be undone.')) return;
+    if (!confirm('Really delete it? This is the last step.')) return;
+    let ok = false;
+    try { const r = await fetch('/api/state', { method: 'DELETE', headers: { 'content-type': 'application/json', 'x-nenemi-sync': syncCode(), 'x-nenemi-confirm': 'delete-my-data' }, body: JSON.stringify({ confirm: 'delete my data' }) }); ok = r.ok; } catch (e) {}
+    if (!ok) { alert('That didn\u2019t go through. Nothing was deleted.'); return; }
+    try { localStorage.removeItem(SYNC_KEY); localStorage.removeItem(SYNC_REG); } catch (e) {} // a new code is made the next time one is needed
+    syncOn = false; renderSyncBadge(); alert('Deleted. This device keeps its own copy, and starts a fresh sync code.');
+  }
+  async function changeSync() {
+    const c = prompt('Your sync code. Type the same code on your phone or another laptop to share your rooms.\n\nAnyone with the code can see your rooms, so treat it like a password.', showCode(syncCode()));
     if (!c) return;
-    const code = c.trim();
-    if (!/^[A-Za-z0-9_-]{4,64}$/.test(code)) { alert('Letters, numbers, dashes. 4 to 64 characters.'); return; }
-    try { localStorage.setItem(SYNC_KEY, code); } catch (e) {}
+    const text = c.trim(), canon = strongForm(text);
+    if (canon) {
+      // a code typed in has to exist already: it was made on another device, so it is not registered here by guessing
+      let ok = false;
+      try { const r = await fetch('/api/state', { headers: { 'x-nenemi-sync': canon } }); ok = r.ok; } catch (e) { alert('Could not reach the server to check that code. Nothing changed.'); return; }
+      if (!ok) { alert('That code is not one NENEMI knows. Check it, or keep this device\u2019s own code.'); return; }
+      try { localStorage.setItem(SYNC_KEY, canon); localStorage.setItem(SYNC_REG, 'ok'); } catch (e) {}
+      pullState(true); return;
+    }
+    if (!/^[A-Za-z0-9_-]{4,64}$/.test(text)) { alert('Letters, numbers, dashes. 4 to 64 characters.'); return; }
+    try { localStorage.setItem(SYNC_KEY, text); } catch (e) {}
     pullState(true);
   }
 

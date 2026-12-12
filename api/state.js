@@ -14,6 +14,8 @@
 
 import { neon } from '@neondatabase/serverless';
 import { getIdentity, fileLimitFor } from '../lib/auth.js';
+import { fail, guardDevice, guardMiss, guardNewRow, guardDelete, markRegistered } from '../lib/limits.js';
+import { purgeState } from '../lib/codes.js';
 
 const URL =
   process.env.DATABASE_URL ||
@@ -48,7 +50,8 @@ export default async function handler(req, res) {
 
   const who = await getIdentity(req);
   if (!who) return res.status(400).json({ error: 'missing sign-in or sync code' });
-  if (who.error) return res.status(who.status).json({ error: who.error });
+  if (who.error) return fail(req, res, who);
+  if (!await guardDevice(req, res, who)) return; // signed-out callers only; 429 already sent
 
   const limitOut = who.roomLimit === Infinity ? null : who.roomLimit;
 
@@ -57,6 +60,7 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
       const rows = await sql`select data, updated_at from nenemi_state where device_id = ${who.key}`;
+      if (!rows[0] && !who.strong && !await guardMiss(req, res, who)) return; // an unknown code, counted per address (the guessing signature)
       return res.status(200).json({
         data: rows[0] ? rows[0].data : null,
         updated_at: rows[0] ? rows[0].updated_at : null,
@@ -83,16 +87,29 @@ export default async function handler(req, res) {
         }
       }
 
+      if (!await guardNewRow(req, res, who)) return; // a code about to make its first row
       await sql`insert into nenemi_state (device_id, data, updated_at)
                 values (${who.key}, ${json}::jsonb, now())
                 on conflict (device_id) do update set data = excluded.data, updated_at = now()`;
+      if (who.kind === 'device') markRegistered(who.key);
       return res.status(200).json({ ok: true, plan: who.plan, roomLimit: limitOut, fileLimit: fileLimitFor(who.plan), planSource: who.meta?.planSource || null, planUntil: who.meta?.planUntil || null, trialEnd: who.meta?.trialEnd || null });
     }
 
-    res.setHeader('Allow', 'GET, PUT');
+    if (req.method === 'DELETE') {
+      // A signed-out person erasing what is stored under their code: the row, its files, and (for a strong code) the code itself.
+      // Only the credential in the request decides what goes, and two deliberate confirmations are needed so it can't happen by accident.
+      if (who.kind !== 'device') return res.status(400).json({ error: 'signed-in accounts are deleted from the account menu' });
+      if (req.headers?.['x-nenemi-confirm'] !== 'delete-my-data' || req.body?.confirm !== 'delete my data') return res.status(400).json({ error: 'confirm_required' });
+      if (!await guardDelete(req, res)) return;
+      await purgeState(who.key);
+      console.log('nenemi data deleted', who.strong ? who.key.slice(0, 8) : 'legacy');
+      return res.status(200).json({ ok: true });
+    }
+
+    res.setHeader('Allow', 'GET, PUT, DELETE');
     return res.status(405).json({ error: 'method not allowed' });
   } catch (err) {
-    console.error('nenemi /api/state', err);
+    console.error('nenemi /api/state', err?.message || err);
     return res.status(500).json({ error: 'database error' });
   }
 }

@@ -16,6 +16,7 @@
 import { put } from '@vercel/blob';
 import { neon } from '@neondatabase/serverless';
 import { getIdentity, fileLimitFor } from '../lib/auth.js';
+import { fail, guardDevice, guardQuota } from '../lib/limits.js';
 
 const DB_URL =
   process.env.DATABASE_URL ||
@@ -51,7 +52,9 @@ export default async function handler(req, res) {
 
   const who = await getIdentity(req);
   if (!who) return res.status(400).json({ error: 'missing sign-in or sync code' });
-  if (who.error) return res.status(who.status).json({ error: who.error });
+  if (who.error) return fail(req, res, who);
+  if (!await guardDevice(req, res, who)) return;
+  if (!await guardQuota(req, res, who)) return; // storage costs money too
 
   const body = req.body || {};
   const roomId = String(body.roomId || '').slice(0, 80);
