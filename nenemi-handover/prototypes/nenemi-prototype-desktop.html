@@ -18,7 +18,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Nenemi</title>
 <meta name="description" content="A memory app for ADHD brains. Rooms hold your context so you never restart from zero." />
-<meta name="theme-color" content="#0A0A0A" />
+<meta name="theme-color" content="#F3F3F3" />
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="manifest" href="/manifest.webmanifest?v=2" />
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAJ6ElEQVR4Aexce3BU1Rn/zk2AECO5u7EzCvKY/lFibFFrffBoOx0HQUWN1grKUyAVmhQEhIEZsO2UQSA8DAUDYwSLPKSWQYbat69WAaNN0dGYDG+Qh2B28w4kmz1+3yXL7Ca7m7t7zt69ez137rd7zrnne/1+uffcc8/NaiCw6bo+SM/Rp+hufZWe49qDUqG7XTWuHDd3olBueo6rAmWPbuSMuSMGILDFTEB2dvaPdLf7Fd3tOsHStOMMtC2MafMYsHwG7DbGmBsculFuRo6Uq5Ez5o4YEBaISRlhE2vqpgnQdX2Qy+16DUEvZwwmM8YGgtoMBAgLxmAaS9PKEaOduq4PApNbtwRkZWV9R3e714DGqoGxsQw3k7a/dd0QGjxB2DjCSnfrq/GMcHUHQnQC3O4+PXr2fJUxmMMY69mdMXX8CgKEFWPaXC0tbScghldaw39GJCDzusy+SN8BYDAqvKpq7RYBxI4wJCwj9Q1LAJ46P+zlzyhH8PMiKap2kwgwyCMsCdNwGuEIyMDBZAuC3y+cgmqLAwEG/Vi6VoaaGSghe2cCGA642/AaNiSkl6oII4Cj820ut+uVzoZCCOjjcuFdDvy8cydVl4QA3kUixuOCrQUTkJXGYGXwQceWk5gYYrwC3WehGPtVAlw5rsXAWH+jVX0kDgHGBhhYd3gwCOjtdt/IAZ4BtVmCAGGNmBt/7AYBGYwX4SDRyxLvygkQ1oh5IUFhEAD4cAnUZjECLJ8catfmXJuLhcEoarcWgcGEvZbuTzeYsNa38kYIEPYaXpBupYqSJCDA4FaNM7g+Ca6VS0SAsNcYMEUAgpGMnbDXgHNFQDLQJ5+IPY4BLJvKiRfloQsCjGVrXRpVg6UISCEgu08fWLdmJZw+VhWXzJ83W1rS9468J64YYomdctWz5Vw4pBDw3OKF8Ej+Q3GDOKtwJuzetR169OgRtw0rFSnXhQvmSXEphYChd90pHMydd9wOG9e/IGzHKgPDh90txZUUAvr3v1FKMHT5KF6+VIqtRBsZNHCAFBdSCJASSYeRcY8/BnRJ6qg6/st2BBDiNCg/8vCDVHS82JIAQn3tquXw05+MoKKjxbYEpKWlQdmmDXDLkB8oApKFQEavXrB968swcICxepesMIT8dqds2zMgEDhN8nZt/yNcl5MTaHLUt+0JILT79esLO7dtgWuuyaSqoyQlCCDEcwd/D7ZufillZssUsxmRQsCBg+UQTaqqqs3E0m0fmi2XrCmO2s9TUxM1lmhxVh8+EtV28EG/3x9cjbsshYDHn5wE0WTk/Q/DlOkz4g4yWPHBB0bD0t8tCW4KKX9ccShqLNHiLFm3IcRWtIqmSYEO5FiJFmnHsbfefhemFszE9R/e0RL/1+SJ46FwRkH8BmykaRkBlPO/3noHFv/m91QUFnoa6YTZsqUEEOpbt+2A0k0vU1FYaLY8bOhdwnaSacByAijZZSuK4S9//TsVhYRmy1teKoWb824SspNM5aQQQAkXzZ4HH+w/SEUhyczMhJ2vbk7Z2XLSCGhvb4encFD+7PNKIQJI2eVyQchsmRpTRJJGAOHT0tICT0ycCmfOnKWqkARmy7179xayY7WyFALK978LZha1C6ZN6ZJfbW0tjB0/Gbxeb5djsTbQbJnGBBobYtVNVn8pBNxwvbl3u/Juyg2b58lTp40z4dLly2GPx9JIa7XrS1bHopLUvlIIkJHB55VfwPSnC4HGBlF7Y+6PPlsWtS9T3zYEUFLv/ed9mPPsQioKC82Wfzn9KWE7iTZgKwIo2T1798HKVXJeT1m8aAE8cN8oMmtbsR0BhNQfXtwIr/3pz1QUEsYY0Hhg59myLQkg1BcsWgL//PfbVBSS9PR0oDsju86WbUsA5xxmFM6GQ598KkQAKQdmy3373kBVW4ltCSCU2traYPykaXD02HGqCklgtqzrekQ7VdWHYU3JelNSvLokop1YDkgkIBa35vvWNzTAWFzwOf/VBfNKEXrS64T03CjSbPnwkSOwFgkwI+s2lEbwEluz7QmgdL66cNEgobGxiapC8v2b84wxQdaKllAwqJwSBGCccOz4CZg0tQBaW1upKiQ0W6a1BCEjkpRThgDK96OPK4yBWcaC+KP5D8HC+XLe8afY4pWUIoCSpGVNukWlsqgUziyASROeFDUjpJ9yBFC2u17fDetLN1FRWOgNi5H3/EzYTrwGUpIASnZF8Vp4ffceKgoJYww247Lmj4cPE7ITr7KlBOTl5sKc2UUxy4hh4cGZO38RvPPef+PNPURvBy5r0sBsOr5ZRSH68VasJSAvF+YiAbHKiOFDI+b39K9mgYxlTXLw2KP55uN7JgUJoCRlS2BZ88TJU7JNW2LP0jMgURnJXNaMNUbR/o4ggEA4e/acsazZ3NxM1ZQRxxBAiNOyJr3q4vP5qJoS4igCCPH9Bz4EeumLyqkgjiOAQH/zb/+A51esoqLtxZEEEOovbiqTsqxJthIpjiWAQKNnRjKWNclWokQKAV9+eSZR8QnZDSxrln/0PyE74ZRPnTodrjnmNikEHPiwPGbHVinQsiatI8hY1gyO+QMc7IPr8ZalELB02UrYu+/NeGNIuF5TUzP84omJUFlZJcXXG3v3wbLl0f9Z0KwjKQR4vF7j1q//d3MhEbK8WPxdz4sXv4ZRY/KlxPfrOfOhtq7OLMZR+0khIKqHRBx0kE0NOJdDpYNAsSwVxF4Dxs5b5lA5CkUAsdc4cEVAKCyW1Qh7jXFQBFgGeagjwh7HADgEaksOAhwOaT7N90ZyvCuvhL3WUNNAs5NqBYflCFQT9hq55RzE/22dDCmJAQFuXHkMAsDvfwEfXLXHoK26CiBAWPN2XkomDAJwUfsEAyijBiWJR4CwRsxPkieDACq0tbY9h9+XUCLsqlkKAhzqEeslAVtXCWhsbLwAwOX820fAuvruggAHWItYXwwcuEoANXhrvL8FDgeprEQ+AnizU17r8TwfbDmEADxwydfWNganyEewrHaJCCCmR/0+331oMuT3GDoTAA0NDTXc5x+NI/XX2FntchA4i5jeW19f7+lsrgsB1KGuru5o66XLQ5C1/1NdSfwI4B/yJ4jl7YjpsXBWwhJAHZubm8/V1niHIwnbqa4kDgQ431Xr8d7d1NQU8YFnRAI63LUgCRPAz8djPaIRPKb2UATOI2YTvB7vOGyOemvfHQGoD/RjSju8HAbj2bABTyk5PxlrWHbWB2Lj49y/mrDyer2mrhymCDBg8njq8Wwo4u3+O5CIbXi7Wm+0qw+cPkE9YeIDdkutp/ZZQKzMwmKegA6LOJhUIBETvR5Ptp+3j0LvG3Fd+X08TE9Vz+F3C4pj9k6JUG6UY9WVnPnGdg6jCQvCpNHjqezUv9vqNwAAAP//XrW6EQAAAAZJREFUAwBSnihK678/mQAAAABJRU5ErkJggg==" type="image/png">
 <link rel="apple-touch-icon" href="/icons/n-180.png" />
@@ -658,6 +659,24 @@
   #pane-lockdown.finished .lockdown-inner, #pane-lockdown.finished .lockdown-exit { opacity: 0; transition: opacity 0.2s ease; }
   .lockdown-exit { position: absolute; bottom: 40px; left: 0; right: 0; text-align: center; background: none; border: none; color: var(--faint); font-family: var(--font-mono); font-size: 12px; cursor: pointer; }
 
+  /* Focus with nothing chosen: a calm list to pick from; choosing one shows a ready state with an explicit Start. Nothing starts on its own. */
+  #pane-lockdown.picking .lockdown-inner, #pane-lockdown.picking .lockdown-exit { display: none; }
+  .lockdown-start { display: none; margin-top: 30px; min-height: 48px; padding: 0 34px; border-radius: 999px; border: 0; background: #F4F1EA; color: #0A0A0A; font: 700 16px/1 var(--font-body); cursor: pointer; }
+  #pane-lockdown.ready .lockdown-start { display: inline-flex; align-items: center; }
+  #pane-lockdown.ready .lockdown-timer { visibility: hidden; }
+  .lockdown-start:focus-visible { outline: 2px solid #F4F1EA; outline-offset: 3px; }
+  .lockdown-pick { position: relative; z-index: 1; width: calc(100% - 36px); max-width: 460px; max-height: calc(100% - 200px); overflow-y: auto; display: flex; flex-direction: column; }
+  .lockdown-pick[hidden] { display: none; }
+  .lp-title { font: 700 28px/1.2 var(--font-display); margin: 0; color: #F4F1EA; }
+  .lp-sub { margin: 8px 0 22px; font-size: 14px; color: #A9B4BA; }
+  .lp-list { display: flex; flex-direction: column; gap: 10px; }
+  .lp-row { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 56px; padding: 12px 16px; text-align: left; cursor: pointer;
+    background: #1E2A31; border: 1px solid #2C3A40; border-radius: 16px; color: #F4F1EA; font: 600 15px/1.35 var(--font-body); }
+  .lp-row:hover { background: #24323A; }
+  .lp-row:focus-visible, .lp-more:focus-visible, .lp-empty-go:focus-visible { outline: 2px solid #F4F1EA; outline-offset: 2px; }
+  .lp-row small { font: 400 13px/1.3 var(--font-body); color: #A9B4BA; }
+  .lp-more, .lp-empty-go { margin-top: 14px; align-self: flex-start; min-height: 44px; padding: 0 4px; background: none; border: 0; color: #A9B4BA; font: 500 14px/1 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .lp-empty-go { margin-top: 18px; padding: 0 20px; border: 1px solid #2C3A40; border-radius: 999px; text-decoration: none; color: #F4F1EA; }
   .friction-overlay { position: absolute; inset: 0; background: rgba(5,6,4,0.9); display: flex; align-items: center; justify-content: center; z-index: 60; }
   .friction-card { background: var(--surface); border: 1px solid var(--line2); border-radius: 4px; padding: 28px; width: 380px; }
   .friction-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--sage-text); letter-spacing: 0.06em; }
@@ -1243,6 +1262,49 @@
   .app.dark-pane .bubble.user .b-time { color: #8A8C88; }
   /* put-it-down dump keeps the same dark ground */
   #pane-stuck .stuck-dump .stuck-box textarea, #pane-stuck #stuckInput { width: 100%; box-sizing: border-box; min-height: 100px; resize: none; border: 1px solid #232326; background: #141416; border-radius: 4px; padding: 14px 16px; font-family: var(--font-body); font-size: 15px; color: #F4F1EA; caret-color: var(--teal); outline: none; }
+  #pane-stuck .stuck-back { min-height: 44px; } #pane-stuck .stuck-x { width: 44px; height: 44px; } /* 44px targets in the top bar */
+  /* I'M STUCK tools (Nov 2026): subtle, purposeful motion only; every animation is off under reduced motion */
+  #pane-stuck .st-body { width: 100%; display: flex; flex-direction: column; align-items: center; outline: 0; }
+  #pane-stuck .st-title { font-size: clamp(30px, 8.6vw, 42px); overflow-wrap: anywhere; }
+  .st-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; margin-top: 26px; }
+  .st-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 56px; padding: 14px 16px; text-align: left; cursor: pointer; background: #141416; border: 1px solid #232326; border-radius: 4px; color: #F4F1EA; font: 600 16px/1.35 var(--font-body); }
+  .st-opt:hover { border-color: #3a3a40; }
+  .st-opt small { font: 400 13.5px/1.3 var(--font-body); color: #9B9C98; }
+  .st-else { display: flex; gap: 10px; width: 100%; max-width: 560px; margin-top: 14px; }
+  .st-else input { flex: 1 1 auto; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; background: #141416; border: 1px solid #232326; border-radius: 4px; color: #F4F1EA; font: 400 16px/1 var(--font-body); outline: none; }
+  .st-else input:focus { border-color: #6F6B64; }
+  .st-main { min-height: 48px; padding: 0 18px; border-radius: 4px; border: 1px solid #FFFFFF; background: #FFFFFF; color: #0A0A0A; font: 700 15px/1 var(--font-body); cursor: pointer; }
+  .st-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 14px; }
+  .st-link { min-height: 44px; padding: 0 4px; background: none; border: 0; color: #9B9C98; font: 500 15px/1 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .st-small { margin-top: 8px !important; font-size: 14px !important; }
+  .st-opt:focus-visible, .st-main:focus-visible, .st-link:focus-visible, #pane-stuck .stuck-btn:focus-visible, .st-else input:focus-visible { outline: 2px solid #F4F1EA; outline-offset: 2px; }
+  .st-card { width: 100%; max-width: 560px; margin-top: 24px; padding: 16px; text-align: left; background: #141416; border: 1px solid #232326; border-radius: 4px; }
+  .st-card-h { font: 700 16px/1.3 var(--font-body); color: #F4F1EA; }
+  .st-card-q { margin-top: 8px; font: italic 400 15px/1.5 var(--font-body); color: #B6B7B3; }
+  .st-preview { width: 100%; max-width: 560px; margin-top: 24px; padding: 6px 16px 14px; text-align: left; background: #141416; border: 1px solid #232326; border-radius: 4px; }
+  .st-pv-h { margin-top: 12px; font: 500 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #8A8A85; }
+  .st-preview ul { margin: 8px 0 0; padding-left: 18px; color: #F4F1EA; font: 400 15px/1.6 var(--font-body); }
+  .st-ring { margin-top: 26px; }
+  .st-ring svg { transform: rotate(-90deg); }
+  .st-ring-bg { fill: none; stroke: #232326; stroke-width: 4; }
+  .st-ring-fg { fill: none; stroke: #F4F1EA; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .st-after { width: 100%; max-width: 560px; text-align: center; }
+  .st-breath { justify-content: center; min-height: 70vh; }
+  .st-breath-ring { display: flex; align-items: center; justify-content: center; width: 220px; height: 220px; margin: 20px auto 26px; }
+  .br-ring { width: 96px; height: 96px; border-radius: 50%; border: 1px solid #6F6B64; background: rgba(244,241,234,.06); }
+  .br-ring.in { transform: scale(2.1); } .br-ring.out { transform: scale(1); }
+  .st-breath .br-phase { font-size: clamp(26px, 7vw, 34px); }
+  @media (prefers-reduced-motion: reduce) { .br-ring.in, .br-ring.out { transform: none; } .br-ring.in { background: rgba(244,241,234,.16); border-color: #A1A1AA; } } /* no size change: the word and a quiet tint carry it */
+  @media (prefers-reduced-motion: no-preference) {
+    .br-ring.in { transition: transform 4s ease-in-out; } .br-ring.out { transition: transform 6s ease-in-out; }
+    #pane-stuck .doors-mark { animation: stuckBreathe 6s ease-in-out infinite; }
+    #pane-stuck .door { animation: stuckRise .4s cubic-bezier(.16,1,.3,1) both; }
+    #pane-stuck .door:nth-child(2) { animation-delay: .05s; } #pane-stuck .door:nth-child(3) { animation-delay: .1s; } #pane-stuck .door:nth-child(4) { animation-delay: .15s; }
+    #pane-stuck .stuck-inner:not([hidden]) { animation: stuckFade .25s ease-out both; }
+    @keyframes stuckBreathe { 0%, 100% { transform: scale(1); opacity: .75; } 50% { transform: scale(1.5); opacity: 1; } }
+    @keyframes stuckRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes stuckFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
   .doors-talk { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: #C9C9C4; font-family: var(--font-body); font-weight: 600; font-size: 16px; cursor: pointer; }
   .doors-talk svg { stroke: currentColor; }
 
@@ -2163,153 +2225,194 @@
   .nx-fit { margin: 2px 0 10px; font-size: 12.5px; color: var(--slate); }
   .nx-fit[hidden] { display: none; }
 
-  /* ============ The Porch v5 (Sep 2026): a dark, conversational capture screen ============
-     Near-black ground, off-white bot text, #161616 user bubbles, one composer fixed above the home indicator.
-     No tab bar, no app header, no cards on this screen; Second Home (a sheet) holds Day, Rooms and Stuck. */
+  /* ============ The Porch v7 (Nov 2026): image-free and calm ============
+     A soft off-white canvas, white cards, deep forest type, one restrained terracotta. Inter. Tokens are scoped to the Porch and Second Home.
+     Replaces the dark v5. No photo, no illustration, no gradient. */
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  #pane-home, .second-home {
+    --pf-canvas: #F3F3F3; --pf-card: #FFFFFF; --pf-ink: #0F2A1D; --pf-muted: #66717A; --pf-line: rgba(15,42,29,.08); --pf-surface: #F7F8F7;
+    --pf-forest: #0F2A1D; --pf-on-forest: #FFFFFF; --pf-on-forest-muted: #C5D3CB;
+    --pf-terra: #C36238; --pf-terra-strong: #B85530; --pf-sage: #7B9E87; --pf-sage-tint: #DDE2DB; --pf-sage-ink: #2F5A44; --pf-stone: #F3F1EC;
+    --pf-shadow-card: 0 1px 2px rgba(15,42,29,.04), 0 8px 20px -14px rgba(15,42,29,.14); --pf-shadow-float: 0 1px 2px rgba(15,42,29,.05), 0 14px 32px -18px rgba(15,42,29,.2);
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  }
   .app.porch-mode .tabbar, .app.porch-mode .wordmark, .app.porch-mode .account-slot, .app.porch-mode .topnav,
   .app.porch-mode .voice-hint { display: none !important; }
   .app.porch-mode .main::before { display: none !important; }
   .app.porch-mode .account-wrap { z-index: 60; }
-  html:has(.app.porch-mode), body:has(.app.porch-mode) { background: #0A0A0A; }
-  /* brand v4.0: chat, UI and composer are Inter; the wordmark stays Archivo Black */
-  #pane-home, .second-home { --font-body: 'Inter', system-ui, sans-serif; }
+  html:has(.app.porch-mode), body:has(.app.porch-mode) { background: #F3F3F3; }
   #pane-home.active { display: flex !important; flex-direction: column !important; position: fixed !important; inset: 0 !important;
-    margin: 0 !important; padding: 0 !important; background: #0A0A0A !important; color: #E5E5E5; z-index: 40; overflow: hidden !important;
-    font-family: var(--font-body); justify-content: flex-start !important; }
+    margin: 0 !important; padding: 0 !important; background: var(--pf-canvas) !important; color: var(--pf-ink); z-index: 40; overflow: hidden !important;
+    font-family: var(--font-body); justify-content: flex-start !important; padding-bottom: var(--navh, 0px) !important; }
+  :is(#pane-home, .second-home) :focus-visible { outline: 2px solid var(--pf-forest); outline-offset: 2px; }
+  :is(#pane-home, .second-home) svg { stroke-width: 1.6; }
+  /* header: the wordmark and the profile icon, nothing else */
   #pane-home .porch-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 10px 20px; }
-  #pane-home .ph-brand { display: flex; align-items: center; gap: 10px; color: #E5E5E5; font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 13px; letter-spacing: .14em; }
-  #pane-home .ph-mark { width: 20px; height: 16px; fill: #E5E5E5; flex: 0 0 auto; }
-  #pane-home .ph-right { display: flex; align-items: center; gap: 2px; }
-  #pane-home .ph-time { font-size: 13px; color: #8C8C8C; margin-right: 6px; }
-  #pane-home .ph-btn { width: 38px; height: 38px; border-radius: var(--pill); border: 0; background: transparent; color: #B8B8B8; display: grid; place-items: center; cursor: pointer; }
-  #pane-home .ph-btn:hover { background: #161616; color: #E5E5E5; }
-  #pane-home .ph-btn:focus-visible, #pane-home .pb-pill:focus-visible, .second-home .sh-tile:focus-visible, .second-home .sh-x:focus-visible { outline: 2px solid #E5E5E5; outline-offset: 2px; }
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 6px 18px; max-width: 700px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+  #pane-home .ph-brand { color: var(--pf-ink); font: 800 22px/1 var(--font-body); letter-spacing: .24em; text-transform: uppercase; }
+  #pane-home .ph-time { display: none; }
+  #pane-home .ph-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--pf-ink); display: grid; place-items: center; cursor: pointer; }
+  #pane-home .ph-btn:hover { background: rgba(15,42,29,.06); }
+  #pane-home .ph-btn svg { width: 28px; height: 28px; }
 
-  /* the thread grows up from the composer, so the bot's opener sits right above it */
-  #pane-home .porch-thread { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
-    width: 100%; max-width: 680px; margin: 0 auto; padding: 16px 20px 18px; -webkit-overflow-scrolling: touch; }
-  /* zero state: a centered hero in the upper-middle third; it fades out on the first message */
-  #pane-home .pb-hero { margin: auto 0 !important; padding: 0 4px 14vh; text-align: left; transition: opacity .25s ease, transform .25s ease; }
+  /* the thread: the label and greeting first, then the composer and the four cards; a conversation grows this column */
+  #pane-home .porch-thread { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+    width: 100%; max-width: 596px; margin: 0 auto; padding: 40px 18px 0; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+  #pane-home .pb-hero { margin: 0; padding: 0; text-align: left; transition: opacity .25s ease, transform .25s ease; }
   #pane-home .pb-hero.leaving { opacity: 0; transform: translateY(-10px); }
   #pane-home .pb-hero[hidden] { display: none; }
-  #pane-home .pb-glyph { display: block; height: 36px; width: auto; margin: 0 0 18px; fill: #FFFFFF; }
-  #pane-home .pb-hero .pb-time { margin: 0 0 8px; font: 500 15px/1.3 var(--font-body); color: #A1A1AA; }
-  #pane-home .pb-hero .pb-hello { margin: 0; font: 700 28px/1.2 'Archivo', system-ui, sans-serif; letter-spacing: -0.01em; color: #FFFFFF; text-transform: none; }
-  #pane-home .pb-hero .pb-sub { margin: 8px 0 0; max-width: 34ch; font: 400 16px/1.45 var(--font-body); color: #8E8E93; }
-  #pane-home .pb-hero .pb-sub + .pb-sub { margin-top: 4px; }
-  /* the Home tab's doors: four stacked rows under the greeting, the Porch's own tile style; gone once there's a thread or the keyboard is up */
+  #pane-home .pb-glyph { display: none; }
+  #pane-home .pb-hero .pb-label { position: relative; margin: 0; padding-bottom: 12px; font: 600 12px/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--pf-ink); }
+  #pane-home .pb-hero .pb-label::after { content: ''; position: absolute; left: 0; bottom: 0; width: 36px; height: 2px; border-radius: 2px; background: var(--pf-terra); }
+  #pane-home .pb-hero .pb-hello { margin: 24px 0 0; font: 700 38px/1.1 var(--font-body); letter-spacing: -.02em; color: var(--pf-ink); text-transform: none; }
+  #pane-home .pb-hero .pb-time, #pane-home .pb-hero .pb-sub { display: none; }
+  /* the Home tab's doors: four stacked rows under the greeting; gone once there's a thread or the keyboard is up */
   #pane-home .porch-doors { display: none; }
-  #pane-home.with-doors .porch-doors { display: flex; flex-direction: column; gap: 8px; margin: 0 0 auto; padding: 0 4px 10vh; max-width: 480px; }
-  #pane-home.with-doors .pb-hero { margin: auto 0 24px !important; padding-bottom: 0; }
+  #pane-home.with-doors .porch-doors { display: flex; flex-direction: column; gap: 10px; margin: 24px 0 0; max-width: 560px; }
   #pane-home.with-doors .porch-thread.has-thread .porch-doors, #pane-home.with-doors.kb .porch-doors { display: none; }
-  #pane-home .pd-tile { display: flex; flex-direction: row; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px;
-    border-radius: var(--radius); border: 1px solid rgba(255,255,255,.08); background: #161618; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; }
-  #pane-home .pd-tile b { flex: 1 1 auto; }
-  #pane-home .pd-tile::after { content: '›'; font-size: 20px; line-height: 1; color: #71717A; }
-  #pane-home .pd-stuck::after { color: #111312; }
-  #pane-home .pd-tile svg { color: #A1A1AA; }
-  #pane-home .pd-tile b { font: 600 15px/1.25 var(--font-body); }
-  #pane-home .pd-tile:hover { background: #1C1C1F; border-color: rgba(255,255,255,.16); }
-  #pane-home .pd-tile:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-  #pane-home .pd-stuck { background: #FFFFFF; border-color: #FFFFFF; color: #111312; }
-  #pane-home .pd-stuck svg { color: #111312; }
-  #pane-home .pd-stuck:hover { background: #F4F4F5; border-color: #F4F4F5; }
-  /* keyboard up: the Porch fits the visible area and the greeting moves up under the header, a step smaller */
+  #pane-home .pd-tile { display: flex; flex-direction: row; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 18px; border: 0;
+    background: var(--pf-card); box-shadow: var(--pf-shadow-card); color: var(--pf-ink); font: inherit; text-align: left; cursor: pointer; }
+  #pane-home .pd-tile b { flex: 1 1 auto; font: 600 16px/1.25 var(--font-body); }
+  #pane-home .pd-tile::after { content: '\203A'; font-size: 22px; line-height: 1; color: var(--pf-muted); }
+  #pane-home .pd-tile:hover { background: #FAFAFA; }
+  #pane-home .pd-tile svg { color: var(--pf-ink); flex: 0 0 auto; }
+  #pane-home .pd-stuck { background: var(--pf-forest); color: var(--pf-on-forest); }
+  #pane-home .pd-stuck svg { color: var(--pf-on-forest); }
+  #pane-home .pd-stuck::after { color: var(--pf-on-forest-muted); }
+  #pane-home .pd-stuck:hover { background: #17382A; }
+  #pane-home .porch-doors { display: none; }
+  /* keyboard up: the Porch fits the visible area; the cards step aside */
   #pane-home.active.kb { top: var(--vvt, 0px) !important; bottom: auto !important; height: var(--vvh, 100%) !important; }
-  #pane-home.kb .pb-hero { margin: 4px 0 auto !important; padding-bottom: 0; }
-  #pane-home.kb .pb-glyph { height: 24px; margin-bottom: 12px; }
-  #pane-home.kb .pb-hero .pb-hello { font-size: 24px; }
-  #pane-home.kb .porch-bar { margin-bottom: 8px; }
-  #pane-home .pb-hero, #pane-home .pb-glyph, #pane-home .pb-hero .pb-hello { transition: margin .25s ease, height .25s ease, font-size .25s ease, opacity .25s ease, transform .25s ease; }
-  @media (prefers-reduced-motion: reduce) { #pane-home .pb-hero, #pane-home .pb-glyph, #pane-home .pb-hero .pb-hello { transition: none; } }
-  /* the thread reads top to bottom from the upper part of the screen, and scrolls naturally as it grows */
-  #pane-home .porch-thread.has-thread { padding-top: 8px; }
+  #pane-home.kb .pb-hero .pb-hello { font-size: 30px; margin-top: 14px; }
+  #pane-home.kb .porch-thread { padding-top: 16px; }
+  #pane-home.kb .porch-quick { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { #pane-home .pb-hero { transition: none; } }
+  @media (max-width: 359px) { #pane-home .pb-hero .pb-hello { font-size: 32px; } #pane-home .ph-brand { font-size: 21px; } #pane-home .porch-thread { padding-left: 12px; padding-right: 12px; } #pane-home .porch-head { padding-left: 12px; padding-right: 12px; } }
+  #pane-home .pd-tile svg { color: var(--pf-ink); flex: 0 0 auto; }
+  #pane-home .pd-stuck { background: var(--pf-forest); color: var(--pf-on-forest); }
+  #pane-home .pd-stuck svg { color: var(--pf-on-forest); }
+  #pane-home .pd-stuck::after { color: var(--pf-on-forest-muted); }
+  /* keyboard up: the Porch fits the visible area; the cards step aside */
+  #pane-home.active.kb { top: var(--vvt, 0px) !important; bottom: auto !important; height: var(--vvh, 100%) !important; }
+  #pane-home.kb .porch-quick { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { #pane-home .pb-hero { transition: none; } }
+  @media (max-width: 359px) { #pane-home .pb-hero .pb-hello { font-size: 32px; } #pane-home .ph-brand { font-size: 21px; } #pane-home .porch-thread { padding-left: 12px; padding-right: 12px; } #pane-home .porch-head { padding-left: 12px; padding-right: 12px; } }
+  /* a conversation: the stack gives way to the thread, which scrolls above a compact composer */
+  .app.talking #pane-home .porch-thread, #pane-home .porch-thread.has-thread { flex: 1 1 auto; overflow-y: auto; padding-top: 8px; }
   #pane-home .porch-log { display: flex; flex-direction: column; gap: 12px; }
   #pane-home .porch-log .bubble { box-shadow: none; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   #pane-home .porch-log .bubble::before { display: none; }
-  /* your words: a light bubble on the right, tighter bottom-right corner */
-  #pane-home .porch-log .bubble.user { align-self: flex-end; max-width: 82%; background: #FFFFFF; color: #111312; border: 0;
+  #pane-home .porch-log .bubble.user { align-self: flex-end; max-width: 82%; background: var(--pf-forest); color: var(--pf-on-forest); border: 0;
     border-radius: 18px 18px 4px 18px; padding: 12px 16px; font: 500 15px/1.45 var(--font-body); }
-  /* NÈNÈMI: a raised charcoal container on the left, tighter bottom-left corner */
-  #pane-home .porch-log .bubble.dos { align-self: flex-start; max-width: 86%; background: #1A1A1C; color: #EDEDED; border: 1px solid #2C2C2E;
-    border-radius: 18px 18px 18px 6px; padding: 14px 16px; font: 400 15px/1.5 var(--font-body); }
-  /* chips sit right under the bot's container, one row that scrolls sideways before it ever wraps */
-  #pane-home .porch-chips { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: -4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  #pane-home .porch-log .bubble.dos { align-self: flex-start; max-width: 86%; background: var(--pf-card); color: var(--pf-ink); border: 0;
+    border-radius: 18px 18px 18px 6px; padding: 14px 16px; font: 400 15px/1.5 var(--font-body); box-shadow: var(--pf-shadow-card); }
+  #pane-home .porch-chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: -2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; }
   #pane-home .porch-chips::-webkit-scrollbar { display: none; }
   #pane-home .porch-chips:empty { display: none; }
-  #pane-home .porch-log .chip, #pane-home .porch-log .bubble .mini-btn { flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; background: #262629; color: #FFFFFF;
-    border: 1px solid #3A3A3C; border-radius: var(--pill); font: 600 13px/1 var(--font-body); letter-spacing: 0; text-transform: none; padding: 8px 12px; white-space: nowrap; cursor: pointer; }
+  #pane-home .porch-log .chip, #pane-home .porch-log .bubble .mini-btn { flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; min-height: 44px; background: var(--pf-card); color: var(--pf-ink);
+    border: 0; border-radius: 999px; font: 600 14px/1 var(--font-body); letter-spacing: 0; text-transform: none; padding: 0 18px; white-space: nowrap; cursor: pointer; box-shadow: var(--pf-shadow-card); }
   #pane-home .porch-log .bubble .mini-btn { margin: 10px 8px 0 0; }
-  #pane-home .porch-log .chip:hover, #pane-home .porch-log .bubble .mini-btn:hover { background: #323235; border-color: #4A4A4D; }
-  #pane-home .porch-log .chip:focus-visible, #pane-home .porch-log .bubble .mini-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  #pane-home .porch-log .chip:hover, #pane-home .porch-log .bubble .mini-btn:hover { background: #FAFAFA; }
   #pane-home .porch-log .b-time { display: none; }
   #pane-home .porch-log button, #pane-home .porch-moves button, #pane-home .porch-log .choice {
-    background: #262629; color: #FFFFFF; border: 1px solid #3A3A3C; border-radius: var(--pill); font: 600 13px/1 var(--font-body); padding: 8px 14px; cursor: pointer; }
-  #pane-home .porch-log button:hover, #pane-home .porch-moves button:hover { background: #323235; }
+    background: var(--pf-card); color: var(--pf-ink); border: 0; border-radius: 999px; font: 600 14px/1 var(--font-body); padding: 0 18px; min-height: 44px; cursor: pointer; box-shadow: var(--pf-shadow-card); }
   #pane-home .porch-moves { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; justify-content: flex-start; }
   #pane-home .porch-moves[hidden] { display: none; }
-  #pane-home .porch-moves button.primary { background: #E5E5E5; color: #0A0A0A; border-color: #E5E5E5; }
+  #pane-home .porch-moves button.primary { background: var(--pf-terra-strong); color: #FFFFFF; }
+  #pane-home .porch-moves button.primary:hover { background: #A9573F; }
 
-  /* the one composer: fixed above the home indicator, with a white mic pill inside */
-  #pane-home .porch-bar { flex: 0 0 auto; position: relative; display: flex; align-items: flex-end; gap: 8px;
-    width: calc(100% - 24px); max-width: 680px; margin: 0 auto calc(12px + env(safe-area-inset-bottom, 0px));
-    background: #1C1C1E; border: 0; border-radius: var(--pill); padding: 6px 6px 6px 20px; box-shadow: none; }
-  #pane-home .porch-bar textarea { flex: 1 1 auto; min-width: 0; background: transparent; border: 0; outline: 0; box-shadow: none; resize: none;
-    color: #E5E5E5; caret-color: #E5E5E5; font: 400 16px/1.4 var(--font-body); padding: 10px 0; margin: 0; min-height: 24px; max-height: 140px; }
-  #pane-home .porch-bar textarea::placeholder { color: #71717A; }
-  #pane-home .pb-pill { flex: 0 0 auto; height: 40px; min-width: 52px; padding: 0 16px; border-radius: var(--pill); border: 0; background: #FFFFFF; color: #0A0A0A;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
-  #pane-home .pb-send { display: none; }
-  #pane-home .porch-bar.has-text .pb-send { display: flex; }
-  #pane-home .porch-bar.has-text .pb-mic { display: none; }
-  /* listening: the input steps back, a quiet waveform and one line take its place */
-  #pane-home .pb-listen { display: none; flex: 1 1 auto; min-width: 0; align-items: center; gap: 12px; height: 40px; color: #8E8E93; font-size: 13.5px; }
+  /* the composer: a white card; the box on top, the mic bottom-left and Send bottom-right */
+  #pane-home .porch-bar { flex: 0 0 auto; position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ta ta ta" "mic . send"; align-items: center;
+    width: calc(100% - 36px); max-width: 560px; margin: 28px auto 0; padding: 18px 16px 14px 18px; row-gap: 12px;
+    background: var(--pf-card); border: 0; border-radius: 24px; box-shadow: var(--pf-shadow-float); transition: box-shadow .2s ease; }
+  #pane-home .porch-bar:focus-within { box-shadow: var(--pf-shadow-float), 0 0 0 1.5px var(--pf-forest); }
+  #pane-home .porch-bar textarea { grid-area: ta; width: 100%; min-width: 0; background: transparent; border: 0; outline: 0; box-shadow: none; resize: none;
+    color: var(--pf-ink); caret-color: var(--pf-forest); font: 400 17px/1.45 var(--font-body); padding: 0; margin: 0; min-height: 66px; max-height: 160px; }
+  #pane-home .porch-bar textarea::placeholder { color: var(--pf-muted); opacity: 1; }
+  #pane-home .pb-pill { box-sizing: border-box; flex: 0 0 auto; border: 0; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; display: inline-flex; align-items: center; justify-content: center; }
+  #pane-home .pb-mic { grid-area: mic; width: 48px; height: 48px; border-radius: 50%; background: var(--pf-sage-tint); color: var(--pf-ink); padding: 0; }
+  #pane-home .pb-mic:hover { background: #D3D9D1; }
+  #pane-home .pb-send { grid-area: send; height: 44px; padding: 0 20px; gap: 8px; border-radius: 999px; background: var(--pf-terra-strong); color: #FFFFFF; font: 600 17px/1 var(--font-body); touch-action: manipulation; transition: background-color .15s ease; }
+  #pane-home .pb-send:hover:not(:disabled) { background: #A9492A; }
+  #pane-home .pb-send:disabled { cursor: default; transform: none !important; } /* empty, or listening: looks the same, is not live (disabled + aria-disabled) */
+  /* listening: the box steps back, a quiet waveform and one line take its place; the mic turns forest */
+  #pane-home .pb-listen { grid-area: ta; display: none; min-width: 0; align-items: center; gap: 12px; min-height: 66px; color: var(--pf-muted); font-size: 15px; }
   #pane-home .porch-bar.listening .pb-listen { display: flex; }
-  #pane-home .porch-bar.listening textarea { position: absolute; opacity: 0; pointer-events: none; width: 1px; }
-  #pane-home .porch-bar.listening .pb-mic { display: flex; }
-  #pane-home .porch-bar.listening .pb-send { display: none; }
+  #pane-home .porch-bar.listening textarea { position: absolute; opacity: 0; pointer-events: none; width: 1px; min-height: 0; }
+  #pane-home .porch-bar.listening .pb-mic { background: var(--pf-forest); color: #FFFFFF; }
   #pane-home .pb-listen-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #pane-home .pb-wave { display: inline-flex; align-items: center; gap: 3px; height: 22px; flex: 0 0 auto; }
-  #pane-home .pb-wave i { width: 3px; height: 30%; border-radius: 2px; background: #E5E5E5; animation: pbWave 1s ease-in-out infinite; }
+  #pane-home .pb-wave i { width: 3px; height: 30%; border-radius: 2px; background: var(--pf-forest); animation: pbWave 1s ease-in-out infinite; }
   #pane-home .pb-wave i:nth-child(2) { animation-delay: .12s } #pane-home .pb-wave i:nth-child(3) { animation-delay: .24s }
   #pane-home .pb-wave i:nth-child(4) { animation-delay: .36s } #pane-home .pb-wave i:nth-child(5) { animation-delay: .48s }
   #pane-home .pb-wave i:nth-child(6) { animation-delay: .6s } #pane-home .pb-wave i:nth-child(7) { animation-delay: .72s }
   @keyframes pbWave { 0%, 100% { height: 25%; } 50% { height: 100%; } }
   @media (prefers-reduced-motion: reduce) { #pane-home .pb-wave i { animation: none; height: 60%; } }
+  /* once there is a conversation the composer is one compact row at the bottom, Send as a circle */
+  .app.talking #pane-home .porch-bar { grid-template-areas: "ta mic send"; grid-template-columns: 1fr auto auto; margin: 0 auto calc(12px + env(safe-area-inset-bottom, 0px)); padding: 6px 6px 6px 18px; column-gap: 6px; row-gap: 0; border-radius: 999px; }
+  .app.talking #pane-home .porch-bar textarea, .app.talking #pane-home .pb-listen { min-height: 24px; padding: 11px 0; }
+  .app.talking #pane-home .porch-bar textarea { font-size: 16px; }
+  .app.talking #pane-home .porch-bar textarea::placeholder, .app.talking #pane-home .porch-bar textarea:placeholder-shown { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; } /* one line, with an ellipsis, so the compact row stays one row */
+  .app.talking #pane-home .pb-mic { width: 44px; height: 44px; background: transparent; }
+  .app.talking #pane-home .pb-mic:hover { background: var(--pf-surface); }
+  .app.talking #pane-home .pb-send { width: 44px; padding: 0; }
+  .app.talking #pane-home .pb-send .pb-send-l { display: none; }
+
+  /* the four action cards: left-aligned icon and label, white, only in the empty state */
+  #pane-home .porch-quick { display: none; grid-template-columns: 1fr 1fr; gap: 12px; width: calc(100% - 36px); max-width: 560px; margin: 36px auto 0; }
+  #pane-home:not(.kb):not(.with-doors) .porch-thread:not(.has-thread) ~ .porch-quick { display: grid; }
+  #pane-home .pq-chip { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 56px; padding: 0 14px; border: 0; border-radius: 18px; white-space: nowrap;
+    font: 500 16px/1.2 var(--font-body); color: var(--pf-ink); background: var(--pf-card); box-shadow: var(--pf-shadow-card); cursor: pointer; text-align: left; }
+  #pane-home .pq-chip:hover { background: #FAFAFA; }
+  #pane-home .pq-chip svg { flex: 0 0 auto; width: 24px; height: 24px; }
+  @media (max-width: 359px) { #pane-home .pq-chip { font-size: 14px; gap: 8px; padding: 0 10px; } #pane-home .pq-chip svg { width: 22px; height: 22px; } #pane-home .porch-bar, #pane-home .porch-quick { width: calc(100% - 24px); } }
 
   /* the sample space: one quiet line under the header, and the way into a real one */
-  #pane-home .porch-demo { flex:0 0 auto; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 10px; margin:0 auto; padding:0 20px 6px; max-width:680px; font:400 13px/1.4 var(--font-body); color:#A1A1AA; text-align:center; }
+  #pane-home .porch-demo { flex:0 0 auto; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 10px; margin:0 auto; padding:6px 20px 0; max-width:680px; font:400 13px/1.4 var(--font-body); color: var(--pf-muted); text-align:center; }
   #pane-home .porch-demo[hidden] { display:none; }
-  #pane-home .porch-demo button { border:0; background:none; padding:4px 2px; color:#FFFFFF; font:600 13px/1.4 var(--font-body); cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#52525B; }
+  #pane-home .porch-demo button { border:0; background:none; padding:4px 2px; color: var(--pf-forest); font:600 13px/1.4 var(--font-body); cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color: var(--pf-sage); }
   #onboard .ob-demo-link { margin-top:14px; }
   #onboard .ob-demo-link + .ob-fine { margin-top:6px; }
-  /* pop-ups on the Porch start below its header, so the menu and Second Home stay reachable */
+  /* pop-ups on the Porch start below its header, so the menu stays reachable */
   body:has(.app.porch-mode) .nx-toasts { top: calc(64px + env(safe-area-inset-top, 0px)) !important; }
 
-  /* Second Home: a slide-up sheet with the structured side (Day, Rooms, Stuck) */
-  .second-home { position: fixed; inset: 0; z-index: 70; }
+  /* taller phones: a touch more air between the greeting and the composer */
+  @media (min-height: 760px) { #pane-home .porch-bar { margin-top: 34px; } }
+  /* short phones (SE-size): tighten the stack so the cards clear the five-tab bar */
+  @media (max-height: 667px) { #pane-home .porch-thread { padding-top: 16px; } #pane-home .pb-hero .pb-hello { margin-top: 14px; font-size: 32px; } #pane-home .porch-bar { margin-top: 18px; padding-top: 12px; row-gap: 6px; } #pane-home .porch-bar textarea { min-height: 40px; } #pane-home .porch-quick { margin-top: 18px; } #pane-home .pq-chip { min-height: 48px; } }
+  /* desktop: the sidebar stays; the Porch sits beside it in one centred column */
+  @media (min-width: 900px) {
+    .app.porch-mode .tabbar { display: flex !important; }
+    .app.porch-mode .wordmark { display: block !important; }
+    #pane-home.active { left: 240px !important; }
+    #pane-home .porch-head { padding-left: 24px; padding-right: 24px; }
+  }
+
+  /* Second Home: a slide-up sheet with the structured side (Day, Rooms, Stuck). Not opened from the Porch any more; the sheet and
+     openSecondHome() stay until their dependencies are audited. */
+  .second-home { position: fixed; inset: 0; z-index: 70; font-family: var(--font-body); }
   .second-home[hidden] { display: none; }
-  .second-home .sh-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .22s ease; }
-  .second-home .sh-sheet { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; background: #161616; color: #E5E5E5;
-    border-radius: 20px 20px 0 0; border: 1px solid #222; border-bottom: 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
-    transform: translateY(100%); transition: transform .22s ease; font-family: var(--font-body); }
+  .second-home .sh-scrim { position: absolute; inset: 0; background: rgba(15,42,29,.32); opacity: 0; transition: opacity .22s ease; }
+  .second-home .sh-sheet { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; background: var(--pf-card); color: var(--pf-ink);
+    border-radius: 28px 28px 0 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--pf-shadow-float);
+    transform: translateY(100%); transition: transform .22s ease; }
   .second-home.open .sh-scrim { opacity: 1; }
   .second-home.open .sh-sheet { transform: translateY(0); }
   @media (prefers-reduced-motion: reduce) { .second-home .sh-sheet, .second-home .sh-scrim { transition: none; } }
-  .second-home .sh-grab { width: 38px; height: 4px; border-radius: 2px; background: #333; margin: 2px auto 12px; }
+  .second-home .sh-grab { width: 38px; height: 4px; border-radius: 2px; background: #D8DCD9; margin: 2px auto 12px; }
   .second-home .sh-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 12px; }
-  .second-home .sh-k { font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 18px; letter-spacing: -.01em; }
-  .second-home .sh-x { width: 36px; height: 36px; border-radius: var(--pill); border: 0; background: #1C1C1C; color: #E5E5E5; font-size: 20px; line-height: 1; cursor: pointer; }
-  .second-home .sh-tile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin: 0 0 10px; padding: 16px; border-radius: var(--radius);
-    border: 1px solid #2A2A2C; background: #1C1C1E; color: #E5E5E5; font: inherit; cursor: pointer; }
-  .second-home .sh-tile:hover { border-color: #E5E5E5; }
+  .second-home .sh-k { font: 700 18px/1.2 var(--font-body); letter-spacing: -.01em; }
+  .second-home .sh-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--pf-surface); color: var(--pf-ink); font-size: 22px; line-height: 1; cursor: pointer; }
+  .second-home .sh-tile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin: 0 0 10px; padding: 16px; border-radius: 18px;
+    border: 1px solid var(--pf-line); background: var(--pf-card); color: var(--pf-ink); font: inherit; cursor: pointer; }
+  .second-home .sh-tile:hover { background: #FAFAFA; }
   .second-home .sh-tile span { flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; }
   .second-home .sh-tile b { font-size: 16px; font-weight: 700; }
-  .second-home .sh-tile small { font-size: 13px; color: #9A9A9A; }
-  .second-home .sh-tile i { font-style: normal; font-size: 22px; color: #7A7A7A; }
-  .second-home .sh-stuck { background: #FFFFFF; color: #0A0A0A; border-color: #FFFFFF; }
-  .second-home .sh-stuck small, .second-home .sh-stuck i { color: #3A3A3A; }
+  .second-home .sh-tile small { font-size: 13px; color: var(--pf-muted); }
+  .second-home .sh-tile i { font-style: normal; font-size: 22px; color: var(--pf-muted); }
+  .second-home .sh-stuck { background: var(--pf-forest); color: var(--pf-on-forest); border-color: var(--pf-forest); }
+  .second-home .sh-stuck small, .second-home .sh-stuck i { color: var(--pf-on-forest-muted); }
 
   /* ---- Front Porch (concierge, Home) and Place (button hub) ---- */
   .porch-place { display: inline-flex; align-items: center; gap: 10px; align-self: center; margin: 18px auto 0; padding: 12px 22px; border: 1px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: var(--card-shadow); }
@@ -2351,15 +2454,6 @@
   .nx-button:active, .re-btn:active, .re-done:active, .choice:active { transform: translateY(1px) scale(.98); }
   .room-card:active, .rgp-card:active { transform: translateY(1px) scale(.99); box-shadow: inset 0 1px 2px rgba(17,19,18,.06); }
   #onboard .ob-hold-btn:active { transform: none; }
-  /* the Porch and Second Home: raised things are a step lighter with a brighter hairline */
-  #pane-home .porch-bar { background: #1C1C1E; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
-  #pane-home .porch-bar:focus-within { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
-  #pane-home .porch-log .bubble.dos { border-color: rgba(255,255,255,.08); }
-  .second-home .sh-sheet { border-color: rgba(255,255,255,.08); }
-  .second-home .sh-tile { border-color: rgba(255,255,255,.08); }
-  .second-home .sh-tile:hover { background: #232326; border-color: rgba(255,255,255,.16); }
-  .second-home .sh-stuck:hover { background: #F4F4F5; border-color: #F4F4F5; }
-  #pane-home .ph-btn:hover { background: #1C1C1E; }
   @media (prefers-reduced-motion: reduce) {
     button:active, .chip:active, .mini-btn:active, .pb-pill:active, .sh-tile:active, .door:active, .tab:active,
     .nx-button:active, .re-btn:active, .re-done:active, .choice:active, .room-card:active, .rgp-card:active { transform: none; }
@@ -2368,7 +2462,6 @@
   @media (prefers-reduced-transparency: reduce) {
     .tabbar { background: #FFFFFF !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     .app.dark-pane .tabbar { background: #131315 !important; }
-    .second-home .sh-scrim { background: #0A0A0A; }
     .second-home.open .sh-scrim { opacity: .92; }
     .nx-toast, .sheet-scrim, .scrim { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   }
@@ -2458,6 +2551,29 @@
     .nx-task-check::after, .nx-row-jump::after, .nx-bump::after, .nx-row-link::after, .nx-text-button::after, .nx-crumb button::after, .nx-shrink button::after, #pane-home .porch-demo button::after, .nx-pace::after {
       content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
   }
+  /* ===== The phone's five-tab bar (Nov 2026). Phone only; the desktop sidebar is untouched. ===== */
+  .nx-nav { display: none; }
+  @media (max-width: 899px) {
+    :root { --navh: calc(64px + env(safe-area-inset-bottom, 0px)); }
+    .tabbar { display: none !important; }
+    .nx-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; height: var(--navh); box-sizing: border-box; padding: 0 4px env(safe-area-inset-bottom, 0px);
+      background: #FFFFFF; border-top: 1px solid rgba(15,42,29,.08); --nx-ink: #0F2A1D; --nx-muted: #66717A; font-family: 'Inter', system-ui, sans-serif; }
+    .nx-tab { position: relative; flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: none; border: 0; padding: 6px 0 4px; color: var(--nx-muted); font: 500 12px/1.1 'Inter', system-ui, sans-serif; cursor: pointer; }
+    .nx-tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nx-tab svg { stroke-width: 1.6; }
+    .nx-tab[aria-current="page"] { color: var(--nx-ink); font-weight: 700; }
+    .nx-tab[aria-current="page"] svg { stroke-width: 1.8; }
+    .nx-tab[aria-current="page"] .nx-home { fill: currentColor; }
+    .nx-tab[aria-current="page"]::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 28px; height: 2px; margin-left: -14px; border-radius: 2px; background: #C36238; }
+    .nx-tab:focus-visible { outline: 2px solid #0F2A1D; outline-offset: -4px; border-radius: 8px; }
+    .app.dark-pane .nx-nav { background: #0D0D0F; border-top-color: #232326; --nx-muted: #A1A1AA; --nx-ink: #F4F1EA; }
+    .app.dark-pane .nx-tab:focus-visible { outline-color: #F4F1EA; }
+    body:has(#pane-home.kb) .nx-nav { display: none; }
+    body:has(#pane-home.kb) { --navh: 0px; }
+    /* every other screen leaves room for the bar (the old tab bar's clearances were larger) */
+  }
+  @media (prefers-reduced-motion: no-preference) { .nx-tab { transition: color .15s ease; } }
 </style>
 </head>
 <body>
@@ -2796,12 +2912,9 @@
            Structure (Day, Rooms, Stuck) lives one tap away in Second Home. Same ids as before, so capture,
            intents, voice and saving are untouched. -->
       <header class="porch-head">
-        <div class="ph-brand"><svg class="ph-mark" viewBox="0 0 1400 1134" aria-hidden="true"><path d="M0 70A70 70 0 0 1 70 0H333Q368.3 0 391.7 26L1116.9 834.1Q1130.3 849 1150.3 849H1400V1064A70 70 0 0 1 1330 1134H985.5Q960.5 1134 943.8 1115.4L215.7 304.2Q205.7 293 190.7 293H0Z"/><path d="M806 0H1330A70 70 0 0 1 1400 70V664Q1400 670 1394 670H1144V288H806Z"/><path d="M0 488Q0 478 10 478H222Q240 478 240 496V849H554V1134H70A70 70 0 0 1 0 1064Z"/></svg><span>NÈNÈMI</span></div>
-        <div class="ph-right">
-          <span class="ph-time" id="porchTime">Morning</span>
-          <button type="button" class="ph-btn" id="secondHomeBtn" onclick="openSecondHome()" aria-label="Second Home" title="Second Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button>
-          <button type="button" class="ph-btn ph-more" onclick="toggleAcctMenu(event)" aria-label="Menu" title="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
-        </div>
+        <div class="ph-brand">NENEMI</div>
+        <span class="ph-time" id="porchTime" hidden>Morning</span>
+        <button type="button" class="ph-btn ph-more" onclick="toggleAcctMenu(event)" aria-label="Account menu" title="Account menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9.6" r="3.2"/><path d="M5.8 18.2c1.4-2.6 3.6-3.9 6.2-3.9s4.8 1.3 6.2 3.9"/></svg></button>
       </header>
 
       <div class="porch-demo" id="porchDemo" hidden><span>You're looking around a sample space.</span><button type="button" onclick="demoMakeItYours()">Make it yours →</button></div>
@@ -2821,10 +2934,17 @@
 
       <form class="porch-bar" id="composerPill" onsubmit="event.preventDefault(); sendCapture();">
         <div class="pb-listen" aria-hidden="true"><span class="pb-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pb-listen-l">Tap when done, or just stop talking.</span></div>
-        <textarea id="composerInput" rows="1" placeholder="Type or hold to talk" aria-label="Type or hold to talk"></textarea>
-        <button type="submit" class="pb-pill pb-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
-        <button type="button" class="pb-pill pb-mic" id="homeMic" aria-label="Hold to talk, or tap to start and stop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        <textarea id="composerInput" rows="1" placeholder="Tell me what is on your mind..." aria-label="Type or hold to talk"></textarea>
+        <button type="button" class="pb-pill pb-mic" id="homeMic" aria-label="Hold to talk, or tap to start and stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+        <button type="submit" class="pb-pill pb-send" aria-label="Send" disabled aria-disabled="true"><span class="pb-send-l">Send</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
+
+      <div class="porch-quick" id="porchQuick">
+        <button type="button" class="pq-chip" onclick="porchQuick('task')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.2l2.6 2.6L16 9.4"/></svg>Add a task</button>
+        <button type="button" class="pq-chip" onclick="porchQuick('day')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan my day</button>
+        <button type="button" class="pq-chip" onclick="porchQuick('dump')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Brain dump</button>
+        <button type="button" class="pq-chip" onclick="porchQuick('stuck')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg>Feeling stuck?</button>
+      </div>
 
       <!-- kept for the code that still reaches for them (uploads, the old + menu, re-entry cards); not shown on the Porch -->
       <div class="porch-kept" hidden>
@@ -3123,7 +3243,7 @@
           <div class="door" onclick="openDoor('tired')">
             <svg class="door-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
             <div class="door-label">I have no energy.</div>
-            <div class="door-sub">Let's shrink the day to match you.</div>
+            <div class="door-sub">A lighter way through. Nothing moves unless you say so.</div>
             <div class="door-why" onclick="event.stopPropagation(); this.classList.toggle('open')"><span class="q">why?</span><span class="a">Low dopamine means high resistance. We lower the bar to create momentum.</span></div>
           </div>
           <div class="door" onclick="openDoor('broke')">
@@ -3150,7 +3270,7 @@
           <button class="stuck-btn primary" onclick="stuckDone()">I did it</button>
           <div class="stuck-actions-row">
             <button class="stuck-btn ghost" onclick="nextNudge()">Give me another</button>
-            <button class="stuck-btn ghost" onclick="go('home')">Breathe with me</button>
+            <button class="stuck-btn ghost" onclick="openBreath('move')">Breathe with me</button>
           </div>
         </div>
         <div class="stuck-note" id="stuckNote"></div>
@@ -3159,6 +3279,19 @@
           <div class="why-body">A tiny, specific action gets you moving before the resistance catches up. Momentum does the rest.</div>
         </div>
         <div class="leave-sanctuary" onclick="go('home')">Leave the sanctuary</div>
+      </div>
+      <div class="stuck-inner st-tool" id="stuckTool" hidden>
+        <div class="stuck-topbar">
+          <button type="button" class="stuck-back" onclick="showDoors()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>The doors</button>
+          <button type="button" class="stuck-x" onclick="go('home')" title="Close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3L3 13" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="st-body" id="stToolBody" tabindex="-1"></div>
+      </div>
+      <div class="stuck-inner st-breath" id="stuckBreath" hidden>
+        <div class="st-breath-ring"><div class="br-ring" id="brRing"></div></div>
+        <div class="stuck-nudge br-phase" id="brPhase" aria-live="polite">In</div>
+        <div class="stuck-sub" id="brSub">Stop whenever you like.</div>
+        <div class="stuck-actions"><button type="button" class="stuck-btn ghost" id="brStop" onclick="stBreathExit()">Stop</button></div>
       </div>
       <div class="stuck-inner stuck-dump" id="stuckDump" hidden>
         <div class="stuck-mark"></div>
@@ -3174,6 +3307,10 @@
           </div>
         </div>
         <div class="chat-log stuck-log" id="stuckLog"></div>
+        <div class="st-after" id="stDumpAfter" hidden>
+          <div class="stuck-sub st-small">Held. Add more whenever you like.</div>
+          <div class="st-links"><button type="button" class="st-link" onclick="openBreath('dump')">A slow breath</button><button type="button" class="st-link" onclick="go('home')">Done for now</button></div>
+        </div>
         <div class="doors-back" onclick="showDoors()">← the doors</div>
       </div>
     </div>
@@ -3216,11 +3353,19 @@
     <!-- LOCKDOWN -->
     <div class="pane" id="pane-lockdown">
       <div class="lockdown-label">[ FOCUS · ONE THING ]</div>
+      <div class="lockdown-pick" id="lockdownPick" hidden>
+        <h2 class="lp-title">Pick one thing.</h2>
+        <p class="lp-sub">Nothing starts until you choose it.</p>
+        <div class="lp-list" id="lpList"></div>
+        <button type="button" class="lp-more" id="lpMore" hidden onclick="go('rooms')"></button>
+        <button type="button" class="lp-empty-go" id="lpEmpty" hidden onclick="porchHome()">Back to the Porch</button>
+      </div>
       <div class="lockdown-inner">
         <div class="lockdown-room" id="lockdownRoom" hidden></div>
         <div class="lockdown-task" id="lockdownTask">Pick final logo direction</div>
         <div class="lockdown-timer" id="lockdownTimer">0:00</div>
         <div class="lockdown-hint">Everything else is put away. This is the only thing here.</div>
+        <button type="button" class="lockdown-start" id="lockdownStart" onclick="startFocusTimer()">Start</button>
         <button type="button" class="lockdown-done" id="lockdownDone" onclick="focusDone()" hidden>That's done.</button>
         <form class="lockdown-leave" id="lockdownLeave" hidden onsubmit="event.preventDefault(); saveLeaveNote();">
           <input id="lockdownLeaveIn" maxlength="200" placeholder="Where did you leave it?" aria-label="Where did you leave it?" autocomplete="off">
@@ -3254,6 +3399,15 @@
         <span class="stuck-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8.5 6 12.5l4 4"/><path d="M6 12.5h8.5a4.5 4.5 0 0 0 4.5-4.5V6"/></svg></span>
         <span class="tab-lb">I'm stuck</span>
       </button>
+    </nav>
+
+    <!-- The phone's five-tab bar (Nov 2026): Porch, Rooms, My Day, Focus, I'm Stuck. Phone only; the desktop keeps its sidebar above. -->
+    <nav class="nx-nav" id="nxNav" aria-label="Main">
+      <button type="button" class="nx-tab" id="nxn-home" onclick="porchFresh()" aria-current="page"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="nx-home" d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/></svg><span>Porch</span></button>
+      <button type="button" class="nx-tab" id="nxn-rooms" onclick="go('rooms')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Rooms</span></button>
+      <button type="button" class="nx-tab" id="nxn-calendar" onclick="go('calendar')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>My Day</span></button>
+      <button type="button" class="nx-tab" id="nxn-focus" onclick="go('lockdown')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/></svg><span>Focus</span></button>
+      <button type="button" class="nx-tab" id="nxn-stuck" onclick="go('stuck')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span>I'm Stuck</span></button>
     </nav>
 
   </div>
@@ -3339,6 +3493,11 @@
   function closeRoomsMegaSoon() {
     roomsMegaCloseT = setTimeout(() => { const el = document.getElementById('roomsMega'); if (el) el.hidden = true; }, 220);
   }
+  // the phone's five-tab bar: which tab a screen belongs to
+  const NAV_TAB = { home: 'home', place: 'home', rooms: 'rooms', roomview: 'rooms', calendar: 'calendar', notes: 'calendar', lockdown: 'focus', stuck: 'stuck', humans: 'stuck' };
+  function syncNav(id) {
+    const tab = NAV_TAB[id]; document.querySelectorAll('#nxNav .nx-tab').forEach(b => { if (b.id === 'nxn-' + (tab === 'home' ? 'home' : tab)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  }
   function go(id) {
     if (id === 'day') id = 'calendar';
     setTimeout(() => { if (typeof pumpToasts === 'function') pumpToasts(); }, 300);
@@ -3347,6 +3506,7 @@
     document.getElementById('pane-' + id).classList.add('active');
     document.querySelectorAll('.nav-item, .tabbar .tab').forEach(n => n.classList.remove('active'));
     const tabMap = { roomview: 'rooms', notes: 'calendar', lockdown: 'stuck', humans: 'stuck', place: 'home' };
+    syncNav(id);
     const nav = document.getElementById('nav-' + id) || document.getElementById('nav-' + (tabMap[id] || ''));
     if (nav) nav.classList.add('active');
     closeDayMenu();
@@ -3359,14 +3519,17 @@
     if (id === 'calendar') scrollCalToNow();
     if (id === 'home') renderHomeReturn();
     if (id === 'place') applyProfileChrome();
+    if (id === 'lockdown') renderFocusPick();
     renderSideRooms();
     document.querySelector('.app').classList.toggle('quiet', id === 'stuck' || id === 'lockdown' || id === 'humans');
-    document.querySelector('.app').classList.toggle('porch-mode', id === 'home'); // the Porch is its own dark screen: no tab bar, no app header
+    document.querySelector('.app').classList.toggle('porch-mode', id === 'home'); // the Porch is its own bright screen: no app header
+    try { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = id === 'home' ? '#F3F3F3' : '#0A0A0A'; } catch (e) {}
     if (id !== 'home') closeSecondHome();
     // transitional: panes still on the dark system get light top-chrome (wordmark/account). Removed per pane as each is converted.
     const darkPanes = ['stuck','lockdown','humans'];
     document.querySelector('.app').classList.toggle('dark-pane', darkPanes.includes(id));
     if (id !== 'stuck') document.querySelector('.app').classList.remove('sanctuary-move'); // leaving Stuck from a small move gives the ··· menu back
+    if (id !== 'stuck') { try { stStop(); } catch (e) {} } // leaving Stuck any way at all cancels a running two-minute offer or breath (Focus's own timer is separate and untouched)
     if (id === 'stuck') showDoors();
     stopVoice();
   }
@@ -3389,43 +3552,45 @@
   }
   let greetTimer = null;
   // an app left open from afternoon into evening says so when they come back to it (unless a conversation is on screen)
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.app.talking')) { porchAsk = null; renderGreeting(); } }); // coming back is a new open: a new ask
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.app.talking')) { porchGreet = null; renderGreeting(); } }); // coming back is a new open: a new line
   function renderGreetingSoon() { clearTimeout(greetTimer); greetTimer = setTimeout(() => { if (!document.getElementById('greetingText').dataset.named && userFirstName()) { document.getElementById('greetingText').dataset.named = '1'; renderGreeting(); } }, 50); }
-  // the Porch's welcome, by time of day: mornings build the day, later it just catches what's up there
-  // the ask rotates each open, never the same twice in a row (Marcos's list, Oct 2026); the line under it stays
-  const PORCH_ASK = {
-    Morning: [["What's on today?", "What's up?", "What's the day looking like?", "What's on your plate?"], "Dump everything in your head. I'll sort it into your day."],
-    Afternoon: [["What's on your mind?", "How's the day treating ya?", "What's happening?", "What's up?"], "Dump it here. I'll sort it out."],
-    Evening: [["How'd the day treat ya?", "What's on your mind?", "What's happening?", "What's up?"], "Dump it here. I'll sort it out."],
-    Hey: [["What's on your mind?"], "Dump it here. I'll sort it out."],
+  // ---- the Porch greeting (v7): rules only, no AI, no network ----
+  // A short, plain line with the preferred name. It follows the local clock for the time word, but from 22:00 to 04:59 it uses a line with
+  // no time in it, so it never remarks on the hour. It never judges, pressures, assumes a feeling, or comments on how often someone shows up.
+  // One line is picked per open and held while it is on screen; the last three are remembered so a line does not come back at once.
+  const GREET_BY_TIME = {
+    Morning: ['Morning, {n}.', 'Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.'],
+    Afternoon: ['Afternoon, {n}.', 'Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.'],
+    Evening: ['Evening, {n}.', 'Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.'],
+    Any: ['Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.', 'Hi there, {n}.'],
   };
-  var porchAsk = null; // { word, text }: picked once per open, so a re-render never swaps it mid-look
-  function pickPorchAsk(word) {
-    if (porchAsk && porchAsk.word === word) return porchAsk.text;
-    const list = PORCH_ASK[word][0]; let last = null; try { last = localStorage.getItem('nenemi.lastAsk'); } catch (e) {}
-    const pool = list.length > 1 ? list.filter(t => t !== last) : list;
-    const text = pool[Math.floor(Math.random() * pool.length)];
-    try { localStorage.setItem('nenemi.lastAsk', text); } catch (e) {}
-    porchAsk = { word, text }; return text;
+  function greetingWord(h) { if (h >= 22 || h < 5) return 'Any'; return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening'; }
+  function greetingPool(word, style) {
+    let pool = (GREET_BY_TIME[word] || GREET_BY_TIME.Any).slice();
+    if (style === 'gentle') pool.push('Good to see you, {n}.');
+    if (style === 'push' || style === 'structure') pool = pool.filter(t => !/^Hello/.test(t));
+    return pool;
+  }
+  function greetingFill(tpl, name) { return name ? tpl.replace('{n}', name) : tpl.replace(/,? \{n\}/, ''); }
+  function pickGreeting(pool, name) {
+    let last = []; try { last = JSON.parse(localStorage.getItem('nenemi.lastGreet') || '[]'); } catch (e) {}
+    let fresh = pool.filter(t => !last.includes(t)); if (!fresh.length) fresh = pool;
+    const tpl = fresh[Math.floor(Math.random() * fresh.length)];
+    try { localStorage.setItem('nenemi.lastGreet', JSON.stringify([tpl, ...last].slice(0, 3))); } catch (e) {}
+    return greetingFill(tpl, name);
+  }
+  var porchGreet = null; // { key, text }: picked once per open, so a re-render never swaps it while someone is looking
+  function greetingFor(word, name, style) {
+    const key = word + '|' + name + '|' + style;
+    if (porchGreet && porchGreet.key === key) return porchGreet.text;
+    const text = pickGreeting(greetingPool(word, style), name); porchGreet = { key, text }; return text;
   }
   function renderGreeting() {
     const intro = document.getElementById('intro'); if (intro) intro.hidden = auth.signedIn || !auth.pk;
     const el = document.getElementById('greetingText'); if (!el) return;
-    const g = greetingLines();
-    const name = userFirstName();
-    const line = g.line.replace(/\*/g, '');
-    const timeWord = g.hello.split(' · ')[0];
-    const small = timeWord;
-    const sublines = {
-      Morning: "Let's get the day started on the right foot.",
-      Afternoon: "How's the day been treating you?",
-      Evening: "Almost done with the day — let's recap it together.",
-      Hey: "No rush. Put it down whenever."
-    };
-    // the Porch: the same welcome every open (Marcos's copy, Sep 2026)
-    const word = /^(Morning|Afternoon|Evening)$/.test(timeWord) ? timeWord : 'Hey';
-    el.innerHTML = `<svg class="pb-glyph" viewBox="0 0 1400 1134" aria-hidden="true"><path d="M0 70A70 70 0 0 1 70 0H333Q368.3 0 391.7 26L1116.9 834.1Q1130.3 849 1150.3 849H1400V1064A70 70 0 0 1 1330 1134H985.5Q960.5 1134 943.8 1115.4L215.7 304.2Q205.7 293 190.7 293H0Z"/><path d="M806 0H1330A70 70 0 0 1 1400 70V664Q1400 670 1394 670H1144V288H806Z"/><path d="M0 488Q0 478 10 478H222Q240 478 240 496V849H554V1134H70A70 70 0 0 1 0 1064Z"/></svg><p class="pb-time">${escapeHtml(word + (name ? ', ' + name.split(' ')[0] : '') + '.')}</p><h1 class="pb-hello">${escapeHtml(pickPorchAsk(word))}</h1><p class="pb-sub">${escapeHtml(PORCH_ASK[word][1])}</p>`;
-    const pt = document.getElementById('porchTime'); if (pt) pt.textContent = word === 'Hey' ? '' : word;
+    const word = greetingWord(new Date().getHours()), name = userFirstName(), style = pf('showUp') || '';
+    el.innerHTML = `<p class="pb-label">The Porch</p><h1 class="pb-hello">${escapeHtml(greetingFor(word, name, style))}</h1>`;
+    const pt = document.getElementById('porchTime'); if (pt) pt.textContent = word === 'Any' ? '' : word;
   }
   // Home capture entries: Write focuses the box, Talk starts voice (reuses the wired mic)
   function focusWrite() { const i = document.getElementById('composerInput'); if (i) i.focus(); }
@@ -4275,6 +4440,7 @@
   function porchHome() { porchFresh(); const p = document.getElementById('pane-home'); if (p) p.classList.add('with-doors'); }
   function porchFresh() {
     const ph = document.getElementById('pane-home'); if (ph) ph.classList.remove('with-doors');
+    const wasHere = !!(ph && ph.classList.contains('active')) && !document.querySelector('.app.talking'); if (!wasHere) porchGreet = null; // tapping Home while looking at it keeps the line; arriving fresh picks a new one
     porchHeroIn();
     const a = document.querySelector('.app'); if (a) a.classList.remove('talking');
     const log = document.getElementById('chatLog'); if (log) log.innerHTML = '';
@@ -4301,12 +4467,25 @@
       if (room) { say(`Opening ${escapeHtml(room.name)}.`); setTimeout(() => openRoom(room.id), 500); return true; }
     }
     // "I need to dump / reset my day / start over"
-    if (/^(dump|brain ?dump|do a brain ?dump|new list|fresh list|a new list|start a list|reset (my )?day|restart (my )?day|start (my day )?over|clear my head|get it (all )?out)\W*$/.test(t)) {
-      say('I’m listening. All of it, in any order. It becomes a fresh room.');
-      const ci = document.getElementById('composerInput'); if (ci) { ci.placeholder = 'Everything that’s in there…'; ci.dataset.dump = '1'; setTimeout(() => ci.focus(), 60); }
-      return true;
-    }
+    if (/^(dump|brain ?dump|do a brain ?dump|new list|fresh list|a new list|start a list|reset (my )?day|restart (my )?day|start (my day )?over|clear my head|get it (all )?out)\W*$/.test(t)) { porchStartDump(say); return true; }
     return false;
+  }
+  // the Brain dump flow: the next message becomes a fresh room (the typed "brain dump" command and the quick action share it)
+  function porchStartDump(say) {
+    say('I’m listening. All of it, in any order. It becomes a fresh room.');
+    const ci = document.getElementById('composerInput'); if (ci) { ci.placeholder = 'Everything that’s in there…'; ci.dataset.dump = '1'; setTimeout(() => ci.focus(), 60); }
+  }
+  // the four action cards under the composer: no new AI behaviour, each is an existing way in
+  function porchQuick(kind) {
+    const ci = document.getElementById('composerInput');
+    if (kind === 'task') { if (ci) { ci.placeholder = 'What’s the task?'; ci.focus(); ci.addEventListener('blur', () => { if (!ci.dataset.dump && !ci.value) applyProfileChrome(); }, { once: true }); } return; }
+    if (kind === 'day') { go('calendar'); return; }
+    if (kind === 'stuck') { go('stuck'); return; }
+    if (kind === 'dump') {
+      const log = document.getElementById('chatLog'); if (!log) return;
+      porchHeroOut(); const a = document.querySelector('.app'); if (a) a.classList.add('talking');
+      porchStartDump(html => { log.innerHTML += `<div class="bubble dos">${html}</div>`; log.scrollTop = log.scrollHeight; });
+    }
   }
   function porchNewRoom(text, source, log) {
     if (!canAddRoom()) { heuristicCapture(text, source, log); return; } // room limit: hold it the usual way
@@ -4337,6 +4516,7 @@
     input.value = ''; input.style.height = '';
     const source = input.dataset.source || 'typed'; delete input.dataset.source;
     captureText(text, source, document.getElementById('stuckLog'));
+    const da = document.getElementById('stDumpAfter'); if (da) da.hidden = false;
   }
   function nowTime() { try { return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
   function captureText(text, source, log, mode) {
@@ -4637,6 +4817,12 @@
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   document.getElementById('composerInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendCapture(); } });
+  // Send is always shown but only live when there is something to send and the mic is not listening
+  (function () {
+    const pill = () => document.getElementById('composerPill'); if (!pill()) return;
+    const sync = () => { const p = pill(), b = p && p.querySelector('.pb-send'); if (!b) return; const off = !p.classList.contains('has-text') || p.classList.contains('listening'); b.disabled = off; b.setAttribute('aria-disabled', off ? 'true' : 'false'); };
+    new MutationObserver(sync).observe(pill(), { attributes: true, attributeFilter: ['class'] }); sync();
+  })();
   function growComposer() {
     const t = document.getElementById('composerInput'); t.style.height = 'auto';
     const talking = document.querySelector('.app').classList.contains('talking');
@@ -4733,9 +4919,9 @@
     const ww = document.querySelector('#pane-stuck .why-works');
     if (ww) { ww.classList.toggle('open', why === 'tell'); if (words) ww.querySelector('.why-body').textContent = WHY_WORKS[named ? 1 : 0]; }
   }
-  function showDoors() { applyStuckProfile(); document.getElementById('doors').hidden = false; document.getElementById('stuckMove').hidden = true; document.getElementById('stuckDump').hidden = true; document.getElementById('stuckNote').textContent = ''; const a = document.querySelector('.app'); if (a) a.classList.remove('sanctuary-move'); }
+  function showDoors() { stStop(); ['stuckTool', 'stuckBreath'].forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; }); const da = document.getElementById('stDumpAfter'); if (da) da.hidden = true; applyStuckProfile(); document.getElementById('doors').hidden = false; document.getElementById('stuckMove').hidden = true; document.getElementById('stuckDump').hidden = true; document.getElementById('stuckNote').textContent = ''; const a = document.querySelector('.app'); if (a) a.classList.remove('sanctuary-move'); }
   function openDoor(state) {
-    document.getElementById('doors').hidden = true;
+    stStop(); document.getElementById('doors').hidden = true;
     const a = document.querySelector('.app'); if (a) a.classList.add('sanctuary-move');
     if (state === 'full') {
       // door 2: putting it down is the move, and it happens right here in the dark
@@ -4743,19 +4929,155 @@
       setTimeout(() => document.getElementById('stuckInput').focus(), 60);
       return;
     }
-    document.getElementById('stuckDump').hidden = true; document.getElementById('stuckMove').hidden = false;
-    setRegroup(state);
-    let note = '';
-    const noteEl = document.getElementById('stuckNote');
-    if (state === 'tired') {
-      const en = pf('energy');
-      if (en === 'track') note = 'Your day stays as it is. Just this one thing.';
-      else if (en === 'ask') { noteEl.innerHTML = `<button type="button" class="stuck-btn ghost stuck-lighter" onclick="document.getElementById('stuckNote').textContent = lowEnergyDay(${pf('energy') === 'little' ? 3 : 2})">Make today lighter?</button>`; return; }
-      else note = lowEnergyDay(en === 'little' ? 3 : 2);
-    }
-    if (state === 'broke') note = slideForward();
-    if (state === 'start' && pf('why') !== 'just') note = "Your brain sees the whole thing as a mountain. We're looking for the fork.";
-    noteEl.textContent = note;
+    document.getElementById('stuckDump').hidden = true;
+    if (state === 'start') return stStartPick();
+    if (state === 'tired') return stEnergy();
+    if (state === 'broke') return stBack();
+    openMove(state);
+  }
+  // ---------- I'm Stuck: a real tool behind each door (Nov 2026) ----------
+  // Local and rules-based: no AI, no network. Nothing here moves, reschedules or completes anything without a preview and a tap on a
+  // clearly named button. The doors screen shows no task details; the person's own saved context appears only after a door is chosen.
+  let stCtx = { room: null, loop: null, text: '', move: '' }, stOpts = [], stRun = null, stBreath = null, stLastHtml = '', stOneAt = 0;
+  const ST_SIZES = [['Open it and look at it.', 'Write one rough line.', 'Gather what it needs.', 'Two minutes of it, then stop.'], ['Just open it.', 'Just name the first piece.', 'Sit with it for 30 seconds.']];
+  const stReduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function stHide() { ['doors', 'stuckMove', 'stuckDump', 'stuckTool', 'stuckBreath'].forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; }); }
+  function stStop() { if (stRun) { clearTimeout(stRun.t); stRun = null; } if (stBreath) { clearTimeout(stBreath.t); stBreath = null; } }
+  function stShow(html) {
+    stStop(); stHide(); stLastHtml = html;
+    const t = document.getElementById('stuckTool'), body = document.getElementById('stToolBody'); body.innerHTML = html; t.hidden = false;
+    const a = document.querySelector('.app'); if (a) a.classList.add('sanctuary-move');
+    try { body.focus({ preventScroll: true }); document.getElementById('pane-stuck').scrollTop = 0; } catch (e) {}
+  }
+  function stSavedSteps(room) {
+    const rs = (room ? [room] : rooms.filter(r => !r.archived && !r.demo)).slice().sort((a, b) => (lastTouch(b) || 0) - (lastTouch(a) || 0));
+    const all = []; rs.forEach(r => (r.loops || []).forEach(l => { if (l && !l.resolved && l.text && all.length < 30) all.push({ room: r, loop: l, text: l.text }); }));
+    const seen = new Set(), first = []; all.forEach(x => { if (!seen.has(x.room.id)) { seen.add(x.room.id); first.push(x); } });
+    return first.concat(all.filter(x => !first.includes(x))).slice(0, 3);
+  }
+  const stBtn = (cls, fn, label, sub) => `<button type="button" class="${cls}" onclick="${fn}">${escapeHtml(label)}${sub ? `<small>${escapeHtml(sub)}</small>` : ''}</button>`;
+  const stHead = (eyebrow, title, sub) => `<div class="stuck-eyebrow">${escapeHtml(eyebrow)}</div><div class="stuck-nudge st-title">${escapeHtml(title)}</div>${sub ? `<div class="stuck-sub">${escapeHtml(sub)}</div>` : ''}`;
+  // the old one-small-move screen, still one tap away from every tool (it changes nothing)
+  function openMove(state) {
+    stStop(); stHide(); const a = document.querySelector('.app'); if (a) a.classList.add('sanctuary-move');
+    document.getElementById('stuckMove').hidden = false; setRegroup(state);
+    document.getElementById('stuckNote').textContent = state === 'start' && pf('why') !== 'just' ? "Your brain sees the whole thing as a mountain. We're looking for the fork." : '';
+  }
+
+  // door 1: find a small first step, then an offer to stay with them for two minutes
+  function stStartPick(room) {
+    const steps = stSavedSteps(room); stOpts = steps;
+    stShow(stHead('A way in', "Let's find a small first step.", steps.length ? 'Pick what is closest, or put something else down.' : 'Put down what is hard to start. A rough version is fine.')
+      + `<div class="st-list">${steps.map((x, i) => stBtn('st-opt', `stChoose(${i})`, x.text, x.room.name)).join('')}</div>`
+      + `<form class="st-else" onsubmit="event.preventDefault(); stElse(this)"><input maxlength="140" placeholder="Something else…" aria-label="Something else" autocomplete="off"><button type="submit" class="st-main">Use this</button></form>`
+      + `<div class="st-links">${stBtn('st-link', "openMove('start')", 'A small move instead')}</div>`);
+  }
+  function stChoose(i) { const x = stOpts[i]; if (!x) return; stCtx = { room: x.room, loop: x.loop, text: x.text, move: '' }; stSize(0); }
+  function stElse(f) { const v = (f.querySelector('input').value || '').trim(); if (!v) return; stCtx = { room: null, loop: null, text: v, move: '' }; stSize(0); }
+  function stSize(tier) {
+    stOpts = ST_SIZES[tier];
+    stShow(stHead('How small?', stCtx.text, tier ? 'Even smaller is fine.' : 'How small can the first piece be?')
+      + `<div class="st-list">${stOpts.map((m, i) => stBtn('st-opt', `stMove(${i})`, m)).join('')}</div>`
+      + `<div class="st-links">${tier ? '' : stBtn('st-link', 'stSize(1)', 'Even smaller')}${stBtn('st-link', 'stStartPick()', 'Back')}</div>`);
+  }
+  function stMove(i) { stCtx.move = stOpts[i] || ''; stRunView(); }
+  function stRunView() {
+    stShow(stHead('Just this', stCtx.move, stCtx.text)
+      + `<div class="st-ring" id="stRing" aria-hidden="true"><svg viewBox="0 0 120 120" width="132" height="132"><circle class="st-ring-bg" cx="60" cy="60" r="54"/><circle class="st-ring-fg" id="stRingFg" cx="60" cy="60" r="54" pathLength="100"/></svg></div>`
+      + `<div class="stuck-actions" id="stRunActions">${stBtn('stuck-btn primary', 'stRunStart()', 'Stay with me for two minutes')}<div class="stuck-sub st-small">No pressure to do anything after.</div></div>`
+      + `<div class="st-links">${stBtn('st-link', 'openBreath(\'tool\')', 'A slow breath first')}${stBtn('st-link', 'stSize(0)', 'Back')}</div>`);
+  }
+  function stRunStart() {
+    const fg = document.getElementById('stRingFg'), acts = document.getElementById('stRunActions'); if (!fg || !acts) return;
+    acts.innerHTML = `<div class="stuck-sub st-small" id="stRunMsg">${stReduced() ? 'Two minutes. Stay as long as you like.' : 'Here with you.'}</div>` + stBtn('stuck-btn ghost', 'stRunEnd()', "I'm done for now");
+    if (!stReduced()) { fg.style.transition = 'stroke-dashoffset 120s linear'; requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = '0'; })); }
+    else fg.style.strokeDashoffset = '50';
+    stRun = { t: setTimeout(stRunEnd, 120000) };
+  }
+  function stRunEnd() {
+    const canFocus = !!(stCtx.loop && stCtx.room);
+    stShow(stHead('A start', "That's a start.", 'Whatever happened in that time counts.')
+      + `<div class="stuck-actions">${canFocus ? stBtn('stuck-btn primary', 'stFocus()', 'Open it in Focus') : ''}${stBtn(canFocus ? 'stuck-btn ghost' : 'stuck-btn primary', "go('home')", 'Back to the Porch')}</div>`);
+  }
+  function stFocus() { const r = stCtx.room, l = stCtx.loop; if (!r || !l) return; currentRoom = r; focusOnLoop(l.text, r.loops.indexOf(l), undefined, { ready: true }); }
+
+  // door 3: a lighter approach. A preview first; nothing moves unless they say so.
+  function stEnergy() {
+    stShow(stHead('A lighter way', 'A lighter way through.', 'Nothing changes unless you say so.')
+      + `<div class="st-list">${stBtn('st-opt', 'stOne(0)', 'Just one thing', 'One step, everything else out of view')}${stBtn('st-opt', 'stRest()', 'Rest is a plan too', 'Nothing is asked of you')}${stBtn('st-opt', 'stLighter()', 'Show me a lighter day', 'A preview. Nothing moves yet')}</div>`
+      + `<div class="st-links">${stBtn('st-link', "openMove('tired')", 'A small move instead')}</div>`);
+  }
+  function stOneCandidates() {
+    const out = []; (events[dkey(new Date())] || []).forEach(e => { if (e && !e.done && e.name) { const r = e.room ? rooms.find(x => x.id === e.room) : null; out.push({ text: e.name, room: r, ev: e }); } });
+    stSavedSteps().forEach(x => { if (!out.some(o => o.text === x.text)) out.push({ text: x.text, room: x.room, loop: x.loop }); });
+    return out;
+  }
+  function stOne(i) {
+    const c = stOneCandidates(); stOneAt = c.length ? ((i % c.length) + c.length) % c.length : 0; const x = c[stOneAt]; stOpts = c;
+    if (!x) { stShow(stHead('One thing', 'Nothing is waiting right now.', "That's allowed.") + `<div class="stuck-actions">${stBtn('stuck-btn ghost', "go('home')", 'Back to the Porch')}</div>`); return; }
+    stShow(stHead('Just one', x.text, x.room ? x.room.name : '') + `<div class="stuck-actions">${stBtn('stuck-btn primary', 'stOneGo()', 'Open it in Focus')}${c.length > 1 ? stBtn('stuck-btn ghost', `stOne(${stOneAt + 1})`, 'Show me another') : ''}${stBtn('stuck-btn ghost', 'stEnergy()', 'Not now')}</div>`);
+  }
+  function stOneGo() { const x = stOpts[stOneAt]; if (!x) return; currentRoom = x.room || null; if (x.ev) focusOnLoop(x.text, undefined, x.ev, { ready: true }); else if (x.room && x.loop) focusOnLoop(x.text, x.room.loops.indexOf(x.loop), undefined, { ready: true }); else focusOnLoop(x.text, undefined, undefined, { ready: true }); }
+  function stRest() { stShow(stHead('Rest', 'Rest counts.', 'Nothing is due from you right now. Everything stays exactly where it is.') + `<div class="stuck-actions">${stBtn('stuck-btn ghost', "openBreath('tool')", 'A slow breath')}${stBtn('stuck-btn primary', "go('home')", 'Back to the Porch')}</div>`); }
+  function lowEnergyPlan(keepN) {
+    const list = dayList(today), nowH = today.getHours() + today.getMinutes() / 60, ahead = list.filter(e => e.end > nowH).sort((a, b) => a.start - b.start), keep = [], move = []; let blocks = 0;
+    ahead.forEach(e => { if (e.kind === 'fixed') keep.push(e); else if (e.kind === 'buffer') { /* re-added on apply */ } else if (blocks < keepN) { keep.push(e); blocks++; } else move.push(e); });
+    return { keep, move };
+  }
+  function stLighter() {
+    const n = pf('energy') === 'little' ? 3 : 2, p = lowEnergyPlan(n);
+    if (!p.keep.length && !p.move.length) { stShow(stHead('A lighter day', 'Nothing left on today.', "That's allowed.") + `<div class="stuck-actions">${stBtn('stuck-btn ghost', 'stEnergy()', 'Back')}</div>`); return; }
+    const li = a => a.map(e => `<li>${escapeHtml(e.name)}</li>`).join('');
+    stShow(stHead('A lighter day', 'Here is what it could look like.', 'This is a preview. Nothing has moved.')
+      + `<div class="st-preview"><div class="st-pv-h">Stays today</div><ul>${li(p.keep) || '<li>Nothing</li>'}</ul>${p.move.length ? `<div class="st-pv-h">Could go to tomorrow</div><ul>${li(p.move)}</ul>` : ''}</div>`
+      + `<div class="stuck-actions">${p.move.length ? stBtn('stuck-btn primary', `stLighterApply(${n})`, 'Make today lighter') : ''}${stBtn('stuck-btn ghost', 'stEnergy()', p.move.length ? 'Leave it as it is' : 'Back')}</div>`);
+  }
+  function stLighterApply(n) { const msg = lowEnergyDay(n); stShow(stHead('Done', 'Today is lighter.', msg) + `<div class="stuck-actions">${stBtn('stuck-btn primary', "go('home')", 'Back to the Porch')}${stBtn('stuck-btn ghost', "go('calendar')", 'See my day')}</div>`); }
+
+  // door 4: reconnect with what was saved. Context appears only now, after the door was chosen.
+  function stBack() {
+    const recent = rooms.filter(r => !r.demo && !r.archived && lastTouch(r)).sort((a, b) => lastTouch(b) - lastTouch(a))[0];
+    const nowH = today.getHours() + today.getMinutes() / 60, slipped = dayList(today).filter(e => e.kind === 'block' && !e.anytime && e.end <= nowH && !e.done);
+    let body = '';
+    if (recent) {
+      const last = (recent.log || []).find(e => e.source !== 'auto-routed' && e.text) || (recent.log || [])[0];
+      const q = last && last.text ? (last.text.length > 150 ? last.text.slice(0, 150).replace(/\s+\S*$/, '') + '…' : last.text) : '';
+      body += `<div class="st-card"><div class="st-card-h">${escapeHtml(recent.name)}</div>${q ? `<div class="st-card-q">“${escapeHtml(q)}”</div>` : ''}</div>`
+        + `<div class="st-list">${stBtn('st-opt', 'stBackOpen()', 'Open ' + recent.name)}${stBtn('st-opt', 'stBackStep()', 'A small first step from here')}</div>`;
+    } else body += `<div class="st-list">${stBtn('st-opt', 'stStartPick()', 'Find a small first step')}</div>`;
+    if (slipped.length) body += `<div class="st-links">${stBtn('st-link', 'stSlidePreview()', 'See what could move forward')}</div>`;
+    stCtx.backRoom = recent || null;
+    stShow(stHead('Picking up', recent ? 'Here is where things were.' : 'A fresh start is fine.', recent ? '' : 'Nothing to pick up yet.') + body + `<div class="st-links">${stBtn('st-link', "openMove('broke')", 'A small move instead')}</div>`);
+  }
+  function stBackOpen() { const r = stCtx.backRoom; if (r) openRoom(r.id); }
+  function stBackStep() { stStartPick(stCtx.backRoom || undefined); }
+  function stSlidePreview() {
+    const nowH = today.getHours() + today.getMinutes() / 60, slipped = dayList(today).filter(e => e.kind === 'block' && !e.anytime && e.end <= nowH && !e.done);
+    stShow(stHead('Earlier today', 'These could move forward.', 'A preview. Nothing has moved. They would take the next open time, or tomorrow.')
+      + `<div class="st-preview"><ul>${slipped.map(e => `<li>${escapeHtml(e.name)}</li>`).join('')}</ul></div>`
+      + `<div class="stuck-actions">${stBtn('stuck-btn primary', 'stSlideApply()', 'Move them forward')}${stBtn('stuck-btn ghost', 'stBack()', 'Leave them as they are')}</div>`);
+  }
+  function stSlideApply() { const msg = slideForward(); stShow(stHead('Done', 'Moved forward.', msg) + `<div class="stuck-actions">${stBtn('stuck-btn primary', "go('calendar')", 'See my day')}${stBtn('stuck-btn ghost', "go('home')", 'Back to the Porch')}</div>`); }
+
+  // a slow breath: always optional, Stop is always on screen, and it returns to where the person was
+  function openBreath(from) {
+    const prev = stLastHtml; stStop(); stHide(); stBreath = { from, prev, n: 0, t: null };
+    const a = document.querySelector('.app'); if (a) a.classList.add('sanctuary-move');
+    const b = document.getElementById('stuckBreath'); b.hidden = false; b.classList.remove('done'); document.getElementById('brRing').className = 'br-ring';
+    document.getElementById('brPhase').textContent = stReduced() ? 'In…' : 'In'; document.getElementById('brSub').textContent = 'Stop whenever you like.';
+    document.getElementById('brStop').textContent = 'Stop';
+    try { document.getElementById('brStop').focus({ preventScroll: true }); } catch (e) {}
+    stBreathIn();
+  }
+  function stBreathIn() {
+    if (!stBreath) return; if (stBreath.n >= 5) return stBreathEnd();
+    document.getElementById('brPhase').textContent = 'In'; document.getElementById('brRing').className = 'br-ring in'; stBreath.t = setTimeout(stBreathOut, 4000);
+  }
+  function stBreathOut() { if (!stBreath) return; document.getElementById('brPhase').textContent = 'Out'; document.getElementById('brRing').className = 'br-ring out'; stBreath.n++; stBreath.t = setTimeout(stBreathIn, 6000); }
+  function stBreathEnd() { document.getElementById('brPhase').textContent = "That's enough."; document.getElementById('brSub').textContent = ''; document.getElementById('brRing').className = 'br-ring'; document.getElementById('brStop').textContent = 'Back'; document.getElementById('stuckBreath').classList.add('done'); if (stBreath) clearTimeout(stBreath.t); }
+  function stBreathExit() {
+    const b = stBreath; stStop(); document.getElementById('stuckBreath').hidden = true;
+    if (b && b.from === 'tool' && b.prev) stShow(b.prev); else if (b && b.from === 'move') { stHide(); document.getElementById('stuckMove').hidden = false; } else showDoors();
   }
   // door 3: keep what's fixed, keep two blocks, everything else goes to tomorrow, 15 minutes of air between what's left
   function lowEnergyDay(keepN) {
@@ -4785,10 +5107,44 @@
     return `${missed.length} thing${missed.length === 1 ? '' : 's'} moved forward${tomorrow ? `, ${tomorrow} to tomorrow` : ''}. Nothing is overdue. It just moved.`;
   }
 
+  // Focus opened with nothing chosen (the tab): list what is open and let the person pick. Choosing one shows a ready state with an explicit Start.
+  let focusSession = false;
+  function renderFocusPick() {
+    const pane = document.getElementById('pane-lockdown'); if (!pane) return;
+    const picking = !focusSession; pane.classList.toggle('picking', picking);
+    const box = document.getElementById('lockdownPick'); box.hidden = !picking; if (!picking) return;
+    const rows = [], names = new Set();
+    (events[dkey(new Date())] || []).forEach(e => { if (e && !e.done && e.name) { names.add(e.name); const r = e.room ? rooms.find(x => x.id === e.room) : null; rows.push({ text: e.name, room: r }); } });
+    rooms.forEach(r => (r.loops || []).forEach((l, i) => { if (l && !l.resolved && l.text && !names.has(l.text)) rows.push({ text: l.text, room: r, idx: i }); }));
+    const MAX = 5, shown = rows.slice(0, MAX), more = rows.length - shown.length;
+    const list = document.getElementById('lpList'); list.innerHTML = '';
+    shown.forEach(x => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lp-row';
+      b.innerHTML = escapeHtml(x.text) + (x.room ? `<small>${escapeHtml(x.room.name)}</small>` : '');
+      b.onclick = () => { currentRoom = x.room || null; focusOnLoop(x.text, x.idx, undefined, { ready: true }); };
+      list.appendChild(b);
+    });
+    const mb = document.getElementById('lpMore'); mb.hidden = more <= 0; if (more > 0) mb.textContent = `${more} more in Rooms`;
+    const empty = !rows.length; document.getElementById('lpEmpty').hidden = !empty;
+    document.querySelector('#lockdownPick .lp-title').textContent = empty ? 'Nothing open right now.' : 'Pick one thing.';
+    document.querySelector('#lockdownPick .lp-sub').textContent = empty ? 'Anything you add will show up here.' : 'Nothing starts until you choose it.';
+  }
+  function startFocusTimer() {
+    const pane = document.getElementById('pane-lockdown'); pane.classList.remove('ready');
+    document.getElementById('lockdownDone').hidden = !lockdownLoop;
+    lockdownSeconds = 0; document.getElementById('lockdownTimer').textContent = '0:00';
+    clearInterval(lockdownInterval);
+    lockdownInterval = setInterval(() => {
+      lockdownSeconds++;
+      const m = Math.floor(lockdownSeconds / 60), s = lockdownSeconds % 60;
+      document.getElementById('lockdownTimer').textContent = m + ':' + String(s).padStart(2, '0');
+    }, 1000);
+  }
   let lockdownSeconds = 0;
   let lockdownInterval = null;
   let lockdownLoop = null; // the loop being sat with: { room, idx }, so "That's done." closes the right one
-  function focusOnLoop(taskText, idx) {
+  // opts.ready: show the step with an explicit Start; no timer runs until it is pressed (used when a step is picked in Focus)
+  function focusOnLoop(taskText, idx, ev, opts) {
     const room = currentRoom;
     if (room && !(idx >= 0)) idx = room.loops.findIndex(l => !l.resolved && l.text === taskText);
     lockdownLoop = room && idx >= 0 && room.loops[idx] && !room.loops[idx].resolved ? { room, idx } : null;
@@ -4798,15 +5154,10 @@
     const lv = document.getElementById('lockdownLeave'); if (lv) lv.hidden = true;
     document.getElementById('pane-lockdown').classList.remove('finished');
     document.getElementById('lockdownTask').textContent = taskText;
-    lockdownSeconds = 0;
-    document.getElementById('lockdownTimer').textContent = '0:00';
-    clearInterval(lockdownInterval);
-    lockdownInterval = setInterval(() => {
-      lockdownSeconds++;
-      const m = Math.floor(lockdownSeconds / 60);
-      const s = lockdownSeconds % 60;
-      document.getElementById('lockdownTimer').textContent = m + ':' + String(s).padStart(2, '0');
-    }, 1000);
+    lockdownSeconds = 0; document.getElementById('lockdownTimer').textContent = '0:00'; clearInterval(lockdownInterval);
+    if (opts && opts.ready) { document.getElementById('pane-lockdown').classList.add('ready'); document.getElementById('lockdownDone').hidden = true; }
+    else startFocusTimer();
+    focusSession = true;
     go('lockdown');
   }
 
@@ -4835,7 +5186,7 @@
   function focusDone() {
     const pane = document.getElementById('pane-lockdown');
     if (!lockdownLoop || pane.classList.contains('finished')) return;
-    clearInterval(lockdownInterval);
+    clearInterval(lockdownInterval); focusSession = false;
     const { room, idx } = lockdownLoop; lockdownLoop = null;
     finishLoop(room, idx, lockdownSeconds);
     pane.classList.add('finished');
@@ -4858,7 +5209,7 @@
     const leave = document.getElementById('lockdownLeave');
     if (leave && pfLeaveNote() && currentRoom && leave.hidden) { leave.hidden = false; const i = document.getElementById('lockdownLeaveIn'); i.value = ''; setTimeout(() => i.focus(), 40); return; }
     if (leave) leave.hidden = true;
-    clearInterval(lockdownInterval);
+    clearInterval(lockdownInterval); focusSession = false;
     lockdownLoop = null;
     if (currentRoom && lockdownSeconds >= 120) {
       const mins = Math.round(lockdownSeconds / 60);
@@ -4919,7 +5270,7 @@
   // the parts of the app that change shape from the answers, applied wherever they show
   function applyProfileChrome() {
     const ci = document.getElementById('composerInput');
-    if (ci && !ci.dataset.dump) ci.placeholder = 'Type or hold to talk';
+    if (ci && !ci.dataset.dump) ci.placeholder = 'Tell me what is on your mind...';
     // Home cards: what they said matters most leads
     const order = ['rooms', 'day', 'stuck', 'humans'];
     const lead = { track: 'rooms', next: 'day', lighter: 'day' }[pf('useful')];
