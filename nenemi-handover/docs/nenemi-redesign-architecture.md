@@ -1,6 +1,6 @@
 # NÈNÈMI redesign: process, navigation architecture, shared components
 
-Status: Nov 2026 (rebuilt Dec 2026 after the original branch was lost). **Implemented locally: the Porch v7, the phone five-tab bar, the Focus entry state, the I'm Stuck tools and the Rooms list; everything else below is still planning.** Everything is local on `claude/phase1-task-identity`; nothing is pushed, merged, deployed or released. The Stage 2C legacy sync-code migration stays disabled (`POST /api/code?action=migrate` answers `403 migration_disabled`) and is unrelated to this redesign.
+Status: Nov 2026 (rebuilt Dec 2026 after the original branch was lost). **Implemented locally: the Porch v7, the phone five-tab bar, the Focus entry state, the I'm Stuck tools and the Rooms list; everything else below is still planning.** Everything is local on `claude/redesign-rebuild`; nothing is pushed, merged, deployed or released. The sync-code security and task-identity work that existed on the lost branch is **not** part of this rebuild; see the note in `CLAUDE.md` and the hand-off message.
 
 ## 1. Process and order (Marcos, Oct 2026)
 One screen at a time. For each: Marcos supplies the reference, Claude compares it with the real app, implements the visual change without replacing the existing technology, runs the relevant tests, sends screenshots of the real implementation, and Marcos approves before the next screen starts.
