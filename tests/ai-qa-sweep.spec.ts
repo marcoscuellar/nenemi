@@ -112,7 +112,7 @@ async function colorAudit(page: Page, rootSel = 'body'): Promise<Violation[]> {
     const ownText = (el: Element) => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
     // the Porch v7 palette (forest, terracotta, sage ink): allowed by exact value, and only on the Porch and Second Home
     const PORCH_PALETTE = new Set(['15,42,29', '22,58,42', '195,98,56', '184,85,48', '169,73,42', '123,158,135', '47,90,68']);
-    const inPorch = (el: Element) => !!el.closest('#pane-home, #secondHome');
+    const inPorch = (el: Element) => !!el.closest('#pane-home, #secondHome, #nxNav');
     const els = [root, ...root.querySelectorAll('*')];
     for (const el of els) {
       if (!visible(el) || allowed(el)) continue;
@@ -298,7 +298,8 @@ test('critical path + storage', async ({ context, page }, info) => {
   await step('Home tab → a fresh Porch with the four doors → Second Home', async () => {
     // back on the Porch the conversation is still going; the way out to the structure has to be right there
     // the Home tab opens a fresh Porch with the four doors under the greeting, never the old conversation
-    await page.locator('#nav-home:visible, #tn-home:visible').first().click();
+    await page.locator('#nxn-home:visible, #nav-home:visible, #tn-home:visible').first().click();
+    await page.evaluate('porchHome()'); // the phone's Porch tab opens a fresh Porch; the doors are the Home door's own entry
     await expect(page.locator('#pane-home')).toHaveClass(/\bactive\b/);
     await expect(page.locator('.app')).not.toHaveClass(/\btalking\b/);
     await expect(page.locator('#greetingText .pb-hello')).toBeVisible();

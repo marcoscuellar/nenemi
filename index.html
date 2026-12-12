@@ -2490,6 +2490,29 @@
     .nx-task-check::after, .nx-row-jump::after, .nx-bump::after, .nx-row-link::after, .nx-text-button::after, .nx-crumb button::after, .nx-shrink button::after, #pane-home .porch-demo button::after, .nx-pace::after {
       content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
   }
+  /* ===== The phone's five-tab bar (Nov 2026). Phone only; the desktop sidebar is untouched. ===== */
+  .nx-nav { display: none; }
+  @media (max-width: 899px) {
+    :root { --navh: calc(64px + env(safe-area-inset-bottom, 0px)); }
+    .tabbar { display: none !important; }
+    .nx-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; height: var(--navh); box-sizing: border-box; padding: 0 4px env(safe-area-inset-bottom, 0px);
+      background: #FFFFFF; border-top: 1px solid rgba(15,42,29,.08); --nx-ink: #0F2A1D; --nx-muted: #66717A; font-family: 'Inter', system-ui, sans-serif; }
+    .nx-tab { position: relative; flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: none; border: 0; padding: 6px 0 4px; color: var(--nx-muted); font: 500 12px/1.1 'Inter', system-ui, sans-serif; cursor: pointer; }
+    .nx-tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nx-tab svg { stroke-width: 1.6; }
+    .nx-tab[aria-current="page"] { color: var(--nx-ink); font-weight: 700; }
+    .nx-tab[aria-current="page"] svg { stroke-width: 1.8; }
+    .nx-tab[aria-current="page"] .nx-home { fill: currentColor; }
+    .nx-tab[aria-current="page"]::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 28px; height: 2px; margin-left: -14px; border-radius: 2px; background: #C36238; }
+    .nx-tab:focus-visible { outline: 2px solid #0F2A1D; outline-offset: -4px; border-radius: 8px; }
+    .app.dark-pane .nx-nav { background: #0D0D0F; border-top-color: #232326; --nx-muted: #A1A1AA; --nx-ink: #F4F1EA; }
+    .app.dark-pane .nx-tab:focus-visible { outline-color: #F4F1EA; }
+    body:has(#pane-home.kb) .nx-nav { display: none; }
+    body:has(#pane-home.kb) { --navh: 0px; }
+    /* every other screen leaves room for the bar (the old tab bar's clearances were larger) */
+  }
+  @media (prefers-reduced-motion: no-preference) { .nx-tab { transition: color .15s ease; } }
 </style>
 </head>
 <body>
@@ -3292,6 +3315,15 @@
       </button>
     </nav>
 
+    <!-- The phone's five-tab bar (Nov 2026): Porch, Rooms, My Day, Focus, I'm Stuck. Phone only; the desktop keeps its sidebar above. -->
+    <nav class="nx-nav" id="nxNav" aria-label="Main">
+      <button type="button" class="nx-tab" id="nxn-home" onclick="porchFresh()" aria-current="page"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="nx-home" d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/></svg><span>Porch</span></button>
+      <button type="button" class="nx-tab" id="nxn-rooms" onclick="go('rooms')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Rooms</span></button>
+      <button type="button" class="nx-tab" id="nxn-calendar" onclick="go('calendar')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>My Day</span></button>
+      <button type="button" class="nx-tab" id="nxn-focus" onclick="go('lockdown')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/></svg><span>Focus</span></button>
+      <button type="button" class="nx-tab" id="nxn-stuck" onclick="go('stuck')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span>I'm Stuck</span></button>
+    </nav>
+
   </div>
 </div>
 
@@ -3375,6 +3407,11 @@
   function closeRoomsMegaSoon() {
     roomsMegaCloseT = setTimeout(() => { const el = document.getElementById('roomsMega'); if (el) el.hidden = true; }, 220);
   }
+  // the phone's five-tab bar: which tab a screen belongs to
+  const NAV_TAB = { home: 'home', place: 'home', rooms: 'rooms', roomview: 'rooms', calendar: 'calendar', notes: 'calendar', lockdown: 'focus', stuck: 'stuck', humans: 'stuck' };
+  function syncNav(id) {
+    const tab = NAV_TAB[id]; document.querySelectorAll('#nxNav .nx-tab').forEach(b => { if (b.id === 'nxn-' + (tab === 'home' ? 'home' : tab)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  }
   function go(id) {
     if (id === 'day') id = 'calendar';
     setTimeout(() => { if (typeof pumpToasts === 'function') pumpToasts(); }, 300);
@@ -3383,6 +3420,7 @@
     document.getElementById('pane-' + id).classList.add('active');
     document.querySelectorAll('.nav-item, .tabbar .tab').forEach(n => n.classList.remove('active'));
     const tabMap = { roomview: 'rooms', notes: 'calendar', lockdown: 'stuck', humans: 'stuck', place: 'home' };
+    syncNav(id);
     const nav = document.getElementById('nav-' + id) || document.getElementById('nav-' + (tabMap[id] || ''));
     if (nav) nav.classList.add('active');
     closeDayMenu();
