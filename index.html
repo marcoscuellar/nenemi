@@ -659,6 +659,24 @@
   #pane-lockdown.finished .lockdown-inner, #pane-lockdown.finished .lockdown-exit { opacity: 0; transition: opacity 0.2s ease; }
   .lockdown-exit { position: absolute; bottom: 40px; left: 0; right: 0; text-align: center; background: none; border: none; color: var(--faint); font-family: var(--font-mono); font-size: 12px; cursor: pointer; }
 
+  /* Focus with nothing chosen: a calm list to pick from; choosing one shows a ready state with an explicit Start. Nothing starts on its own. */
+  #pane-lockdown.picking .lockdown-inner, #pane-lockdown.picking .lockdown-exit { display: none; }
+  .lockdown-start { display: none; margin-top: 30px; min-height: 48px; padding: 0 34px; border-radius: 999px; border: 0; background: #F4F1EA; color: #0A0A0A; font: 700 16px/1 var(--font-body); cursor: pointer; }
+  #pane-lockdown.ready .lockdown-start { display: inline-flex; align-items: center; }
+  #pane-lockdown.ready .lockdown-timer { visibility: hidden; }
+  .lockdown-start:focus-visible { outline: 2px solid #F4F1EA; outline-offset: 3px; }
+  .lockdown-pick { position: relative; z-index: 1; width: calc(100% - 36px); max-width: 460px; max-height: calc(100% - 200px); overflow-y: auto; display: flex; flex-direction: column; }
+  .lockdown-pick[hidden] { display: none; }
+  .lp-title { font: 700 28px/1.2 var(--font-display); margin: 0; color: #F4F1EA; }
+  .lp-sub { margin: 8px 0 22px; font-size: 14px; color: #A9B4BA; }
+  .lp-list { display: flex; flex-direction: column; gap: 10px; }
+  .lp-row { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 56px; padding: 12px 16px; text-align: left; cursor: pointer;
+    background: #1E2A31; border: 1px solid #2C3A40; border-radius: 16px; color: #F4F1EA; font: 600 15px/1.35 var(--font-body); }
+  .lp-row:hover { background: #24323A; }
+  .lp-row:focus-visible, .lp-more:focus-visible, .lp-empty-go:focus-visible { outline: 2px solid #F4F1EA; outline-offset: 2px; }
+  .lp-row small { font: 400 13px/1.3 var(--font-body); color: #A9B4BA; }
+  .lp-more, .lp-empty-go { margin-top: 14px; align-self: flex-start; min-height: 44px; padding: 0 4px; background: none; border: 0; color: #A9B4BA; font: 500 14px/1 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .lp-empty-go { margin-top: 18px; padding: 0 20px; border: 1px solid #2C3A40; border-radius: 999px; text-decoration: none; color: #F4F1EA; }
   .friction-overlay { position: absolute; inset: 0; background: rgba(5,6,4,0.9); display: flex; align-items: center; justify-content: center; z-index: 60; }
   .friction-card { background: var(--surface); border: 1px solid var(--line2); border-radius: 4px; padding: 28px; width: 380px; }
   .friction-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--sage-text); letter-spacing: 0.06em; }
@@ -3275,11 +3293,19 @@
     <!-- LOCKDOWN -->
     <div class="pane" id="pane-lockdown">
       <div class="lockdown-label">[ FOCUS · ONE THING ]</div>
+      <div class="lockdown-pick" id="lockdownPick" hidden>
+        <h2 class="lp-title">Pick one thing.</h2>
+        <p class="lp-sub">Nothing starts until you choose it.</p>
+        <div class="lp-list" id="lpList"></div>
+        <button type="button" class="lp-more" id="lpMore" hidden onclick="go('rooms')"></button>
+        <button type="button" class="lp-empty-go" id="lpEmpty" hidden onclick="porchHome()">Back to the Porch</button>
+      </div>
       <div class="lockdown-inner">
         <div class="lockdown-room" id="lockdownRoom" hidden></div>
         <div class="lockdown-task" id="lockdownTask">Pick final logo direction</div>
         <div class="lockdown-timer" id="lockdownTimer">0:00</div>
         <div class="lockdown-hint">Everything else is put away. This is the only thing here.</div>
+        <button type="button" class="lockdown-start" id="lockdownStart" onclick="startFocusTimer()">Start</button>
         <button type="button" class="lockdown-done" id="lockdownDone" onclick="focusDone()" hidden>That's done.</button>
         <form class="lockdown-leave" id="lockdownLeave" hidden onsubmit="event.preventDefault(); saveLeaveNote();">
           <input id="lockdownLeaveIn" maxlength="200" placeholder="Where did you leave it?" aria-label="Where did you leave it?" autocomplete="off">
@@ -3433,6 +3459,7 @@
     if (id === 'calendar') scrollCalToNow();
     if (id === 'home') renderHomeReturn();
     if (id === 'place') applyProfileChrome();
+    if (id === 'lockdown') renderFocusPick();
     renderSideRooms();
     document.querySelector('.app').classList.toggle('quiet', id === 'stuck' || id === 'lockdown' || id === 'humans');
     document.querySelector('.app').classList.toggle('porch-mode', id === 'home'); // the Porch is its own bright screen: no app header
@@ -4882,10 +4909,44 @@
     return `${missed.length} thing${missed.length === 1 ? '' : 's'} moved forward${tomorrow ? `, ${tomorrow} to tomorrow` : ''}. Nothing is overdue. It just moved.`;
   }
 
+  // Focus opened with nothing chosen (the tab): list what is open and let the person pick. Choosing one shows a ready state with an explicit Start.
+  let focusSession = false;
+  function renderFocusPick() {
+    const pane = document.getElementById('pane-lockdown'); if (!pane) return;
+    const picking = !focusSession; pane.classList.toggle('picking', picking);
+    const box = document.getElementById('lockdownPick'); box.hidden = !picking; if (!picking) return;
+    const rows = [], names = new Set();
+    (events[dkey(new Date())] || []).forEach(e => { if (e && !e.done && e.name) { names.add(e.name); const r = e.room ? rooms.find(x => x.id === e.room) : null; rows.push({ text: e.name, room: r }); } });
+    rooms.forEach(r => (r.loops || []).forEach((l, i) => { if (l && !l.resolved && l.text && !names.has(l.text)) rows.push({ text: l.text, room: r, idx: i }); }));
+    const MAX = 5, shown = rows.slice(0, MAX), more = rows.length - shown.length;
+    const list = document.getElementById('lpList'); list.innerHTML = '';
+    shown.forEach(x => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lp-row';
+      b.innerHTML = escapeHtml(x.text) + (x.room ? `<small>${escapeHtml(x.room.name)}</small>` : '');
+      b.onclick = () => { currentRoom = x.room || null; focusOnLoop(x.text, x.idx, undefined, { ready: true }); };
+      list.appendChild(b);
+    });
+    const mb = document.getElementById('lpMore'); mb.hidden = more <= 0; if (more > 0) mb.textContent = `${more} more in Rooms`;
+    const empty = !rows.length; document.getElementById('lpEmpty').hidden = !empty;
+    document.querySelector('#lockdownPick .lp-title').textContent = empty ? 'Nothing open right now.' : 'Pick one thing.';
+    document.querySelector('#lockdownPick .lp-sub').textContent = empty ? 'Anything you add will show up here.' : 'Nothing starts until you choose it.';
+  }
+  function startFocusTimer() {
+    const pane = document.getElementById('pane-lockdown'); pane.classList.remove('ready');
+    document.getElementById('lockdownDone').hidden = !lockdownLoop;
+    lockdownSeconds = 0; document.getElementById('lockdownTimer').textContent = '0:00';
+    clearInterval(lockdownInterval);
+    lockdownInterval = setInterval(() => {
+      lockdownSeconds++;
+      const m = Math.floor(lockdownSeconds / 60), s = lockdownSeconds % 60;
+      document.getElementById('lockdownTimer').textContent = m + ':' + String(s).padStart(2, '0');
+    }, 1000);
+  }
   let lockdownSeconds = 0;
   let lockdownInterval = null;
   let lockdownLoop = null; // the loop being sat with: { room, idx }, so "That's done." closes the right one
-  function focusOnLoop(taskText, idx) {
+  // opts.ready: show the step with an explicit Start; no timer runs until it is pressed (used when a step is picked in Focus)
+  function focusOnLoop(taskText, idx, ev, opts) {
     const room = currentRoom;
     if (room && !(idx >= 0)) idx = room.loops.findIndex(l => !l.resolved && l.text === taskText);
     lockdownLoop = room && idx >= 0 && room.loops[idx] && !room.loops[idx].resolved ? { room, idx } : null;
@@ -4895,15 +4956,10 @@
     const lv = document.getElementById('lockdownLeave'); if (lv) lv.hidden = true;
     document.getElementById('pane-lockdown').classList.remove('finished');
     document.getElementById('lockdownTask').textContent = taskText;
-    lockdownSeconds = 0;
-    document.getElementById('lockdownTimer').textContent = '0:00';
-    clearInterval(lockdownInterval);
-    lockdownInterval = setInterval(() => {
-      lockdownSeconds++;
-      const m = Math.floor(lockdownSeconds / 60);
-      const s = lockdownSeconds % 60;
-      document.getElementById('lockdownTimer').textContent = m + ':' + String(s).padStart(2, '0');
-    }, 1000);
+    lockdownSeconds = 0; document.getElementById('lockdownTimer').textContent = '0:00'; clearInterval(lockdownInterval);
+    if (opts && opts.ready) { document.getElementById('pane-lockdown').classList.add('ready'); document.getElementById('lockdownDone').hidden = true; }
+    else startFocusTimer();
+    focusSession = true;
     go('lockdown');
   }
 
@@ -4932,7 +4988,7 @@
   function focusDone() {
     const pane = document.getElementById('pane-lockdown');
     if (!lockdownLoop || pane.classList.contains('finished')) return;
-    clearInterval(lockdownInterval);
+    clearInterval(lockdownInterval); focusSession = false;
     const { room, idx } = lockdownLoop; lockdownLoop = null;
     finishLoop(room, idx, lockdownSeconds);
     pane.classList.add('finished');
@@ -4955,7 +5011,7 @@
     const leave = document.getElementById('lockdownLeave');
     if (leave && pfLeaveNote() && currentRoom && leave.hidden) { leave.hidden = false; const i = document.getElementById('lockdownLeaveIn'); i.value = ''; setTimeout(() => i.focus(), 40); return; }
     if (leave) leave.hidden = true;
-    clearInterval(lockdownInterval);
+    clearInterval(lockdownInterval); focusSession = false;
     lockdownLoop = null;
     if (currentRoom && lockdownSeconds >= 120) {
       const mins = Math.round(lockdownSeconds / 60);
