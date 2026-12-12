@@ -110,6 +110,9 @@ async function colorAudit(page: Page, rootSel = 'body'): Promise<Violation[]> {
       return el.getClientRects().length > 0 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05;
     };
     const ownText = (el: Element) => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
+    // the Porch v7 palette (forest, terracotta, sage ink): allowed by exact value, and only on the Porch and Second Home
+    const PORCH_PALETTE = new Set(['15,42,29', '22,58,42', '195,98,56', '184,85,48', '169,73,42', '123,158,135', '47,90,68']);
+    const inPorch = (el: Element) => !!el.closest('#pane-home, #secondHome');
     const els = [root, ...root.querySelectorAll('*')];
     for (const el of els) {
       if (!visible(el) || allowed(el)) continue;
@@ -122,6 +125,7 @@ async function colorAudit(page: Page, rootSel = 'body'): Promise<Violation[]> {
       if (el instanceof SVGElement && !(el instanceof SVGSVGElement)) { check.push(['fill', s.fill], ['stroke', s.stroke]); }
       for (const [prop, value] of check)
         for (const c of colors(value)) if (banned(c)) {
+          if (inPorch(el) && PORCH_PALETTE.has(`${c.r},${c.g},${c.b}`)) continue;
           const id = el.id ? '#' + el.id : '';
           const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
           out.push({ where: `${el.tagName.toLowerCase()}${id}${cls}`.slice(0, 90), prop, value: c.raw });
@@ -144,17 +148,16 @@ const VIEWS: View[] = [
   {
     name: 'Front Porch', open: async page => {
       await pastSplash(page); await expect(page.locator('#pane-home')).toHaveClass(/\bactive\b/);
-      // the Porch (v5): dark, the bot speaks first, one composer, no tab bar
-      await expect(page.locator('#pane-home')).toHaveCSS('background-color', 'rgb(10, 10, 10)');
-      await expect(page.locator('#greetingText .pb-time')).toHaveText(/^(Morning|Afternoon|Evening|Hey)(, [^.]+)?\.$/);
-      await expect(page.locator('#greetingText .pb-sub')).toContainText("I'll sort it");
-      await expect(page.locator('#composerInput')).toHaveAttribute('placeholder', 'Type or hold to talk');
+      // the Porch (v7): image-free, a soft canvas, the label, a short greeting, one composer, four cards
+      const desktop = page.viewportSize()!.width >= 900;
+      await expect(page.locator('#pane-home')).toHaveCSS('background-color', 'rgb(243, 243, 243)');
+      await expect(page.locator('#greetingText .pb-label')).toHaveText('The Porch');
+      await expect(page.locator('#greetingText .pb-hello')).toHaveText(/^[A-Z][^.]*\.$/);
+      await expect(page.locator('#composerInput')).toHaveAttribute('placeholder', 'Tell me what is on your mind...');
       await expect(page.locator('#homeMic')).toBeVisible();
-      await expect(page.locator('#tabbar')).toBeHidden();
-      await expect(page.locator('#porchDoors')).toBeHidden(); // walking in: no doors, just the ask
-      // the zero-state hero: glyph, "Morning, {name}.", the welcome question, left-aligned
-      await expect(page.locator('#greetingText .pb-glyph')).toBeVisible();
-      await expect(page.locator('#greetingText .pb-hello')).toHaveText(/^(What's on today\?|What's up\?|What's the day looking like\?|What's on your plate\?|What's on your mind\?|How's the day treating ya\?|What's happening\?|How'd the day treat ya\?)$/);
+      if (desktop) await expect(page.locator('#tabbar')).toBeVisible(); else await expect(page.locator('#tabbar')).toBeHidden(); // the phone's bar comes with the five-tab navigation
+      await expect(page.locator('#porchDoors')).toBeHidden(); // walking in: no doors, just the greeting
+      await expect(page.locator('#porchQuick .pq-chip')).toHaveCount(4);
       await expect(page.locator('#greetingText')).toHaveCSS('text-align', 'left');
       await expect(page.locator('.nx-toast', { hasText: 'Open Horizon' })).toHaveCount(0); // the morning banner is gone
     },
@@ -166,7 +169,7 @@ const VIEWS: View[] = [
       await page.fill('#composerInput', 'Remember to call the dentist about Thursday');
       await page.press('#composerInput', 'Enter');
       await expect(page.locator('.app')).toHaveClass(/\btalking\b/);
-      await expect(page.locator('#secondHomeBtn')).toBeInViewport(); // always a way out to the structure
+      await expect(page.locator('#pane-home .ph-more')).toBeInViewport(); // the account menu stays in reach
       // the bot sorts on its own: no question, where it went, three chips; the hero is out of the way
       const reply = page.locator('#chatLog .bubble.sorted').last();
       await expect(reply).toContainText('Slotted into Today');
@@ -185,7 +188,7 @@ const VIEWS: View[] = [
   { name: 'Place', open: async page => { await pastSplash(page); await show(page, 'place'); } },
   {
     name: 'Second Home (sheet)', open: async page => {
-      await pastSplash(page); await page.locator('#secondHomeBtn').click();
+      await pastSplash(page); await page.evaluate('openSecondHome()'); // no trigger on the Porch any more; the sheet and its function stay
       await expect(page.locator('#secondHome')).toBeVisible();
       await expect(page.locator('#secondHome .sh-tile')).toHaveCount(3);
       await page.waitForTimeout(300);
@@ -283,7 +286,7 @@ test('critical path + storage', async ({ context, page }, info) => {
     await expect(page.locator('#nxSplash')).toHaveCSS('background-color', INK);
     await pastSplash(page);
     await expect(page.locator('#pane-home')).toHaveClass(/\bactive\b/);
-    await expect(page.locator('#greetingText')).toContainText("I'll sort it");
+    await expect(page.locator('#greetingText .pb-hello')).toBeVisible();
   }, 'body');
 
   await step('"I\'m overwhelmed" → Stuck Rescue', async () => {
@@ -300,9 +303,7 @@ test('critical path + storage', async ({ context, page }, info) => {
     await expect(page.locator('.app')).not.toHaveClass(/\btalking\b/);
     await expect(page.locator('#greetingText .pb-hello')).toBeVisible();
     for (const t of ['Rooms', 'My day', 'Feeling stuck?', 'Human support']) await expect(page.locator('#porchDoors .pd-tile', { hasText: t })).toBeVisible();
-    const escape = page.locator('#secondHomeBtn');
-    await expect(escape).toBeInViewport();
-    await escape.click();
+    await page.evaluate('openSecondHome()');
     await expect(page.locator('#secondHome')).toBeVisible();
     for (const t of ['My day', 'Rooms', "I'm stuck"]) await expect(page.locator('#secondHome .sh-tile', { hasText: t })).toBeVisible();
   }, 'body');

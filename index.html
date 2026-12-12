@@ -18,7 +18,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Nenemi</title>
 <meta name="description" content="A memory app for ADHD brains. Rooms hold your context so you never restart from zero." />
-<meta name="theme-color" content="#0A0A0A" />
+<meta name="theme-color" content="#F3F3F3" />
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="manifest" href="/manifest.webmanifest?v=2" />
 <link rel="icon" href="data:image/png;base64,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" type="image/png">
 <link rel="apple-touch-icon" href="/icons/n-180.png" />
@@ -2163,153 +2164,194 @@
   .nx-fit { margin: 2px 0 10px; font-size: 12.5px; color: var(--slate); }
   .nx-fit[hidden] { display: none; }
 
-  /* ============ The Porch v5 (Sep 2026): a dark, conversational capture screen ============
-     Near-black ground, off-white bot text, #161616 user bubbles, one composer fixed above the home indicator.
-     No tab bar, no app header, no cards on this screen; Second Home (a sheet) holds Day, Rooms and Stuck. */
+  /* ============ The Porch v7 (Nov 2026): image-free and calm ============
+     A soft off-white canvas, white cards, deep forest type, one restrained terracotta. Inter. Tokens are scoped to the Porch and Second Home.
+     Replaces the dark v5. No photo, no illustration, no gradient. */
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  #pane-home, .second-home {
+    --pf-canvas: #F3F3F3; --pf-card: #FFFFFF; --pf-ink: #0F2A1D; --pf-muted: #66717A; --pf-line: rgba(15,42,29,.08); --pf-surface: #F7F8F7;
+    --pf-forest: #0F2A1D; --pf-on-forest: #FFFFFF; --pf-on-forest-muted: #C5D3CB;
+    --pf-terra: #C36238; --pf-terra-strong: #B85530; --pf-sage: #7B9E87; --pf-sage-tint: #DDE2DB; --pf-sage-ink: #2F5A44; --pf-stone: #F3F1EC;
+    --pf-shadow-card: 0 1px 2px rgba(15,42,29,.04), 0 8px 20px -14px rgba(15,42,29,.14); --pf-shadow-float: 0 1px 2px rgba(15,42,29,.05), 0 14px 32px -18px rgba(15,42,29,.2);
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  }
   .app.porch-mode .tabbar, .app.porch-mode .wordmark, .app.porch-mode .account-slot, .app.porch-mode .topnav,
   .app.porch-mode .voice-hint { display: none !important; }
   .app.porch-mode .main::before { display: none !important; }
   .app.porch-mode .account-wrap { z-index: 60; }
-  html:has(.app.porch-mode), body:has(.app.porch-mode) { background: #0A0A0A; }
-  /* brand v4.0: chat, UI and composer are Inter; the wordmark stays Archivo Black */
-  #pane-home, .second-home { --font-body: 'Inter', system-ui, sans-serif; }
+  html:has(.app.porch-mode), body:has(.app.porch-mode) { background: #F3F3F3; }
   #pane-home.active { display: flex !important; flex-direction: column !important; position: fixed !important; inset: 0 !important;
-    margin: 0 !important; padding: 0 !important; background: #0A0A0A !important; color: #E5E5E5; z-index: 40; overflow: hidden !important;
-    font-family: var(--font-body); justify-content: flex-start !important; }
+    margin: 0 !important; padding: 0 !important; background: var(--pf-canvas) !important; color: var(--pf-ink); z-index: 40; overflow: hidden !important;
+    font-family: var(--font-body); justify-content: flex-start !important; padding-bottom: var(--navh, 0px) !important; }
+  :is(#pane-home, .second-home) :focus-visible { outline: 2px solid var(--pf-forest); outline-offset: 2px; }
+  :is(#pane-home, .second-home) svg { stroke-width: 1.6; }
+  /* header: the wordmark and the profile icon, nothing else */
   #pane-home .porch-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 10px 20px; }
-  #pane-home .ph-brand { display: flex; align-items: center; gap: 10px; color: #E5E5E5; font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 13px; letter-spacing: .14em; }
-  #pane-home .ph-mark { width: 20px; height: 16px; fill: #E5E5E5; flex: 0 0 auto; }
-  #pane-home .ph-right { display: flex; align-items: center; gap: 2px; }
-  #pane-home .ph-time { font-size: 13px; color: #8C8C8C; margin-right: 6px; }
-  #pane-home .ph-btn { width: 38px; height: 38px; border-radius: var(--pill); border: 0; background: transparent; color: #B8B8B8; display: grid; place-items: center; cursor: pointer; }
-  #pane-home .ph-btn:hover { background: #161616; color: #E5E5E5; }
-  #pane-home .ph-btn:focus-visible, #pane-home .pb-pill:focus-visible, .second-home .sh-tile:focus-visible, .second-home .sh-x:focus-visible { outline: 2px solid #E5E5E5; outline-offset: 2px; }
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 6px 18px; max-width: 700px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+  #pane-home .ph-brand { color: var(--pf-ink); font: 800 22px/1 var(--font-body); letter-spacing: .24em; text-transform: uppercase; }
+  #pane-home .ph-time { display: none; }
+  #pane-home .ph-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--pf-ink); display: grid; place-items: center; cursor: pointer; }
+  #pane-home .ph-btn:hover { background: rgba(15,42,29,.06); }
+  #pane-home .ph-btn svg { width: 28px; height: 28px; }
 
-  /* the thread grows up from the composer, so the bot's opener sits right above it */
-  #pane-home .porch-thread { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
-    width: 100%; max-width: 680px; margin: 0 auto; padding: 16px 20px 18px; -webkit-overflow-scrolling: touch; }
-  /* zero state: a centered hero in the upper-middle third; it fades out on the first message */
-  #pane-home .pb-hero { margin: auto 0 !important; padding: 0 4px 14vh; text-align: left; transition: opacity .25s ease, transform .25s ease; }
+  /* the thread: the label and greeting first, then the composer and the four cards; a conversation grows this column */
+  #pane-home .porch-thread { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+    width: 100%; max-width: 596px; margin: 0 auto; padding: 40px 18px 0; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+  #pane-home .pb-hero { margin: 0; padding: 0; text-align: left; transition: opacity .25s ease, transform .25s ease; }
   #pane-home .pb-hero.leaving { opacity: 0; transform: translateY(-10px); }
   #pane-home .pb-hero[hidden] { display: none; }
-  #pane-home .pb-glyph { display: block; height: 36px; width: auto; margin: 0 0 18px; fill: #FFFFFF; }
-  #pane-home .pb-hero .pb-time { margin: 0 0 8px; font: 500 15px/1.3 var(--font-body); color: #A1A1AA; }
-  #pane-home .pb-hero .pb-hello { margin: 0; font: 700 28px/1.2 'Archivo', system-ui, sans-serif; letter-spacing: -0.01em; color: #FFFFFF; text-transform: none; }
-  #pane-home .pb-hero .pb-sub { margin: 8px 0 0; max-width: 34ch; font: 400 16px/1.45 var(--font-body); color: #8E8E93; }
-  #pane-home .pb-hero .pb-sub + .pb-sub { margin-top: 4px; }
-  /* the Home tab's doors: four stacked rows under the greeting, the Porch's own tile style; gone once there's a thread or the keyboard is up */
+  #pane-home .pb-glyph { display: none; }
+  #pane-home .pb-hero .pb-label { position: relative; margin: 0; padding-bottom: 12px; font: 600 12px/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--pf-ink); }
+  #pane-home .pb-hero .pb-label::after { content: ''; position: absolute; left: 0; bottom: 0; width: 36px; height: 2px; border-radius: 2px; background: var(--pf-terra); }
+  #pane-home .pb-hero .pb-hello { margin: 24px 0 0; font: 700 38px/1.1 var(--font-body); letter-spacing: -.02em; color: var(--pf-ink); text-transform: none; }
+  #pane-home .pb-hero .pb-time, #pane-home .pb-hero .pb-sub { display: none; }
+  /* the Home tab's doors: four stacked rows under the greeting; gone once there's a thread or the keyboard is up */
   #pane-home .porch-doors { display: none; }
-  #pane-home.with-doors .porch-doors { display: flex; flex-direction: column; gap: 8px; margin: 0 0 auto; padding: 0 4px 10vh; max-width: 480px; }
-  #pane-home.with-doors .pb-hero { margin: auto 0 24px !important; padding-bottom: 0; }
+  #pane-home.with-doors .porch-doors { display: flex; flex-direction: column; gap: 10px; margin: 24px 0 0; max-width: 560px; }
   #pane-home.with-doors .porch-thread.has-thread .porch-doors, #pane-home.with-doors.kb .porch-doors { display: none; }
-  #pane-home .pd-tile { display: flex; flex-direction: row; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px;
-    border-radius: var(--radius); border: 1px solid rgba(255,255,255,.08); background: #161618; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; }
-  #pane-home .pd-tile b { flex: 1 1 auto; }
-  #pane-home .pd-tile::after { content: '›'; font-size: 20px; line-height: 1; color: #71717A; }
-  #pane-home .pd-stuck::after { color: #111312; }
-  #pane-home .pd-tile svg { color: #A1A1AA; }
-  #pane-home .pd-tile b { font: 600 15px/1.25 var(--font-body); }
-  #pane-home .pd-tile:hover { background: #1C1C1F; border-color: rgba(255,255,255,.16); }
-  #pane-home .pd-tile:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-  #pane-home .pd-stuck { background: #FFFFFF; border-color: #FFFFFF; color: #111312; }
-  #pane-home .pd-stuck svg { color: #111312; }
-  #pane-home .pd-stuck:hover { background: #F4F4F5; border-color: #F4F4F5; }
-  /* keyboard up: the Porch fits the visible area and the greeting moves up under the header, a step smaller */
+  #pane-home .pd-tile { display: flex; flex-direction: row; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 18px; border: 0;
+    background: var(--pf-card); box-shadow: var(--pf-shadow-card); color: var(--pf-ink); font: inherit; text-align: left; cursor: pointer; }
+  #pane-home .pd-tile b { flex: 1 1 auto; font: 600 16px/1.25 var(--font-body); }
+  #pane-home .pd-tile::after { content: '\203A'; font-size: 22px; line-height: 1; color: var(--pf-muted); }
+  #pane-home .pd-tile:hover { background: #FAFAFA; }
+  #pane-home .pd-tile svg { color: var(--pf-ink); flex: 0 0 auto; }
+  #pane-home .pd-stuck { background: var(--pf-forest); color: var(--pf-on-forest); }
+  #pane-home .pd-stuck svg { color: var(--pf-on-forest); }
+  #pane-home .pd-stuck::after { color: var(--pf-on-forest-muted); }
+  #pane-home .pd-stuck:hover { background: #17382A; }
+  #pane-home .porch-doors { display: none; }
+  /* keyboard up: the Porch fits the visible area; the cards step aside */
   #pane-home.active.kb { top: var(--vvt, 0px) !important; bottom: auto !important; height: var(--vvh, 100%) !important; }
-  #pane-home.kb .pb-hero { margin: 4px 0 auto !important; padding-bottom: 0; }
-  #pane-home.kb .pb-glyph { height: 24px; margin-bottom: 12px; }
-  #pane-home.kb .pb-hero .pb-hello { font-size: 24px; }
-  #pane-home.kb .porch-bar { margin-bottom: 8px; }
-  #pane-home .pb-hero, #pane-home .pb-glyph, #pane-home .pb-hero .pb-hello { transition: margin .25s ease, height .25s ease, font-size .25s ease, opacity .25s ease, transform .25s ease; }
-  @media (prefers-reduced-motion: reduce) { #pane-home .pb-hero, #pane-home .pb-glyph, #pane-home .pb-hero .pb-hello { transition: none; } }
-  /* the thread reads top to bottom from the upper part of the screen, and scrolls naturally as it grows */
-  #pane-home .porch-thread.has-thread { padding-top: 8px; }
+  #pane-home.kb .pb-hero .pb-hello { font-size: 30px; margin-top: 14px; }
+  #pane-home.kb .porch-thread { padding-top: 16px; }
+  #pane-home.kb .porch-quick { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { #pane-home .pb-hero { transition: none; } }
+  @media (max-width: 359px) { #pane-home .pb-hero .pb-hello { font-size: 32px; } #pane-home .ph-brand { font-size: 21px; } #pane-home .porch-thread { padding-left: 12px; padding-right: 12px; } #pane-home .porch-head { padding-left: 12px; padding-right: 12px; } }
+  #pane-home .pd-tile svg { color: var(--pf-ink); flex: 0 0 auto; }
+  #pane-home .pd-stuck { background: var(--pf-forest); color: var(--pf-on-forest); }
+  #pane-home .pd-stuck svg { color: var(--pf-on-forest); }
+  #pane-home .pd-stuck::after { color: var(--pf-on-forest-muted); }
+  /* keyboard up: the Porch fits the visible area; the cards step aside */
+  #pane-home.active.kb { top: var(--vvt, 0px) !important; bottom: auto !important; height: var(--vvh, 100%) !important; }
+  #pane-home.kb .porch-quick { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { #pane-home .pb-hero { transition: none; } }
+  @media (max-width: 359px) { #pane-home .pb-hero .pb-hello { font-size: 32px; } #pane-home .ph-brand { font-size: 21px; } #pane-home .porch-thread { padding-left: 12px; padding-right: 12px; } #pane-home .porch-head { padding-left: 12px; padding-right: 12px; } }
+  /* a conversation: the stack gives way to the thread, which scrolls above a compact composer */
+  .app.talking #pane-home .porch-thread, #pane-home .porch-thread.has-thread { flex: 1 1 auto; overflow-y: auto; padding-top: 8px; }
   #pane-home .porch-log { display: flex; flex-direction: column; gap: 12px; }
   #pane-home .porch-log .bubble { box-shadow: none; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   #pane-home .porch-log .bubble::before { display: none; }
-  /* your words: a light bubble on the right, tighter bottom-right corner */
-  #pane-home .porch-log .bubble.user { align-self: flex-end; max-width: 82%; background: #FFFFFF; color: #111312; border: 0;
+  #pane-home .porch-log .bubble.user { align-self: flex-end; max-width: 82%; background: var(--pf-forest); color: var(--pf-on-forest); border: 0;
     border-radius: 18px 18px 4px 18px; padding: 12px 16px; font: 500 15px/1.45 var(--font-body); }
-  /* NÈNÈMI: a raised charcoal container on the left, tighter bottom-left corner */
-  #pane-home .porch-log .bubble.dos { align-self: flex-start; max-width: 86%; background: #1A1A1C; color: #EDEDED; border: 1px solid #2C2C2E;
-    border-radius: 18px 18px 18px 6px; padding: 14px 16px; font: 400 15px/1.5 var(--font-body); }
-  /* chips sit right under the bot's container, one row that scrolls sideways before it ever wraps */
-  #pane-home .porch-chips { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: -4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  #pane-home .porch-log .bubble.dos { align-self: flex-start; max-width: 86%; background: var(--pf-card); color: var(--pf-ink); border: 0;
+    border-radius: 18px 18px 18px 6px; padding: 14px 16px; font: 400 15px/1.5 var(--font-body); box-shadow: var(--pf-shadow-card); }
+  #pane-home .porch-chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: -2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; }
   #pane-home .porch-chips::-webkit-scrollbar { display: none; }
   #pane-home .porch-chips:empty { display: none; }
-  #pane-home .porch-log .chip, #pane-home .porch-log .bubble .mini-btn { flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; background: #262629; color: #FFFFFF;
-    border: 1px solid #3A3A3C; border-radius: var(--pill); font: 600 13px/1 var(--font-body); letter-spacing: 0; text-transform: none; padding: 8px 12px; white-space: nowrap; cursor: pointer; }
+  #pane-home .porch-log .chip, #pane-home .porch-log .bubble .mini-btn { flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; min-height: 44px; background: var(--pf-card); color: var(--pf-ink);
+    border: 0; border-radius: 999px; font: 600 14px/1 var(--font-body); letter-spacing: 0; text-transform: none; padding: 0 18px; white-space: nowrap; cursor: pointer; box-shadow: var(--pf-shadow-card); }
   #pane-home .porch-log .bubble .mini-btn { margin: 10px 8px 0 0; }
-  #pane-home .porch-log .chip:hover, #pane-home .porch-log .bubble .mini-btn:hover { background: #323235; border-color: #4A4A4D; }
-  #pane-home .porch-log .chip:focus-visible, #pane-home .porch-log .bubble .mini-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  #pane-home .porch-log .chip:hover, #pane-home .porch-log .bubble .mini-btn:hover { background: #FAFAFA; }
   #pane-home .porch-log .b-time { display: none; }
   #pane-home .porch-log button, #pane-home .porch-moves button, #pane-home .porch-log .choice {
-    background: #262629; color: #FFFFFF; border: 1px solid #3A3A3C; border-radius: var(--pill); font: 600 13px/1 var(--font-body); padding: 8px 14px; cursor: pointer; }
-  #pane-home .porch-log button:hover, #pane-home .porch-moves button:hover { background: #323235; }
+    background: var(--pf-card); color: var(--pf-ink); border: 0; border-radius: 999px; font: 600 14px/1 var(--font-body); padding: 0 18px; min-height: 44px; cursor: pointer; box-shadow: var(--pf-shadow-card); }
   #pane-home .porch-moves { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; justify-content: flex-start; }
   #pane-home .porch-moves[hidden] { display: none; }
-  #pane-home .porch-moves button.primary { background: #E5E5E5; color: #0A0A0A; border-color: #E5E5E5; }
+  #pane-home .porch-moves button.primary { background: var(--pf-terra-strong); color: #FFFFFF; }
+  #pane-home .porch-moves button.primary:hover { background: #A9573F; }
 
-  /* the one composer: fixed above the home indicator, with a white mic pill inside */
-  #pane-home .porch-bar { flex: 0 0 auto; position: relative; display: flex; align-items: flex-end; gap: 8px;
-    width: calc(100% - 24px); max-width: 680px; margin: 0 auto calc(12px + env(safe-area-inset-bottom, 0px));
-    background: #1C1C1E; border: 0; border-radius: var(--pill); padding: 6px 6px 6px 20px; box-shadow: none; }
-  #pane-home .porch-bar textarea { flex: 1 1 auto; min-width: 0; background: transparent; border: 0; outline: 0; box-shadow: none; resize: none;
-    color: #E5E5E5; caret-color: #E5E5E5; font: 400 16px/1.4 var(--font-body); padding: 10px 0; margin: 0; min-height: 24px; max-height: 140px; }
-  #pane-home .porch-bar textarea::placeholder { color: #71717A; }
-  #pane-home .pb-pill { flex: 0 0 auto; height: 40px; min-width: 52px; padding: 0 16px; border-radius: var(--pill); border: 0; background: #FFFFFF; color: #0A0A0A;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
-  #pane-home .pb-send { display: none; }
-  #pane-home .porch-bar.has-text .pb-send { display: flex; }
-  #pane-home .porch-bar.has-text .pb-mic { display: none; }
-  /* listening: the input steps back, a quiet waveform and one line take its place */
-  #pane-home .pb-listen { display: none; flex: 1 1 auto; min-width: 0; align-items: center; gap: 12px; height: 40px; color: #8E8E93; font-size: 13.5px; }
+  /* the composer: a white card; the box on top, the mic bottom-left and Send bottom-right */
+  #pane-home .porch-bar { flex: 0 0 auto; position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ta ta ta" "mic . send"; align-items: center;
+    width: calc(100% - 36px); max-width: 560px; margin: 28px auto 0; padding: 18px 16px 14px 18px; row-gap: 12px;
+    background: var(--pf-card); border: 0; border-radius: 24px; box-shadow: var(--pf-shadow-float); transition: box-shadow .2s ease; }
+  #pane-home .porch-bar:focus-within { box-shadow: var(--pf-shadow-float), 0 0 0 1.5px var(--pf-forest); }
+  #pane-home .porch-bar textarea { grid-area: ta; width: 100%; min-width: 0; background: transparent; border: 0; outline: 0; box-shadow: none; resize: none;
+    color: var(--pf-ink); caret-color: var(--pf-forest); font: 400 17px/1.45 var(--font-body); padding: 0; margin: 0; min-height: 66px; max-height: 160px; }
+  #pane-home .porch-bar textarea::placeholder { color: var(--pf-muted); opacity: 1; }
+  #pane-home .pb-pill { box-sizing: border-box; flex: 0 0 auto; border: 0; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; display: inline-flex; align-items: center; justify-content: center; }
+  #pane-home .pb-mic { grid-area: mic; width: 48px; height: 48px; border-radius: 50%; background: var(--pf-sage-tint); color: var(--pf-ink); padding: 0; }
+  #pane-home .pb-mic:hover { background: #D3D9D1; }
+  #pane-home .pb-send { grid-area: send; height: 44px; padding: 0 20px; gap: 8px; border-radius: 999px; background: var(--pf-terra-strong); color: #FFFFFF; font: 600 17px/1 var(--font-body); touch-action: manipulation; transition: background-color .15s ease; }
+  #pane-home .pb-send:hover:not(:disabled) { background: #A9492A; }
+  #pane-home .pb-send:disabled { cursor: default; transform: none !important; } /* empty, or listening: looks the same, is not live (disabled + aria-disabled) */
+  /* listening: the box steps back, a quiet waveform and one line take its place; the mic turns forest */
+  #pane-home .pb-listen { grid-area: ta; display: none; min-width: 0; align-items: center; gap: 12px; min-height: 66px; color: var(--pf-muted); font-size: 15px; }
   #pane-home .porch-bar.listening .pb-listen { display: flex; }
-  #pane-home .porch-bar.listening textarea { position: absolute; opacity: 0; pointer-events: none; width: 1px; }
-  #pane-home .porch-bar.listening .pb-mic { display: flex; }
-  #pane-home .porch-bar.listening .pb-send { display: none; }
+  #pane-home .porch-bar.listening textarea { position: absolute; opacity: 0; pointer-events: none; width: 1px; min-height: 0; }
+  #pane-home .porch-bar.listening .pb-mic { background: var(--pf-forest); color: #FFFFFF; }
   #pane-home .pb-listen-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #pane-home .pb-wave { display: inline-flex; align-items: center; gap: 3px; height: 22px; flex: 0 0 auto; }
-  #pane-home .pb-wave i { width: 3px; height: 30%; border-radius: 2px; background: #E5E5E5; animation: pbWave 1s ease-in-out infinite; }
+  #pane-home .pb-wave i { width: 3px; height: 30%; border-radius: 2px; background: var(--pf-forest); animation: pbWave 1s ease-in-out infinite; }
   #pane-home .pb-wave i:nth-child(2) { animation-delay: .12s } #pane-home .pb-wave i:nth-child(3) { animation-delay: .24s }
   #pane-home .pb-wave i:nth-child(4) { animation-delay: .36s } #pane-home .pb-wave i:nth-child(5) { animation-delay: .48s }
   #pane-home .pb-wave i:nth-child(6) { animation-delay: .6s } #pane-home .pb-wave i:nth-child(7) { animation-delay: .72s }
   @keyframes pbWave { 0%, 100% { height: 25%; } 50% { height: 100%; } }
   @media (prefers-reduced-motion: reduce) { #pane-home .pb-wave i { animation: none; height: 60%; } }
+  /* once there is a conversation the composer is one compact row at the bottom, Send as a circle */
+  .app.talking #pane-home .porch-bar { grid-template-areas: "ta mic send"; grid-template-columns: 1fr auto auto; margin: 0 auto calc(12px + env(safe-area-inset-bottom, 0px)); padding: 6px 6px 6px 18px; column-gap: 6px; row-gap: 0; border-radius: 999px; }
+  .app.talking #pane-home .porch-bar textarea, .app.talking #pane-home .pb-listen { min-height: 24px; padding: 11px 0; }
+  .app.talking #pane-home .porch-bar textarea { font-size: 16px; }
+  .app.talking #pane-home .porch-bar textarea::placeholder, .app.talking #pane-home .porch-bar textarea:placeholder-shown { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; } /* one line, with an ellipsis, so the compact row stays one row */
+  .app.talking #pane-home .pb-mic { width: 44px; height: 44px; background: transparent; }
+  .app.talking #pane-home .pb-mic:hover { background: var(--pf-surface); }
+  .app.talking #pane-home .pb-send { width: 44px; padding: 0; }
+  .app.talking #pane-home .pb-send .pb-send-l { display: none; }
+
+  /* the four action cards: left-aligned icon and label, white, only in the empty state */
+  #pane-home .porch-quick { display: none; grid-template-columns: 1fr 1fr; gap: 12px; width: calc(100% - 36px); max-width: 560px; margin: 36px auto 0; }
+  #pane-home:not(.kb):not(.with-doors) .porch-thread:not(.has-thread) ~ .porch-quick { display: grid; }
+  #pane-home .pq-chip { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 56px; padding: 0 14px; border: 0; border-radius: 18px; white-space: nowrap;
+    font: 500 16px/1.2 var(--font-body); color: var(--pf-ink); background: var(--pf-card); box-shadow: var(--pf-shadow-card); cursor: pointer; text-align: left; }
+  #pane-home .pq-chip:hover { background: #FAFAFA; }
+  #pane-home .pq-chip svg { flex: 0 0 auto; width: 24px; height: 24px; }
+  @media (max-width: 359px) { #pane-home .pq-chip { font-size: 14px; gap: 8px; padding: 0 10px; } #pane-home .pq-chip svg { width: 22px; height: 22px; } #pane-home .porch-bar, #pane-home .porch-quick { width: calc(100% - 24px); } }
 
   /* the sample space: one quiet line under the header, and the way into a real one */
-  #pane-home .porch-demo { flex:0 0 auto; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 10px; margin:0 auto; padding:0 20px 6px; max-width:680px; font:400 13px/1.4 var(--font-body); color:#A1A1AA; text-align:center; }
+  #pane-home .porch-demo { flex:0 0 auto; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 10px; margin:0 auto; padding:6px 20px 0; max-width:680px; font:400 13px/1.4 var(--font-body); color: var(--pf-muted); text-align:center; }
   #pane-home .porch-demo[hidden] { display:none; }
-  #pane-home .porch-demo button { border:0; background:none; padding:4px 2px; color:#FFFFFF; font:600 13px/1.4 var(--font-body); cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#52525B; }
+  #pane-home .porch-demo button { border:0; background:none; padding:4px 2px; color: var(--pf-forest); font:600 13px/1.4 var(--font-body); cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color: var(--pf-sage); }
   #onboard .ob-demo-link { margin-top:14px; }
   #onboard .ob-demo-link + .ob-fine { margin-top:6px; }
-  /* pop-ups on the Porch start below its header, so the menu and Second Home stay reachable */
+  /* pop-ups on the Porch start below its header, so the menu stays reachable */
   body:has(.app.porch-mode) .nx-toasts { top: calc(64px + env(safe-area-inset-top, 0px)) !important; }
 
-  /* Second Home: a slide-up sheet with the structured side (Day, Rooms, Stuck) */
-  .second-home { position: fixed; inset: 0; z-index: 70; }
+  /* taller phones: a touch more air between the greeting and the composer */
+  @media (min-height: 760px) { #pane-home .porch-bar { margin-top: 34px; } }
+  /* short phones (SE-size): tighten the stack so the cards clear the five-tab bar */
+  @media (max-height: 667px) { #pane-home .porch-thread { padding-top: 16px; } #pane-home .pb-hero .pb-hello { margin-top: 14px; font-size: 32px; } #pane-home .porch-bar { margin-top: 18px; padding-top: 12px; row-gap: 6px; } #pane-home .porch-bar textarea { min-height: 40px; } #pane-home .porch-quick { margin-top: 18px; } #pane-home .pq-chip { min-height: 48px; } }
+  /* desktop: the sidebar stays; the Porch sits beside it in one centred column */
+  @media (min-width: 900px) {
+    .app.porch-mode .tabbar { display: flex !important; }
+    .app.porch-mode .wordmark { display: block !important; }
+    #pane-home.active { left: 240px !important; }
+    #pane-home .porch-head { padding-left: 24px; padding-right: 24px; }
+  }
+
+  /* Second Home: a slide-up sheet with the structured side (Day, Rooms, Stuck). Not opened from the Porch any more; the sheet and
+     openSecondHome() stay until their dependencies are audited. */
+  .second-home { position: fixed; inset: 0; z-index: 70; font-family: var(--font-body); }
   .second-home[hidden] { display: none; }
-  .second-home .sh-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .22s ease; }
-  .second-home .sh-sheet { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; background: #161616; color: #E5E5E5;
-    border-radius: 20px 20px 0 0; border: 1px solid #222; border-bottom: 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
-    transform: translateY(100%); transition: transform .22s ease; font-family: var(--font-body); }
+  .second-home .sh-scrim { position: absolute; inset: 0; background: rgba(15,42,29,.32); opacity: 0; transition: opacity .22s ease; }
+  .second-home .sh-sheet { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; background: var(--pf-card); color: var(--pf-ink);
+    border-radius: 28px 28px 0 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--pf-shadow-float);
+    transform: translateY(100%); transition: transform .22s ease; }
   .second-home.open .sh-scrim { opacity: 1; }
   .second-home.open .sh-sheet { transform: translateY(0); }
   @media (prefers-reduced-motion: reduce) { .second-home .sh-sheet, .second-home .sh-scrim { transition: none; } }
-  .second-home .sh-grab { width: 38px; height: 4px; border-radius: 2px; background: #333; margin: 2px auto 12px; }
+  .second-home .sh-grab { width: 38px; height: 4px; border-radius: 2px; background: #D8DCD9; margin: 2px auto 12px; }
   .second-home .sh-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 12px; }
-  .second-home .sh-k { font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 18px; letter-spacing: -.01em; }
-  .second-home .sh-x { width: 36px; height: 36px; border-radius: var(--pill); border: 0; background: #1C1C1C; color: #E5E5E5; font-size: 20px; line-height: 1; cursor: pointer; }
-  .second-home .sh-tile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin: 0 0 10px; padding: 16px; border-radius: var(--radius);
-    border: 1px solid #2A2A2C; background: #1C1C1E; color: #E5E5E5; font: inherit; cursor: pointer; }
-  .second-home .sh-tile:hover { border-color: #E5E5E5; }
+  .second-home .sh-k { font: 700 18px/1.2 var(--font-body); letter-spacing: -.01em; }
+  .second-home .sh-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--pf-surface); color: var(--pf-ink); font-size: 22px; line-height: 1; cursor: pointer; }
+  .second-home .sh-tile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin: 0 0 10px; padding: 16px; border-radius: 18px;
+    border: 1px solid var(--pf-line); background: var(--pf-card); color: var(--pf-ink); font: inherit; cursor: pointer; }
+  .second-home .sh-tile:hover { background: #FAFAFA; }
   .second-home .sh-tile span { flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; }
   .second-home .sh-tile b { font-size: 16px; font-weight: 700; }
-  .second-home .sh-tile small { font-size: 13px; color: #9A9A9A; }
-  .second-home .sh-tile i { font-style: normal; font-size: 22px; color: #7A7A7A; }
-  .second-home .sh-stuck { background: #FFFFFF; color: #0A0A0A; border-color: #FFFFFF; }
-  .second-home .sh-stuck small, .second-home .sh-stuck i { color: #3A3A3A; }
+  .second-home .sh-tile small { font-size: 13px; color: var(--pf-muted); }
+  .second-home .sh-tile i { font-style: normal; font-size: 22px; color: var(--pf-muted); }
+  .second-home .sh-stuck { background: var(--pf-forest); color: var(--pf-on-forest); border-color: var(--pf-forest); }
+  .second-home .sh-stuck small, .second-home .sh-stuck i { color: var(--pf-on-forest-muted); }
 
   /* ---- Front Porch (concierge, Home) and Place (button hub) ---- */
   .porch-place { display: inline-flex; align-items: center; gap: 10px; align-self: center; margin: 18px auto 0; padding: 12px 22px; border: 1px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: var(--card-shadow); }
@@ -2351,15 +2393,6 @@
   .nx-button:active, .re-btn:active, .re-done:active, .choice:active { transform: translateY(1px) scale(.98); }
   .room-card:active, .rgp-card:active { transform: translateY(1px) scale(.99); box-shadow: inset 0 1px 2px rgba(17,19,18,.06); }
   #onboard .ob-hold-btn:active { transform: none; }
-  /* the Porch and Second Home: raised things are a step lighter with a brighter hairline */
-  #pane-home .porch-bar { background: #1C1C1E; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
-  #pane-home .porch-bar:focus-within { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
-  #pane-home .porch-log .bubble.dos { border-color: rgba(255,255,255,.08); }
-  .second-home .sh-sheet { border-color: rgba(255,255,255,.08); }
-  .second-home .sh-tile { border-color: rgba(255,255,255,.08); }
-  .second-home .sh-tile:hover { background: #232326; border-color: rgba(255,255,255,.16); }
-  .second-home .sh-stuck:hover { background: #F4F4F5; border-color: #F4F4F5; }
-  #pane-home .ph-btn:hover { background: #1C1C1E; }
   @media (prefers-reduced-motion: reduce) {
     button:active, .chip:active, .mini-btn:active, .pb-pill:active, .sh-tile:active, .door:active, .tab:active,
     .nx-button:active, .re-btn:active, .re-done:active, .choice:active, .room-card:active, .rgp-card:active { transform: none; }
@@ -2368,7 +2401,6 @@
   @media (prefers-reduced-transparency: reduce) {
     .tabbar { background: #FFFFFF !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     .app.dark-pane .tabbar { background: #131315 !important; }
-    .second-home .sh-scrim { background: #0A0A0A; }
     .second-home.open .sh-scrim { opacity: .92; }
     .nx-toast, .sheet-scrim, .scrim { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   }
@@ -2796,12 +2828,9 @@
            Structure (Day, Rooms, Stuck) lives one tap away in Second Home. Same ids as before, so capture,
            intents, voice and saving are untouched. -->
       <header class="porch-head">
-        <div class="ph-brand"><svg class="ph-mark" viewBox="0 0 1400 1134" aria-hidden="true"><path d="M0 70A70 70 0 0 1 70 0H333Q368.3 0 391.7 26L1116.9 834.1Q1130.3 849 1150.3 849H1400V1064A70 70 0 0 1 1330 1134H985.5Q960.5 1134 943.8 1115.4L215.7 304.2Q205.7 293 190.7 293H0Z"/><path d="M806 0H1330A70 70 0 0 1 1400 70V664Q1400 670 1394 670H1144V288H806Z"/><path d="M0 488Q0 478 10 478H222Q240 478 240 496V849H554V1134H70A70 70 0 0 1 0 1064Z"/></svg><span>NÈNÈMI</span></div>
-        <div class="ph-right">
-          <span class="ph-time" id="porchTime">Morning</span>
-          <button type="button" class="ph-btn" id="secondHomeBtn" onclick="openSecondHome()" aria-label="Second Home" title="Second Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button>
-          <button type="button" class="ph-btn ph-more" onclick="toggleAcctMenu(event)" aria-label="Menu" title="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
-        </div>
+        <div class="ph-brand">NENEMI</div>
+        <span class="ph-time" id="porchTime" hidden>Morning</span>
+        <button type="button" class="ph-btn ph-more" onclick="toggleAcctMenu(event)" aria-label="Account menu" title="Account menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9.6" r="3.2"/><path d="M5.8 18.2c1.4-2.6 3.6-3.9 6.2-3.9s4.8 1.3 6.2 3.9"/></svg></button>
       </header>
 
       <div class="porch-demo" id="porchDemo" hidden><span>You're looking around a sample space.</span><button type="button" onclick="demoMakeItYours()">Make it yours →</button></div>
@@ -2821,10 +2850,17 @@
 
       <form class="porch-bar" id="composerPill" onsubmit="event.preventDefault(); sendCapture();">
         <div class="pb-listen" aria-hidden="true"><span class="pb-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pb-listen-l">Tap when done, or just stop talking.</span></div>
-        <textarea id="composerInput" rows="1" placeholder="Type or hold to talk" aria-label="Type or hold to talk"></textarea>
-        <button type="submit" class="pb-pill pb-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
-        <button type="button" class="pb-pill pb-mic" id="homeMic" aria-label="Hold to talk, or tap to start and stop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        <textarea id="composerInput" rows="1" placeholder="Tell me what is on your mind..." aria-label="Type or hold to talk"></textarea>
+        <button type="button" class="pb-pill pb-mic" id="homeMic" aria-label="Hold to talk, or tap to start and stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+        <button type="submit" class="pb-pill pb-send" aria-label="Send" disabled aria-disabled="true"><span class="pb-send-l">Send</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
+
+      <div class="porch-quick" id="porchQuick">
+        <button type="button" class="pq-chip" onclick="porchQuick('task')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.2l2.6 2.6L16 9.4"/></svg>Add a task</button>
+        <button type="button" class="pq-chip" onclick="porchQuick('day')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan my day</button>
+        <button type="button" class="pq-chip" onclick="porchQuick('dump')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Brain dump</button>
+        <button type="button" class="pq-chip" onclick="porchQuick('stuck')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg>Feeling stuck?</button>
+      </div>
 
       <!-- kept for the code that still reaches for them (uploads, the old + menu, re-entry cards); not shown on the Porch -->
       <div class="porch-kept" hidden>
@@ -3361,7 +3397,8 @@
     if (id === 'place') applyProfileChrome();
     renderSideRooms();
     document.querySelector('.app').classList.toggle('quiet', id === 'stuck' || id === 'lockdown' || id === 'humans');
-    document.querySelector('.app').classList.toggle('porch-mode', id === 'home'); // the Porch is its own dark screen: no tab bar, no app header
+    document.querySelector('.app').classList.toggle('porch-mode', id === 'home'); // the Porch is its own bright screen: no app header
+    try { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = id === 'home' ? '#F3F3F3' : '#0A0A0A'; } catch (e) {}
     if (id !== 'home') closeSecondHome();
     // transitional: panes still on the dark system get light top-chrome (wordmark/account). Removed per pane as each is converted.
     const darkPanes = ['stuck','lockdown','humans'];
@@ -3389,43 +3426,45 @@
   }
   let greetTimer = null;
   // an app left open from afternoon into evening says so when they come back to it (unless a conversation is on screen)
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.app.talking')) { porchAsk = null; renderGreeting(); } }); // coming back is a new open: a new ask
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.app.talking')) { porchGreet = null; renderGreeting(); } }); // coming back is a new open: a new line
   function renderGreetingSoon() { clearTimeout(greetTimer); greetTimer = setTimeout(() => { if (!document.getElementById('greetingText').dataset.named && userFirstName()) { document.getElementById('greetingText').dataset.named = '1'; renderGreeting(); } }, 50); }
-  // the Porch's welcome, by time of day: mornings build the day, later it just catches what's up there
-  // the ask rotates each open, never the same twice in a row (Marcos's list, Oct 2026); the line under it stays
-  const PORCH_ASK = {
-    Morning: [["What's on today?", "What's up?", "What's the day looking like?", "What's on your plate?"], "Dump everything in your head. I'll sort it into your day."],
-    Afternoon: [["What's on your mind?", "How's the day treating ya?", "What's happening?", "What's up?"], "Dump it here. I'll sort it out."],
-    Evening: [["How'd the day treat ya?", "What's on your mind?", "What's happening?", "What's up?"], "Dump it here. I'll sort it out."],
-    Hey: [["What's on your mind?"], "Dump it here. I'll sort it out."],
+  // ---- the Porch greeting (v7): rules only, no AI, no network ----
+  // A short, plain line with the preferred name. It follows the local clock for the time word, but from 22:00 to 04:59 it uses a line with
+  // no time in it, so it never remarks on the hour. It never judges, pressures, assumes a feeling, or comments on how often someone shows up.
+  // One line is picked per open and held while it is on screen; the last three are remembered so a line does not come back at once.
+  const GREET_BY_TIME = {
+    Morning: ['Morning, {n}.', 'Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.'],
+    Afternoon: ['Afternoon, {n}.', 'Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.'],
+    Evening: ['Evening, {n}.', 'Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.'],
+    Any: ['Hey {n}.', 'Hi {n}.', 'Hello, {n}.', 'Hey there, {n}.', 'Hi there, {n}.'],
   };
-  var porchAsk = null; // { word, text }: picked once per open, so a re-render never swaps it mid-look
-  function pickPorchAsk(word) {
-    if (porchAsk && porchAsk.word === word) return porchAsk.text;
-    const list = PORCH_ASK[word][0]; let last = null; try { last = localStorage.getItem('nenemi.lastAsk'); } catch (e) {}
-    const pool = list.length > 1 ? list.filter(t => t !== last) : list;
-    const text = pool[Math.floor(Math.random() * pool.length)];
-    try { localStorage.setItem('nenemi.lastAsk', text); } catch (e) {}
-    porchAsk = { word, text }; return text;
+  function greetingWord(h) { if (h >= 22 || h < 5) return 'Any'; return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening'; }
+  function greetingPool(word, style) {
+    let pool = (GREET_BY_TIME[word] || GREET_BY_TIME.Any).slice();
+    if (style === 'gentle') pool.push('Good to see you, {n}.');
+    if (style === 'push' || style === 'structure') pool = pool.filter(t => !/^Hello/.test(t));
+    return pool;
+  }
+  function greetingFill(tpl, name) { return name ? tpl.replace('{n}', name) : tpl.replace(/,? \{n\}/, ''); }
+  function pickGreeting(pool, name) {
+    let last = []; try { last = JSON.parse(localStorage.getItem('nenemi.lastGreet') || '[]'); } catch (e) {}
+    let fresh = pool.filter(t => !last.includes(t)); if (!fresh.length) fresh = pool;
+    const tpl = fresh[Math.floor(Math.random() * fresh.length)];
+    try { localStorage.setItem('nenemi.lastGreet', JSON.stringify([tpl, ...last].slice(0, 3))); } catch (e) {}
+    return greetingFill(tpl, name);
+  }
+  var porchGreet = null; // { key, text }: picked once per open, so a re-render never swaps it while someone is looking
+  function greetingFor(word, name, style) {
+    const key = word + '|' + name + '|' + style;
+    if (porchGreet && porchGreet.key === key) return porchGreet.text;
+    const text = pickGreeting(greetingPool(word, style), name); porchGreet = { key, text }; return text;
   }
   function renderGreeting() {
     const intro = document.getElementById('intro'); if (intro) intro.hidden = auth.signedIn || !auth.pk;
     const el = document.getElementById('greetingText'); if (!el) return;
-    const g = greetingLines();
-    const name = userFirstName();
-    const line = g.line.replace(/\*/g, '');
-    const timeWord = g.hello.split(' · ')[0];
-    const small = timeWord;
-    const sublines = {
-      Morning: "Let's get the day started on the right foot.",
-      Afternoon: "How's the day been treating you?",
-      Evening: "Almost done with the day — let's recap it together.",
-      Hey: "No rush. Put it down whenever."
-    };
-    // the Porch: the same welcome every open (Marcos's copy, Sep 2026)
-    const word = /^(Morning|Afternoon|Evening)$/.test(timeWord) ? timeWord : 'Hey';
-    el.innerHTML = `<svg class="pb-glyph" viewBox="0 0 1400 1134" aria-hidden="true"><path d="M0 70A70 70 0 0 1 70 0H333Q368.3 0 391.7 26L1116.9 834.1Q1130.3 849 1150.3 849H1400V1064A70 70 0 0 1 1330 1134H985.5Q960.5 1134 943.8 1115.4L215.7 304.2Q205.7 293 190.7 293H0Z"/><path d="M806 0H1330A70 70 0 0 1 1400 70V664Q1400 670 1394 670H1144V288H806Z"/><path d="M0 488Q0 478 10 478H222Q240 478 240 496V849H554V1134H70A70 70 0 0 1 0 1064Z"/></svg><p class="pb-time">${escapeHtml(word + (name ? ', ' + name.split(' ')[0] : '') + '.')}</p><h1 class="pb-hello">${escapeHtml(pickPorchAsk(word))}</h1><p class="pb-sub">${escapeHtml(PORCH_ASK[word][1])}</p>`;
-    const pt = document.getElementById('porchTime'); if (pt) pt.textContent = word === 'Hey' ? '' : word;
+    const word = greetingWord(new Date().getHours()), name = userFirstName(), style = pf('showUp') || '';
+    el.innerHTML = `<p class="pb-label">The Porch</p><h1 class="pb-hello">${escapeHtml(greetingFor(word, name, style))}</h1>`;
+    const pt = document.getElementById('porchTime'); if (pt) pt.textContent = word === 'Any' ? '' : word;
   }
   // Home capture entries: Write focuses the box, Talk starts voice (reuses the wired mic)
   function focusWrite() { const i = document.getElementById('composerInput'); if (i) i.focus(); }
@@ -4275,6 +4314,7 @@
   function porchHome() { porchFresh(); const p = document.getElementById('pane-home'); if (p) p.classList.add('with-doors'); }
   function porchFresh() {
     const ph = document.getElementById('pane-home'); if (ph) ph.classList.remove('with-doors');
+    const wasHere = !!(ph && ph.classList.contains('active')) && !document.querySelector('.app.talking'); if (!wasHere) porchGreet = null; // tapping Home while looking at it keeps the line; arriving fresh picks a new one
     porchHeroIn();
     const a = document.querySelector('.app'); if (a) a.classList.remove('talking');
     const log = document.getElementById('chatLog'); if (log) log.innerHTML = '';
@@ -4301,12 +4341,25 @@
       if (room) { say(`Opening ${escapeHtml(room.name)}.`); setTimeout(() => openRoom(room.id), 500); return true; }
     }
     // "I need to dump / reset my day / start over"
-    if (/^(dump|brain ?dump|do a brain ?dump|new list|fresh list|a new list|start a list|reset (my )?day|restart (my )?day|start (my day )?over|clear my head|get it (all )?out)\W*$/.test(t)) {
-      say('I’m listening. All of it, in any order. It becomes a fresh room.');
-      const ci = document.getElementById('composerInput'); if (ci) { ci.placeholder = 'Everything that’s in there…'; ci.dataset.dump = '1'; setTimeout(() => ci.focus(), 60); }
-      return true;
-    }
+    if (/^(dump|brain ?dump|do a brain ?dump|new list|fresh list|a new list|start a list|reset (my )?day|restart (my )?day|start (my day )?over|clear my head|get it (all )?out)\W*$/.test(t)) { porchStartDump(say); return true; }
     return false;
+  }
+  // the Brain dump flow: the next message becomes a fresh room (the typed "brain dump" command and the quick action share it)
+  function porchStartDump(say) {
+    say('I’m listening. All of it, in any order. It becomes a fresh room.');
+    const ci = document.getElementById('composerInput'); if (ci) { ci.placeholder = 'Everything that’s in there…'; ci.dataset.dump = '1'; setTimeout(() => ci.focus(), 60); }
+  }
+  // the four action cards under the composer: no new AI behaviour, each is an existing way in
+  function porchQuick(kind) {
+    const ci = document.getElementById('composerInput');
+    if (kind === 'task') { if (ci) { ci.placeholder = 'What’s the task?'; ci.focus(); ci.addEventListener('blur', () => { if (!ci.dataset.dump && !ci.value) applyProfileChrome(); }, { once: true }); } return; }
+    if (kind === 'day') { go('calendar'); return; }
+    if (kind === 'stuck') { go('stuck'); return; }
+    if (kind === 'dump') {
+      const log = document.getElementById('chatLog'); if (!log) return;
+      porchHeroOut(); const a = document.querySelector('.app'); if (a) a.classList.add('talking');
+      porchStartDump(html => { log.innerHTML += `<div class="bubble dos">${html}</div>`; log.scrollTop = log.scrollHeight; });
+    }
   }
   function porchNewRoom(text, source, log) {
     if (!canAddRoom()) { heuristicCapture(text, source, log); return; } // room limit: hold it the usual way
@@ -4637,6 +4690,12 @@
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   document.getElementById('composerInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendCapture(); } });
+  // Send is always shown but only live when there is something to send and the mic is not listening
+  (function () {
+    const pill = () => document.getElementById('composerPill'); if (!pill()) return;
+    const sync = () => { const p = pill(), b = p && p.querySelector('.pb-send'); if (!b) return; const off = !p.classList.contains('has-text') || p.classList.contains('listening'); b.disabled = off; b.setAttribute('aria-disabled', off ? 'true' : 'false'); };
+    new MutationObserver(sync).observe(pill(), { attributes: true, attributeFilter: ['class'] }); sync();
+  })();
   function growComposer() {
     const t = document.getElementById('composerInput'); t.style.height = 'auto';
     const talking = document.querySelector('.app').classList.contains('talking');
@@ -4919,7 +4978,7 @@
   // the parts of the app that change shape from the answers, applied wherever they show
   function applyProfileChrome() {
     const ci = document.getElementById('composerInput');
-    if (ci && !ci.dataset.dump) ci.placeholder = 'Type or hold to talk';
+    if (ci && !ci.dataset.dump) ci.placeholder = 'Tell me what is on your mind...';
     // Home cards: what they said matters most leads
     const order = ['rooms', 'day', 'stuck', 'humans'];
     const lead = { track: 'rooms', next: 'day', lighter: 'day' }[pf('useful')];
