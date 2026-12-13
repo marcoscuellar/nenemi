@@ -45,6 +45,8 @@ import { getIdentity } from '../lib/auth.js';
 import { fail, guardDevice, guardQuota } from '../lib/limits.js';
 import { sourceVocabulary, isGrounded, calm } from '../lib/grounding.js';
 import { cleanCue, CUE_RULES } from '../lib/cues.js';
+import { cleanNextStep } from '../lib/nextstep.js';
+import { cleanDraft } from '../lib/emaildraft.js';
 
 const API_KEY = process.env.ANTHROPIC_API_KEY || '';
 const MODEL = 'claude-opus-5';
@@ -146,6 +148,16 @@ Cues, only for items with dest "today" and only when kind is "day" or "mixed" (n
 ${CUE_RULES}
 intention is only for a day with three or more things on Today.`;
 
+const NextStep = z.object({ kind: z.enum(['existing', 'new', 'none']), existing_step: z.string().nullable(), step: z.string().nullable(), suggestion: z.string().nullable() });
+const NEXT_SYSTEM = `A person with ADHD just finished one step in a room in NENEMI. Offer at most one possible next step, from the room data only.
+- kind "existing": one of the room's open_loops fits next. existing_step is that line, copied exactly.
+- kind "new": nothing open fits, but one small, concrete step clearly follows from what they finished and what the room says. step: at most 12 words, in their words, a task title with no preamble.
+- kind "none": nothing clearly follows. This is the right answer often. Never pad, never invent.
+suggestion: an optional line, at most 14 words, a plain fact or an offer, never an instruction and never a question: "The reply could come next." Null if unsure. No exclamation marks, no praise, no names, places or numbers they did not say.`;
+const EmailDraft = z.object({ subject: z.string(), body: z.string() });
+const DRAFT_SYSTEM = `Write a short first draft of an email for the step "step" in this room of NENEMI. The person will read it, change it and send it themselves; you never send anything.
+Use only facts in the room data or what they said. No names, dates, amounts or places nobody gave. If the recipient's name is unknown, open with "Hi," and no name. Do not sign off with a name; end with a plain closing line. No placeholders in brackets. Calm, plain, under 120 words, no exclamation marks, no apologies unless they said so. subject: under 70 characters.`;
+
 function hhmm(v) { const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(v || '').trim()); return m ? `${m[1].padStart(2, '0')}:${m[2]}` : null; }
 
 async function porchRoute(client, { text, rooms, loose, localTime, weekday, todayCap }) {
@@ -220,12 +232,12 @@ export default async function handler(req, res) {
   if (!await guardQuota(req, res, who)) return; // Claude is paid for: signed-out callers have a daily budget
 
   const body = req.body || {};
-  const MODES = ['end_of_day_recap', 'wrap_up', 'shrink_move', 'room_update', 'porch'];
+  const MODES = ['end_of_day_recap', 'wrap_up', 'shrink_move', 'room_update', 'porch', 'next_step', 'email_draft'];
   const mode = MODES.includes(body.mode) ? body.mode : null;
   const pinnedRoomId = body.pinned_room_id ? String(body.pinned_room_id) : null;
   const text = trim(String(body.text || '').trim(), MAX_TEXT);
   if (!text && mode !== 'wrap_up') return res.status(400).json({ error: 'nothing to route' });
-  if ((mode === 'shrink_move' || mode === 'room_update') && !pinnedRoomId) return res.status(400).json({ error: 'missing pinned room' });
+  if ((mode === 'shrink_move' || mode === 'room_update' || mode === 'next_step' || mode === 'email_draft') && !pinnedRoomId) return res.status(400).json({ error: 'missing pinned room' });
 
   const rooms = roomsForPrompt(body.rooms);
   const loose = (Array.isArray(body.loose) ? body.loose : []).slice(0, 10).map(t => trim(typeof t === 'string' ? t : t?.text, 160));
@@ -233,6 +245,29 @@ export default async function handler(req, res) {
   const thread = mode === 'room_update' ? (Array.isArray(body.thread) ? body.thread : []).slice(-4).map(t => ({ said: trim(t?.said, 400), reply: trim(t?.reply, 240) })) : [];
 
   const client = new Anthropic({ apiKey: API_KEY });
+  if (mode === 'next_step' || mode === 'email_draft') {
+    const room = rooms.find(r => r.id === pinnedRoomId);
+    const vocab = sourceVocabulary([text, trim(String(body.context || ''), 600), room.name, room.one_liner, room.brief, room.open_loops, room.recent_notes, loose]);
+    try {
+      if (mode === 'next_step') {
+        const r = await client.messages.parse({ model: MODEL, max_tokens: 1024, thinking: { type: 'adaptive' }, output_config: { effort: 'low', format: zodOutputFormat(NextStep) },
+          system: [{ type: 'text', text: NEXT_SYSTEM, cache_control: { type: 'ephemeral' } }],
+          messages: [{ role: 'user', content: JSON.stringify({ room, just_finished: text, has_links: Boolean(body.has_links) }) }] });
+        if (r.stop_reason === 'refusal' || !r.parsed_output) return res.status(200).json({ kind: 'none', existing_step: null, step: null, suggestion: null });
+        return res.status(200).json(cleanNextStep(r.parsed_output, room.open_loops, vocab));
+      }
+      const r = await client.messages.parse({ model: MODEL, max_tokens: 1500, thinking: { type: 'adaptive' }, output_config: { effort: 'low', format: zodOutputFormat(EmailDraft) },
+        system: [{ type: 'text', text: DRAFT_SYSTEM, cache_control: { type: 'ephemeral' } }],
+        messages: [{ role: 'user', content: JSON.stringify({ room, step: text, they_said_more: trim(String(body.context || ''), 600) }) }] });
+      const draft = r.stop_reason === 'refusal' ? null : cleanDraft(r.parsed_output, vocab);
+      return res.status(200).json({ draft });
+    } catch (err) {
+      if (err instanceof Anthropic.RateLimitError) return res.status(429).json({ error: 'busy, try again in a moment' });
+      if (err instanceof Anthropic.AuthenticationError) { console.error('nenemi route: bad ANTHROPIC_API_KEY'); return res.status(503).json({ error: 'smart routing misconfigured' }); }
+      console.error('nenemi /api/route', mode, err?.message || err);
+      return res.status(502).json({ error: 'routing failed' });
+    }
+  }
   if (mode === 'porch') {
     try {
       const d = await porchRoute(client, { text, rooms, loose, localTime: hhmm(body.local_time), todayCap: [3, 5].includes(Number(body.today_cap)) ? Number(body.today_cap) : null, weekday: trim(String(body.weekday || ''), 12) || null });

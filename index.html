@@ -2641,6 +2641,9 @@
   .res-block { margin: 10px 0 0; } .res-chips { display: flex; flex-wrap: wrap; gap: 6px; } .res-chips:empty { display: none; }
   .res-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .res-add input { flex: 1 1 140px; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; font: inherit; font-size: 13px; background: #fff; color: inherit; }
   .res-focus { justify-content: center; margin-top: 14px; } .res-focus .res-chip { background: rgba(255,255,255,.08); color: #F4F1EA; border-color: rgba(255,255,255,.14); }
+  .sg-card, .dr-card { margin: 12px 0 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+  .sg-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #71717A; } .sg-step { font-weight: 600; margin-top: 4px; } .sg-text { color: #71717A; font-size: 13px; margin-top: 2px; }
+  .sg-actions, .dr-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .dr-body { font-size: 14px; margin-top: 6px; line-height: 1.5; } a.nx-button { text-decoration: none; display: inline-flex; align-items: center; }
 </style>
 </head>
 <body>
@@ -4141,6 +4144,8 @@
     document.getElementById('rvNext').innerHTML = `
       <p class="nx-next-action">${escapeHtml(next ? next.text : 'Nothing is asking for your attention here right now.')}</p>
       ${next ? resBlock(next) : ''}
+      ${next ? draftBlock(next) : ''}
+      ${suggestBlock(r)}
       <div class="nx-next-dock">
         <button class="nx-button dark re-btn" type="button" onclick="pickUp()" ${next ? '' : 'disabled'}>${next && CAL_LOOP.test(next.text) ? 'Open the day ↗' : 'Start focus ↗'}</button>
         <button class="nx-button mint re-done" type="button" onclick="doneNext(this)" ${next ? '' : 'disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10 4 4 8-8"/></svg><span>That's done.</span></button>
@@ -5263,6 +5268,70 @@
   }
 
   // one way to close a loop from a done button: resolved, a plain line in the log, a small buzz
+  // ---------- next-step suggestions (Phase 3) and email drafts (Phase 4A): offers only, nothing changes without a tap ----------
+  function routeUrl() { return apiUrl().replace('/api/state', '/api/route'); }
+  function roomForRoute(r) { return { id: r.id, name: r.name, one_liner: r.one_liner, brief: r.brief, loops: r.loops.filter(l => !l.resolved).map(l => l.text), recent: (r.log || []).slice(0, 4).map(e => e.text) }; }
+  async function askNextStep(room, loop) {
+    if (!(auth.smart && location.protocol !== 'file:') || room.demo || localStorage.getItem('nenemi.demo')) return;
+    const key = 's:' + loop.id + ':' + (loop.doneAt || 0);
+    try {
+      const r = await fetch(routeUrl(), { method: 'POST', headers: await authHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ mode: 'next_step', pinned_room_id: room.id, text: loop.text, has_links: Boolean(loop.resources && loop.resources.length), rooms: [roomForRoute(room)] }) });
+      if (!r.ok) return; const d = await r.json();
+      if (!d || d.kind === 'none' || !(d.step || d.existing_step)) return;
+      if (!rooms.includes(room) || !loop.resolved) return; // reopened or gone while it thought
+      room.suggestion = { key, taskId: loop.id, kind: d.kind, step: d.step || null, existing: d.existing_step || null, text: d.suggestion || null, hadLinks: Boolean(loop.resources && loop.resources.length), status: 'open' };
+      save(); if (currentRoom === room) renderRoomView();
+      queueToast({ key: 'sugg:' + key, html: `A possible next step is waiting in <b>${escapeHtml(room.name)}</b>.`, actions: [{ label: 'View Room', primary: true, run: () => openRoom(room.id) }, { label: 'Not now', run: () => skipSuggestion(room) }] });
+    } catch (e) {}
+  }
+  function skipSuggestion(room) { room = room || currentRoom; if (room && room.suggestion && room.suggestion.status === 'open') { room.suggestion.status = 'skipped'; save(); if (currentRoom === room) renderRoomView(); } }
+  function suggestBlock(r) {
+    const sg = r.suggestion; if (!sg || sg.status !== 'open') return '';
+    const target = sg.kind === 'existing' ? sg.existing : sg.step; if (!target) return '';
+    if (sg.kind === 'existing' && !r.loops.some(l => !l.resolved && l.text === sg.existing)) return '';
+    const act = sg.kind === 'existing'
+      ? `<button class="nx-button dark" type="button" onclick="suggestApply('next')">Make it next</button>`
+      : `<button class="nx-button dark" type="button" onclick="suggestApply('add')">Add as a step</button><button class="nx-button" type="button" onclick="suggestApply('next')">Make it next</button><button class="nx-button" type="button" onclick="suggestApply('small')">Make it smaller</button>`;
+    return `<div class="sg-card" id="rvSuggest"><div class="sg-label">A possible next step</div><div class="sg-step">${escapeHtml(target)}</div>${sg.text ? `<div class="sg-text">${escapeHtml(sg.text)}</div>` : ''}<div class="sg-actions">${act}<button class="nx-button" type="button" onclick="skipSuggestion()">Not now</button></div></div>`;
+  }
+  function suggestApply(how) {
+    const r = currentRoom, sg = r && r.suggestion; if (!sg || sg.status !== 'open') return;
+    if (sg.kind === 'existing') { const i = r.loops.findIndex(l => !l.resolved && l.text === sg.existing); if (i < 0) return; const [l] = r.loops.splice(i, 1); r.loops.splice(Math.max(0, r.loops.findIndex(x => !x.resolved)), 0, l); }
+    else {
+      let text = sg.step;
+      if (how === 'small') text = 'Open it and look at the first part';
+      const nl = newLoop(text); const first = r.loops.findIndex(x => !x.resolved);
+      if (how === 'add') r.loops.push(nl); else r.loops.splice(first < 0 ? r.loops.length : first, 0, nl);
+    }
+    sg.status = 'used'; save(); renderRoomView();
+  }
+  // email drafts: for a step that is about writing to someone. Never sent from here; copied or opened in the person's own mail app.
+  const EMAIL_STEP = /\b(e-?mail|write to|reply to|respond to|follow up with|send (?:a |an |the )?(?:note|message|invoice|update|reminder|thanks)|message)\b/i;
+  function draftsUsed() { return rooms.reduce((n, r) => n + r.loops.filter(l => l.draft && l.draft.ai).length, 0); }
+  function draftLimit() { return Math.max(1, auth.draftLimit || 30); }
+  function draftBlock(loop) {
+    const d = loop.draft;
+    if (d) return `<div class="dr-card" id="rvDraft"><div class="dr-subj"><b>${escapeHtml(d.subject)}</b></div><div class="dr-body">${escapeHtml(d.body).replace(/\n/g, '<br>')}</div><div class="dr-actions"><button class="nx-button" type="button" onclick="draftCopy('subject')">Copy subject</button><button class="nx-button" type="button" onclick="draftCopy('body')">Copy message</button><button class="nx-button" type="button" onclick="draftCopy('all')">Copy all</button><a class="nx-button dark" href="${escapeHtml(draftMailto(d))}">Open email app</a></div></div>`;
+    if (!EMAIL_STEP.test(loop.text) || !(auth.smart && location.protocol !== 'file:') || draftsUsed() >= draftLimit()) return '';
+    return `<p class="nx-shrink"><button type="button" id="draftBtn" onclick="draftMake()">Start a draft.</button></p>`;
+  }
+  function draftMailto(d) { return 'mailto:?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body); }
+  async function draftMake() {
+    const r = currentRoom; const loop = r && r.loops.find(l => !l.resolved); if (!loop) return;
+    const b = document.getElementById('draftBtn'); if (b) b.textContent = 'Writing…';
+    try {
+      const res = await fetch(routeUrl(), { method: 'POST', headers: await authHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ mode: 'email_draft', pinned_room_id: r.id, text: loop.text, rooms: [roomForRoute(r)] }) });
+      const d = res.ok ? await res.json() : null;
+      if (d && d.draft) { loop.draft = { subject: d.draft.subject, body: d.draft.body, ai: true, touched: false, from: loop.text, ts: Date.now() }; save(); renderRoomView(); return; }
+    } catch (e) {}
+    if (b) b.textContent = "Couldn't start one right now.";
+  }
+  function draftCopy(what) {
+    const r = currentRoom; const loop = r && r.loops.find(l => !l.resolved && l.draft); if (!loop) return; const d = loop.draft;
+    const txt = what === 'subject' ? d.subject : what === 'body' ? d.body : d.subject + '\n\n' + d.body;
+    try { navigator.clipboard.writeText(txt); } catch (e) {}
+    d.opened = true; d.touched = true; save();
+  }
   // ---------- resources (Phase 2): the links a step needs, kept on the step ----------
   function resLimit() { return Math.max(1, auth.resourceLimit || 8); }
   function resChips(loop) {
@@ -5310,9 +5379,9 @@
   // opts: seconds (a Focus session's length), log: false (the caller keeps its own notes), source (the log label)
   function completeLoop(room, loop, opts = {}) {
     if (!room || !loop) return false;
-    let changed = false;
+    let changed = false, justClosed = false;
     if (!loop.resolved) {
-      loop.resolved = true; loop.doneAt = Date.now(); changed = true; // one finish = one moment
+      justClosed = true; loop.resolved = true; loop.doneAt = Date.now(); changed = true; // one finish = one moment
       if (opts.log !== false) {
         const mins = opts.seconds ? Math.max(1, Math.round(opts.seconds / 60)) : 0;
         room.log.unshift({ source: opts.source || 'typed', ts: Date.now(), text: mins ? `Finished "${loop.text}" after ${mins} minute${mins === 1 ? '' : 's'}.` : `Finished "${loop.text}".` });
@@ -5320,6 +5389,7 @@
     }
     if (loop.id) eventsForTask(loop.id).forEach(e => { if (!e.done) { e.done = true; e.acked = true; changed = true; } });
     if (changed) { save(); try { renderCal(); } catch (e) {} }
+    if (justClosed && opts.suggest !== false) askNextStep(room, loop);
     return changed;
   }
   // Finish a My day block, and the step it points at. A block with no step is just checked off.
