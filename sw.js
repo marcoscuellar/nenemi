@@ -2,8 +2,8 @@
 // available offline. Network-first for the page so updates flow through;
 // the API is never cached (sync handles offline on its own via localStorage).
 
-const VERSION = 'nenemi-shell-v7'; // v7: brand sheet (Inter Tight, Inter, Montserrat)
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/n-192.png', '/icons/n-512.png', '/icons/n-180.png', '/icons/nenemi-mark.woff2', '/fonts/inter-latin.woff2', '/fonts/inter-tight-latin.woff2', '/fonts/montserrat-latin.woff2', '/welcome.html'];
+const VERSION = 'nenemi-shell-v8'; // v8: woven n mark; v7: brand sheet (Inter Tight, Inter, Montserrat)
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/n-192.png', '/icons/n-512.png', '/icons/n-180.png', '/favicon.svg', '/icons/nenemi-mark.woff2', '/fonts/inter-latin.woff2', '/fonts/inter-tight-latin.woff2', '/fonts/montserrat-latin.woff2', '/welcome.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

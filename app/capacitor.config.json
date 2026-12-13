@@ -16,11 +16,11 @@
   },
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#F3F3F3",
+    "backgroundColor": "#FFFFFF",
     "preferredContentMode": "mobile",
     "scheme": "Nenemi"
   },
-  "backgroundColor": "#F3F3F3",
+  "backgroundColor": "#FFFFFF",
   "plugins": {
     "Keyboard": {
       "resize": "none"
