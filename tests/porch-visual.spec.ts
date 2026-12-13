@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { boot, watch, open, ratio, css, box, INK, CANVAS, WHITE, SEND } from './_helpers';
+import { boot, watch, open, ratio, css, box, INK, CANVAS, WHITE, LINEN, SEND } from './_helpers';
 
 // The Porch v7 (Nov 2026): image-free, a soft canvas, white cards, forest type, one terracotta action. Inter.
 const shell = async (browser: any, w = 393, h = 852, opts: any = {}) => { const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 700, ...opts }); const page = await ctx.newPage(); await boot(ctx); const errors = watch(page); await open(page); return { ctx, page, errors }; };
@@ -10,13 +10,13 @@ test.describe('foundation', () => {
     expect(await css(page, '#pane-home', 'background-color')).toBe(CANVAS); expect(await css(page, '#pane-home', 'background-image')).toBe('none');
     expect(await css(page, '#pane-home', 'font-family')).toContain('Inter'); expect(await css(page, '.pb-hello', 'color')).toBe(INK); expect(await css(page, '.pb-hello', 'font-size')).toBe('38px');
     expect(await page.evaluate(() => document.querySelectorAll('#pane-home img, #pane-home .porch-photo').length)).toBe(0);
-    expect(await page.evaluate(() => document.fonts.check("700 38px Inter"))).toBe(true); expect(await page.evaluate(() => document.querySelector('meta[name=theme-color]')!.getAttribute('content'))).toBe('#F3F3F3');
+    expect(await page.evaluate(() => document.fonts.check("700 38px Inter"))).toBe(true); expect(await page.evaluate(() => document.querySelector('meta[name=theme-color]')!.getAttribute('content'))).toBe('#FFFFFF');
     expect(errors).toEqual([]); await ctx.close();
   });
   test('header: NENEMI (no accents) and a profile icon that opens the account menu; the label has a short terracotta rule', async ({ browser }) => {
     const { ctx, page } = await shell(browser);
     await expect(page.locator('.ph-brand')).toHaveText('NENEMI'); await expect(page.locator('#pane-home .ph-more')).toHaveAttribute('aria-label', 'Account menu'); expect((await box(page, '#pane-home .ph-more')).width).toBeGreaterThanOrEqual(44);
-    await expect(page.locator('.pb-label')).toHaveText('The Porch'); expect(await css(page, '.pb-label', 'background-color', '::after')).toBe('rgb(195, 98, 56)'); expect(await css(page, '.pb-label', 'width', '::after')).toBe('36px');
+    await expect(page.locator('.pb-label')).toHaveText('The Porch'); expect(await css(page, '.pb-label', 'background-color', '::after')).toBe('rgb(172, 92, 66)'); expect(await css(page, '.pb-label', 'width', '::after')).toBe('36px');
     expect(await ratio(page, await css(page, '.pb-hello', 'color'), CANVAS)).toBeGreaterThan(7); await ctx.close();
   });
   test('the composer is placed above the quick cards in a left-aligned stack at 393, 320 and desktop; nothing scrolls sideways', async ({ browser }) => {
@@ -66,7 +66,7 @@ test.describe('the four action cards', () => {
   });
   test('cards are white, left-aligned, with a soft forest-tinted depth, forest text and 24px icons', async ({ browser }) => {
     const { ctx, page } = await shell(browser);
-    expect(await css(page, '.pq-chip', 'background-color')).toBe(WHITE); expect(await css(page, '.pq-chip', 'color')).toBe(INK); expect(await css(page, '.pq-chip', 'box-shadow')).toMatch(/rgba\(15, 42, 29/); expect(await css(page, '.pq-chip', 'justify-content')).toMatch(/flex-start|start/);
+    expect(await css(page, '.pq-chip', 'background-color')).toBe(LINEN); expect(await css(page, '.pq-chip', 'color')).toBe(INK); expect(await css(page, '.pq-chip', 'box-shadow')).toMatch(/rgba\(16, 42, 32/); expect(await css(page, '.pq-chip', 'justify-content')).toMatch(/flex-start|start/);
     expect((await box(page, '.pq-chip svg')).width).toBe(24); await ctx.close();
   });
 });
@@ -79,7 +79,7 @@ test.describe('doors, Second Home, motion, focus', () => {
   });
   test('Second Home: the sheet and its function are intact (no trigger on the Porch); Esc and the scrim close it', async ({ browser }) => {
     const { ctx, page } = await shell(browser); await expect(page.locator('#secondHomeBtn')).toHaveCount(0);
-    await page.evaluate('openSecondHome()'); await expect(page.locator('#secondHome')).toBeVisible(); await expect(page.locator('#secondHome .sh-tile')).toHaveCount(3); expect(await css(page, '.sh-sheet', 'background-color')).toBe(WHITE);
+    await page.evaluate('openSecondHome()'); await expect(page.locator('#secondHome')).toBeVisible(); await expect(page.locator('#secondHome .sh-tile')).toHaveCount(3); expect(await css(page, '.sh-sheet', 'background-color')).toBe(LINEN);
     await page.keyboard.press('Escape'); await page.waitForTimeout(400); await expect(page.locator('#secondHome')).toBeHidden(); await ctx.close();
   });
   test('Reduce Motion: no hero transition or waveform animation', async ({ browser }) => {

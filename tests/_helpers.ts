@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ORIGIN = 'https://app.mynenemi.com';
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
-export const INK = 'rgb(15, 42, 29)', CANVAS = 'rgb(243, 243, 243)', WHITE = 'rgb(255, 255, 255)', SEND = 'rgb(184, 85, 48)';
+export const INK = 'rgb(16, 42, 32)', CANVAS = 'rgb(255, 255, 255)', WHITE = 'rgb(255, 255, 255)', LINEN = 'rgb(246, 243, 237)', SEND = 'rgb(172, 92, 66)';
 
 export async function boot(context: BrowserContext, extra = '') {
   await context.route('**/*', async route => {

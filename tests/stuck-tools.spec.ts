@@ -221,7 +221,7 @@ test.describe('Human Support and every navigation path survive', () => {
 test.describe('The Porch depth treatment stays on the Porch', () => {
   test('no forest-tinted Porch shadow on Stuck, its tools, Focus, My Day or Human support (Rooms is converted and has its own test)', async ({ browser }) => {
     const { ctx, page } = await stuckPage(browser); await seed(page, { blocks: [{ start: 16, end: 17, name: 'Email Dana', kind: 'block' }] });
-    const PF = /rgba\(15,\s*42,\s*29/;
+    const PF = /rgba\(16,\s*42,\s*32,[^)]*\)\s+0px 8px 20px -14px|-14px/;
     const scan = (sel: string) => page.evaluate(([s]) => [...document.querySelectorAll(s as string + ', ' + s + ' *')].map(e => getComputedStyle(e as Element).boxShadow).filter(v => v && v !== 'none'), [sel]);
     for (const [fn, pane] of [['openDoor("start")', '#pane-stuck'], ['stEnergy()', '#pane-stuck'], ['stLighter()', '#pane-stuck'], ['stBack()', '#pane-stuck'], ['openBreath("tool")', '#pane-stuck'], ['go("lockdown")', '#pane-lockdown'], ['go("calendar")', '#pane-calendar'], ['go("humans")', '#pane-humans']] as const) {
       await page.evaluate(fn); await page.waitForTimeout(150); for (const v of await scan(pane)) expect(v, `${pane} after ${fn}`).not.toMatch(PF);

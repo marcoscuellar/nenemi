@@ -10,10 +10,10 @@ test('colors and fonts come from the one brand block', async ({ context, page })
     return { greet: cs('#pane-home .pb-hello', 'color'), send: cs('#composerPill', 'background-color'), canvas: cs('#pane-home', 'background-color'), font: cs('#pane-home .pb-hello', 'font-family'), cardFont: cs('#composerPill', 'font-family') };
   });
   const before = await read();
-  expect(before.greet).toBe('rgb(15, 42, 29)'); expect(before.canvas).toBe('rgb(243, 243, 243)'); expect(before.font).toContain('Inter');
+  expect(before.greet).toBe('rgb(16, 42, 32)'); expect(before.canvas).toBe('rgb(255, 255, 255)'); expect(before.font).toContain('Fraunces'); expect(before.cardFont).toContain('Inter');
   await page.evaluate(() => { const r = document.documentElement.style; r.setProperty('--brand-forest', '#102030'); r.setProperty('--brand-canvas', '#EEF2F6'); r.setProperty('--brand-font-ui', 'Georgia, serif'); });
   const after = await read();
-  expect(after.greet).toBe('rgb(16, 32, 48)'); expect(after.canvas).toBe('rgb(238, 242, 246)'); expect(after.font).toContain('Georgia');
+  expect(after.greet).toBe('rgb(16, 32, 48)'); expect(after.canvas).toBe('rgb(238, 242, 246)'); expect(after.cardFont).toContain('Georgia');
   // the rest of the app follows the same block
   await page.evaluate(() => { document.documentElement.style.setProperty('--brand-ink', '#203040'); go('rooms'); });
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim())).toBe('#203040');

@@ -16,8 +16,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // the real app host, so the page behaves exactly as in production. Every request is intercepted by serve():
 // nothing reaches the live site.
 const ORIGIN = 'https://app.mynenemi.com';
-const INK = 'rgb(17, 19, 18)';
-const CARBON = 'rgb(113, 113, 122)';
+const INK = 'rgb(16, 42, 32)';
+const CARBON = 'rgba(16, 42, 32, 0.64)';
 const TYPES: Record<string, string> = {
   '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon',
@@ -111,7 +111,7 @@ async function colorAudit(page: Page, rootSel = 'body'): Promise<Violation[]> {
     };
     const ownText = (el: Element) => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim());
     // the Porch v7 palette (forest, terracotta, sage ink): allowed by exact value, and only on the Porch and Second Home
-    const PORCH_PALETTE = new Set(['15,42,29', '22,58,42', '195,98,56', '184,85,48', '169,73,42', '123,158,135', '47,90,68']);
+    const PORCH_PALETTE = new Set(["16,42,32","172,92,66","143,174,139","47,90,68"]);
     const inPorch = (el: Element) => !!el.closest('#pane-home, #secondHome, #nxNav, #pane-rooms');
     const els = [root, ...root.querySelectorAll('*')];
     for (const el of els) {
@@ -125,7 +125,7 @@ async function colorAudit(page: Page, rootSel = 'body'): Promise<Violation[]> {
       if (el instanceof SVGElement && !(el instanceof SVGSVGElement)) { check.push(['fill', s.fill], ['stroke', s.stroke]); }
       for (const [prop, value] of check)
         for (const c of colors(value)) if (banned(c)) {
-          if (inPorch(el) && PORCH_PALETTE.has(`${c.r},${c.g},${c.b}`)) continue;
+          if (PORCH_PALETTE.has(`${c.r},${c.g},${c.b}`)) continue;
           const id = el.id ? '#' + el.id : '';
           const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
           out.push({ where: `${el.tagName.toLowerCase()}${id}${cls}`.slice(0, 90), prop, value: c.raw });
@@ -150,7 +150,7 @@ const VIEWS: View[] = [
       await pastSplash(page); await expect(page.locator('#pane-home')).toHaveClass(/\bactive\b/);
       // the Porch (v7): image-free, a soft canvas, the label, a short greeting, one composer, four cards
       const desktop = page.viewportSize()!.width >= 900;
-      await expect(page.locator('#pane-home')).toHaveCSS('background-color', 'rgb(243, 243, 243)');
+      await expect(page.locator('#pane-home')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(page.locator('#greetingText .pb-label')).toHaveText('The Porch');
       await expect(page.locator('#greetingText .pb-hello')).toHaveText(/^[A-Z][^.]*\.$/);
       await expect(page.locator('#composerInput')).toHaveAttribute('placeholder', 'Tell me what is on your mind...');

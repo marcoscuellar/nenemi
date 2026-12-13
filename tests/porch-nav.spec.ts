@@ -30,12 +30,12 @@ test.describe('the five-tab bar (phone)', () => {
   });
   test('active tab: forest with a terracotta underline; inactive tabs are muted and readable', async ({ browser }) => {
     const { ctx, page } = await phone(browser);
-    expect(await css(page, '#nxn-home', 'color')).toBe(INK); expect(await css(page, '#nxn-home', 'font-weight')).toBe('700'); expect(await css(page, '#nxn-home', 'background-color', '::after')).toBe('rgb(195, 98, 56)');
+    expect(await css(page, '#nxn-home', 'color')).toBe(INK); expect(await css(page, '#nxn-home', 'font-weight')).toBe('700'); expect(await css(page, '#nxn-home', 'background-color', '::after')).toBe('rgb(172, 92, 66)');
     expect(await ratio(page, await css(page, '#nxn-rooms', 'color'), WHITE)).toBeGreaterThan(4.5); expect(await css(page, '#nxn-rooms', 'font-size')).toBe('12px'); await ctx.close();
   });
   test('dark screens get the dark bar; light screens the white one', async ({ browser }) => {
     const { ctx, page } = await phone(browser);
-    for (const pane of ['stuck', 'lockdown']) { await page.evaluate(`go('${pane}')`); expect(await css(page, '#nxNav', 'background-color'), pane).toBe('rgb(13, 13, 15)'); }
+    for (const pane of ['stuck', 'lockdown']) { await page.evaluate(`go('${pane}')`); expect(await css(page, '#nxNav', 'background-color'), pane).toBe('rgb(16, 42, 32)'); }
     await page.evaluate("go('rooms')"); expect(await css(page, '#nxNav', 'background-color')).toBe(WHITE); await ctx.close();
   });
   test('it steps aside while the keyboard is up and comes back; the conversation composer sits above it', async ({ browser }) => {

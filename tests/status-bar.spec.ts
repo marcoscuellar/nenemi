@@ -8,11 +8,11 @@ const theme = (page: any) => page.evaluate(() => document.querySelector('meta[na
 test('inside the shell: dark text on light screens, light text on the dark ones', async ({ context, page }) => {
   await boot(context, stub); await open(page);
   const seen = async (id: string) => { await page.evaluate((i) => go(i), id); return page.evaluate(() => (window as any).__chrome.slice(-1)[0]); };
-  expect(await seen('home')).toBe('dark'); expect(await theme(page)).toBe('#F3F3F3');
-  expect(await seen('stuck')).toBe('light'); expect(await theme(page)).toBe('#0A0A0A');
+  expect(await seen('home')).toBe('dark'); expect(await theme(page)).toBe('#FFFFFF');
+  expect(await seen('stuck')).toBe('light'); expect(await theme(page)).toBe('#000000');
   expect(await seen('lockdown')).toBe('light');
   expect(await seen('humans')).toBe('light');
-  expect(await seen('rooms')).toBe('dark'); expect(await theme(page)).toBe('#F3F3F3');
+  expect(await seen('rooms')).toBe('dark'); expect(await theme(page)).toBe('#FFFFFF');
   expect(await seen('day')).toBe('dark');
 });
 

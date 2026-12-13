@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { boot, watch, open, ratio, css, box, INK, CANVAS, WHITE, SEND } from './_helpers';
+import { boot, watch, open, ratio, css, box, INK, CANVAS, WHITE, LINEN, SEND } from './_helpers';
 
 declare const rooms: any, loose: any, go: any, auth: any, renderRoomList: any, save: any;
 // The Rooms list v7 (Nov 2026): a lead card for the most recently visited room, quiet rows for the rest. Scoped to #pane-rooms.
@@ -72,7 +72,7 @@ test.describe('Rooms list v7', () => {
   test('typography and colour: Inter, forest text, a white card with the Porch depth, terracotta only on the one action and the accent rule', async ({ browser }) => {
     const { ctx, page } = await rphone(browser); await seedRooms(page, { history: true });
     expect(await css(page, '#pane-rooms .hub-title', 'font-family')).toContain('Inter'); expect(await css(page, '#pane-rooms .hub-title', 'color')).toBe(INK); expect(await css(page, '#pane-rooms .rl-lead-name', 'color')).toBe(INK);
-    expect(await css(page, '#pane-rooms', 'background-color')).toBe(CANVAS); expect(await css(page, '.rl-lead', 'background-color')).toBe(WHITE); expect(await css(page, '.rl-lead', 'box-shadow')).toMatch(/rgba\(15, 42, 29/);
+    expect(await css(page, '#pane-rooms', 'background-color')).toBe(CANVAS); expect(await css(page, '.rl-lead', 'background-color')).toBe(LINEN); expect(await css(page, '.rl-lead', 'box-shadow')).toMatch(/rgba\(16, 42, 32/);
     expect(await css(page, '.rl-open', 'background-color')).toBe(SEND); expect(await css(page, '.rl-open', 'color')).toBe(WHITE); expect(await ratio(page, WHITE, SEND)).toBeGreaterThan(4.5);
     expect(await css(page, '#pane-rooms .kicker', 'font-family')).toContain('Inter'); expect(await ratio(page, await css(page, '.rl-meta', 'color'), WHITE)).toBeGreaterThan(4.5); expect(await ratio(page, await css(page, '.rc-oneliner', 'color'), WHITE)).toBeGreaterThan(4.5); await ctx.close();
   });
