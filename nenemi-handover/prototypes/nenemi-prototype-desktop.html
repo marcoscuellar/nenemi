@@ -2638,6 +2638,9 @@
   @media (prefers-reduced-motion: reduce) { #pane-rooms, #pane-rooms * { transition: none !important; animation: none !important; } #pane-rooms .rl-open:active, #pane-rooms .room-card.rl-row:active { transform: none !important; } }
   @media (max-width: 359px) { #pane-rooms { padding-left: 12px; padding-right: 12px; } #pane-rooms .hub-title { font-size: 32px; } #pane-rooms .rl-lead { padding: 16px; border-radius: 20px; } }
   @media (min-width: 900px) { #pane-rooms .hub-header, #pane-rooms .rl-lead-wrap, #pane-rooms .loose-shelf, #pane-rooms .room-grid { max-width: 640px; } }
+  .res-block { margin: 10px 0 0; } .res-chips { display: flex; flex-wrap: wrap; gap: 6px; } .res-chips:empty { display: none; }
+  .res-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .res-add input { flex: 1 1 140px; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; font: inherit; font-size: 13px; background: #fff; color: inherit; }
+  .res-focus { justify-content: center; margin-top: 14px; } .res-focus .res-chip { background: rgba(255,255,255,.08); color: #F4F1EA; border-color: rgba(255,255,255,.14); }
 </style>
 </head>
 <body>
@@ -3428,6 +3431,7 @@
       <div class="lockdown-inner">
         <div class="lockdown-room" id="lockdownRoom" hidden></div>
         <div class="lockdown-task" id="lockdownTask">Pick final logo direction</div>
+        <div class="res-chips res-focus" id="lockdownRes" hidden></div>
         <div class="lockdown-timer" id="lockdownTimer">0:00</div>
         <div class="lockdown-hint">Everything else is put away. This is the only thing here.</div>
         <button type="button" class="lockdown-start" id="lockdownStart" onclick="startFocusTimer()">Start</button>
@@ -4136,6 +4140,7 @@
     renderConvo(r);
     document.getElementById('rvNext').innerHTML = `
       <p class="nx-next-action">${escapeHtml(next ? next.text : 'Nothing is asking for your attention here right now.')}</p>
+      ${next ? resBlock(next) : ''}
       <div class="nx-next-dock">
         <button class="nx-button dark re-btn" type="button" onclick="pickUp()" ${next ? '' : 'disabled'}>${next && CAL_LOOP.test(next.text) ? 'Open the day ↗' : 'Start focus ↗'}</button>
         <button class="nx-button mint re-done" type="button" onclick="doneNext(this)" ${next ? '' : 'disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10 4 4 8-8"/></svg><span>That's done.</span></button>
@@ -5249,6 +5254,7 @@
     const lv = document.getElementById('lockdownLeave'); if (lv) lv.hidden = true;
     document.getElementById('pane-lockdown').classList.remove('finished');
     document.getElementById('lockdownTask').textContent = taskText;
+    { const box = document.getElementById('lockdownRes'); const lp = hit ? hit.loop : (room && idx >= 0 ? room.loops[idx] : null); box.innerHTML = resChips(lp); box.hidden = !box.innerHTML; }
     lockdownSeconds = 0; document.getElementById('lockdownTimer').textContent = '0:00'; clearInterval(lockdownInterval);
     if (opts && opts.ready) { document.getElementById('pane-lockdown').classList.add('ready'); document.getElementById('lockdownDone').hidden = true; }
     else startFocusTimer();
@@ -5257,6 +5263,31 @@
   }
 
   // one way to close a loop from a done button: resolved, a plain line in the log, a small buzz
+  // ---------- resources (Phase 2): the links a step needs, kept on the step ----------
+  function resLimit() { return Math.max(1, auth.resourceLimit || 8); }
+  function resChips(loop) {
+    const list = loop && Array.isArray(loop.resources) ? loop.resources : [];
+    return list.map(r => { const u = cleanLinkUrl(r.url); return u ? `<a class="nx-row-link res-chip" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(r.label || linkLabel(u))}</a>` : ''; }).join('');
+  }
+  function resBlock(loop) {
+    const n = (loop.resources || []).length;
+    return `<div class="res-block"><div class="res-chips" id="rvRes">${resChips(loop)}</div>${n >= resLimit() ? '' : `<form class="res-add" onsubmit="event.preventDefault(); rvAddRes();"><input id="resUrl" type="text" inputmode="url" maxlength="500" placeholder="Add a link" autocomplete="off" aria-label="Link"><input id="resLabel" maxlength="40" placeholder="Name (optional)" autocomplete="off" aria-label="Link name"><button class="nx-button" type="submit">Add</button></form>`}</div>`;
+  }
+  // 'ok' | 'bad' (not an http(s) link) | 'dup' | 'full'
+  function addResource(loop, url, label) {
+    const u = cleanLinkUrl(String(url || '').trim()); if (!u) return 'bad';
+    loop.resources = Array.isArray(loop.resources) ? loop.resources : [];
+    if (loop.resources.some(r => r.url === u)) return 'dup';
+    if (loop.resources.length >= resLimit()) return 'full';
+    loop.resources.push({ id: newTaskId(), url: u, label: String(label || '').trim().slice(0, 40) });
+    save(); return 'ok';
+  }
+  function rvAddRes() {
+    if (!currentRoom) return; const next = currentRoom.loops.find(l => !l.resolved); if (!next) return;
+    const r = addResource(next, document.getElementById('resUrl').value, document.getElementById('resLabel').value);
+    if (r === 'bad') { { const u = document.getElementById('resUrl'); u.value = ''; u.placeholder = 'That needs to be a web link'; } return; }
+    renderRoomView();
+  }
   // ---------- one task, one way to finish it (Phase 1, Oct 2026) ----------
   // A task is a Room step (a loop). Its `id` is what a My day block points at with `taskId`, so the two always mean the same thing.
   // Old steps and blocks have neither and keep working untouched; a step gets its id the first time something needs one.
@@ -5536,10 +5567,11 @@
           const slipped = !e.done && !e.anytime && e.start <= nowH;
           const sub = [room ? escapeHtml(room.name) : '', e.anytime ? '' : `<span class="nx-time">${fmtRange(e)}</span>`, !e.anytime && pfShowDur() ? `<span class="nx-dur">${fmtDur(e.end - e.start)}</span>` : ''].filter(Boolean).join('<span class="nx-dot">•</span>') || 'Anytime';
           const bar = isNow && pf('time') === 'disappear' ? `<div class="nx-now-bar" aria-hidden="true"><i style="width:${Math.round(Math.max(0, Math.min(1, (nowH - e.start) / Math.max(0.01, e.end - e.start))) * 100)}%"></i></div>` : ''; // hours disappear: the block as space, not a countdown
-          const link = room && room.link && room.link.url ? cleanLinkUrl(room.link.url) : null;
+          const rl = e.taskId ? findLoopById(e.taskId) : null; const rres = rl && rl.loop.resources && rl.loop.resources[0];
+          const link = rres ? cleanLinkUrl(rres.url) : (room && room.link && room.link.url ? cleanLinkUrl(room.link.url) : null);
           const right = [
             slipped ? `<button type="button" class="nx-bump" onclick="bumpEvent(${i})" aria-label="Move 30 minutes later">+30m</button>` : '',
-            link ? `<a class="nx-row-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(linkLabel(link))}">↗ ${escapeHtml(linkLabel(link))}</a>`
+            link ? `<a class="nx-row-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml((rres && rres.label) || linkLabel(link))}">↗ ${escapeHtml((rres && rres.label) || linkLabel(link))}</a>`
                  : room ? `<button type="button" class="nx-row-jump" onclick="openRoom('${room.id}')" aria-label="Open ${escapeHtml(room.name)}">›</button>` : '',
           ].join('');
           return `<div class="nx-task-row${isNow ? ' now' : ''}${e.done ? ' is-done' : ''}">
@@ -6235,7 +6267,7 @@
   const IN_APP_SHELL = (() => { try { const C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } })();
   if (IN_APP_SHELL) document.documentElement.classList.add('in-app'); // the iPhone app signs in with email only (Oct 2026), see CSS
   document.documentElement.classList.toggle('in-shell', IN_APP_SHELL); // the paywall's Apple-only lines (restore, auto-renew terms)
-  const auth = { pk: null, signedIn: false, plan: 'free', roomLimit: 2, fileLimit: 5, ready: false, smart: false, billing: false, price: 10.99, priceAnnual: 59.99, planSource: null, planUntil: null, trialEnd: null };
+  const auth = { resourceLimit: 8, draftLimit: 30, pk: null, signedIn: false, plan: 'free', roomLimit: 2, fileLimit: 5, ready: false, smart: false, billing: false, price: 10.99, priceAnnual: 59.99, planSource: null, planUntil: null, trialEnd: null };
   function ownRooms() { return rooms.filter(r => !r.demo && !r.archived).length; }
   function canAddRoom() { return auth.roomLimit == null || ownRooms() < auth.roomLimit; }
   function apiUrl() { return '/api/state'; } // who is asking travels in headers, never in the address
@@ -6255,6 +6287,7 @@
       const cfg = await (await fetch('/api/config')).json();
       if (cfg.freeRooms) auth.roomLimit = cfg.freeRooms;
       auth.smart = Boolean(cfg.smartRouting);
+      if (cfg.resourceLimit) auth.resourceLimit = cfg.resourceLimit; if (cfg.draftLimit) auth.draftLimit = cfg.draftLimit;
       // the web sells through Stripe; the iPhone app through Apple (RevenueCat), once the store answers
       auth.billing = IN_APP_SHELL ? false : Boolean(cfg.billing);
       if (IN_APP_SHELL && cfg.revenuecatIosKey) { auth.iapKey = cfg.revenuecatIosKey; iapInit(cfg.revenuecatIosKey); }

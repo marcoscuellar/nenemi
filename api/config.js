@@ -14,6 +14,9 @@ export default function handler(req, res) {
     billing: Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_MONTHLY),
     price: { monthly: Number(process.env.NENEMI_PRICE_MONTHLY || 10.99), annual: Number(process.env.NENEMI_PRICE_ANNUAL || 59.99), currency: 'usd' },
     billingAnnual: Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ANNUAL),
+    // Per-step limits the page enforces; the env can tune them without a deploy of the page.
+    resourceLimit: Math.max(1, Number(process.env.NENEMI_RESOURCE_LIMIT) || 8),
+    draftLimit: Math.max(1, Number(process.env.NENEMI_DRAFT_LIMIT) || 30),
     revenuecatIosKey: process.env.REVENUECAT_IOS_KEY || null,
   });
 }
