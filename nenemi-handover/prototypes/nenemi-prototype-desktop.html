@@ -3570,6 +3570,18 @@
   function syncNav(id) {
     const tab = NAV_TAB[id]; document.querySelectorAll('#nxNav .nx-tab').forEach(b => { if (b.id === 'nxn-' + (tab === 'home' ? 'home' : tab)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   }
+  // The dark sanctuary screens: one list, read by go() for the header chrome and by syncChrome() for the status bar.
+  const DARK_PANES = ['stuck', 'lockdown', 'humans'];
+  // Browser theme-color and, inside the iPhone shell, the native status-bar text: dark text on the light screens, light text on the dark ones.
+  // The page also loads in older installed shells without the NenemiChrome plugin, so every native call is optional and silent.
+  function syncChrome(id) {
+    const dark = DARK_PANES.includes(id);
+    try { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#0A0A0A' : '#F3F3F3'; } catch (e) {}
+    try {
+      const C = window.Capacitor;
+      if (C && C.isNativePlatform && C.isNativePlatform() && (!C.isPluginAvailable || C.isPluginAvailable('NenemiChrome')) && C.Plugins && C.Plugins.NenemiChrome) C.Plugins.NenemiChrome.setStatusBar({ style: dark ? 'light' : 'dark' }).catch(() => {});
+    } catch (e) {}
+  }
   function go(id) {
     if (id === 'day') id = 'calendar';
     setTimeout(() => { if (typeof pumpToasts === 'function') pumpToasts(); }, 300);
@@ -3595,11 +3607,10 @@
     renderSideRooms();
     document.querySelector('.app').classList.toggle('quiet', id === 'stuck' || id === 'lockdown' || id === 'humans');
     document.querySelector('.app').classList.toggle('porch-mode', id === 'home'); // the Porch is its own bright screen: no app header
-    try { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = id === 'home' ? '#F3F3F3' : '#0A0A0A'; } catch (e) {}
+    syncChrome(id);
     if (id !== 'home') closeSecondHome();
     // transitional: panes still on the dark system get light top-chrome (wordmark/account). Removed per pane as each is converted.
-    const darkPanes = ['stuck','lockdown','humans'];
-    document.querySelector('.app').classList.toggle('dark-pane', darkPanes.includes(id));
+    document.querySelector('.app').classList.toggle('dark-pane', DARK_PANES.includes(id));
     if (id !== 'stuck') document.querySelector('.app').classList.remove('sanctuary-move'); // leaving Stuck from a small move gives the ··· menu back
     if (id !== 'stuck') { try { stStop(); } catch (e) {} } // leaving Stuck any way at all cancels a running two-minute offer or breath (Focus's own timer is separate and untouched)
     if (id === 'stuck') showDoors();
