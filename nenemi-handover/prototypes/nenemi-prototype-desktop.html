@@ -3710,7 +3710,7 @@
     {
       id: 'welcome', demo: true, name: 'How rooms work', one_liner: 'an example room — yours go next to it',
       brief: "A room holds one thing you're working on. The Brief is where you left off. Open loops are small next moves. Everything you say about it lands in the log below. Say anything on Home and NENEMI files it here or offers you a new room. Come back after a week and the card at the top tells you exactly where to pick up.",
-      loops: [{ text: 'Say one messy thought on Home', resolved: false }, { text: 'Build a day from the Calendar', resolved: false }],
+      loops: [newLoop('Say one messy thought on Home'), newLoop('Build a day from the Calendar')],
       log: [{ source: 'voice', ts: ago(1), text: 'This is what a note looks like. Voice notes land here too.' }],
       link: { ...DEMO_LINK }, linkSeeded: true,
     },
@@ -4034,7 +4034,7 @@
       </div>
       <div class="carry-note">It only comes back if you choose Tomorrow.</div>`;
   }
-  function recapDone(i) { const e = dayList(today)[i]; if (e) { e.done = true; e.acked = true; save(); } renderNotes(); }
+  function recapDone(i) { const e = dayList(today)[i]; if (e) completeEvent(e); renderNotes(); }
   function recapLetGo(i) { const l = dayList(today); if (l[i]) { l.splice(i, 1); save(); } renderNotes(); }
   function recapTomorrow(i) {
     const l = dayList(today); const e = l[i]; if (!e) { renderNotes(); return; }
@@ -4055,7 +4055,7 @@
     const log = document.getElementById('notesLog'); log.innerHTML = '';
     captureText(text.slice(0, 2000), 'typed', log, 'end_of_day_recap');
   }
-  function toggleLoop(i) { currentRoom.loops[i].resolved = !currentRoom.loops[i].resolved; save(); renderRoomView(); }
+  function toggleLoop(i) { const l = currentRoom.loops[i]; if (l.resolved) reopenLoop(currentRoom, l); else completeLoop(currentRoom, l); renderRoomView(); }
   let showAllLogFor = null;
   function toggleLogRow() {
     if (!currentRoom) return;
@@ -4157,13 +4157,13 @@
     if (!currentRoom) return;
     const inp = document.getElementById('nxSmallStep'); const t = (inp.value || '').trim(); if (!t) return;
     const idx = currentRoom.loops.findIndex(l => !l.resolved);
-    currentRoom.loops.splice(idx < 0 ? 0 : idx, 0, { text: t, resolved: false });
+    currentRoom.loops.splice(idx < 0 ? 0 : idx, 0, newLoop(t));
     save(); renderRoomView();
   }
   function nxAddLoop() {
     if (!currentRoom) return;
     const inp = document.getElementById('nxLoopInput'); const t = (inp.value || '').trim(); if (!t) return;
-    currentRoom.loops.push({ text: t, resolved: false }); inp.value = '';
+    currentRoom.loops.push(newLoop(t)); inp.value = '';
     save(); renderRoomView();
   }
   // "too big? make it smaller" — one smaller physical first step, atomic: only this loop's text ever changes.
@@ -4316,8 +4316,8 @@
         if (here()) { renderConvo(room); showQuickAddNote(d.reply || 'Saved. One small way back in, coming up.'); setTimeout(() => go('stuck'), 900); }
         return;
       }
-      (d.loops_to_resolve || []).forEach(t => { const l = room.loops.find(l => !l.resolved && normalizeLoopText(l.text) === normalizeLoopText(t)); if (l) l.resolved = true; });
-      (d.loops_to_add || []).forEach(t => { if (t && !room.loops.some(l => normalizeLoopText(l.text) === normalizeLoopText(t))) room.loops.push({ text: t, resolved: false }); });
+      (d.loops_to_resolve || []).forEach(t => { const l = room.loops.find(l => !l.resolved && normalizeLoopText(l.text) === normalizeLoopText(t)); if (l) completeLoop(room, l, { log: false }); });
+      (d.loops_to_add || []).forEach(t => { if (t && !room.loops.some(l => normalizeLoopText(l.text) === normalizeLoopText(t))) room.loops.push(newLoop(t)); });
       if (d.brief) room.brief = d.brief;
       room.thread = [...(room.thread || []), { said: text, reply: d.reply || 'Saved in this room.', follow: d.follow_up || '', ts: Date.now() }].slice(-6);
       delete roomUpdating[room.id];
@@ -4391,14 +4391,14 @@
     const r = currentRoom;
     if (!r) return;
     if (result.brief) r.brief = result.brief;
-    (result.loopsToResolve || []).forEach(t => { const l = r.loops.find(l => normalizeLoopText(l.text) === normalizeLoopText(t)); if (l) l.resolved = true; });
-    (result.loopsToAdd || []).forEach(t => { if (t && !r.loops.some(l => normalizeLoopText(l.text) === normalizeLoopText(t))) r.loops.push({ text: t, resolved: false }); });
+    (result.loopsToResolve || []).forEach(t => { const l = r.loops.find(l => normalizeLoopText(l.text) === normalizeLoopText(t)); if (l) completeLoop(r, l, { log: false }); });
+    (result.loopsToAdd || []).forEach(t => { if (t && !r.loops.some(l => normalizeLoopText(l.text) === normalizeLoopText(t))) r.loops.push(newLoop(t)); });
     r.log.unshift({ source: 'recap', ts: Date.now(), text: result.note || 'Wrapped up for today.' });
     const trimmedBaton = normalizeLoopText(baton);
     if (trimmedBaton) {
       const existingIdx = r.loops.findIndex(l => !l.resolved && normalizeLoopText(l.text) === trimmedBaton);
       if (existingIdx >= 0) { const [loop] = r.loops.splice(existingIdx, 1); r.loops.unshift(loop); }
-      else { r.loops.unshift({ text: baton.trim(), resolved: false }); }
+      else { r.loops.unshift(newLoop(baton.trim())); }
     }
     save(); renderRoomView();
   }
@@ -4584,7 +4584,7 @@
     let items = obSplitLines(text); if (items.length < 2) items = obSplitDump(text);
     const name = obNameFrom(text, items);
     const room = { id: 'r' + Date.now(), name, one_liner: items[0] || text, brief: `First note: “${text}” The Brief grows from here.`,
-      loops: items.map(t => ({ text: t, resolved: false })), log: [{ source, ts: Date.now(), text }], link: null, lastVisited: Date.now() };
+      loops: items.map(t => (newLoop(t))), log: [{ source, ts: Date.now(), text }], link: null, lastVisited: Date.now() };
     rooms.unshift(room); lastRoomId = room.id; try { localStorage.setItem('nenemi.lastRoom', room.id); } catch (e) {}
     save(); renderRoomList(); renderHomeReturn(); renderSideRooms();
     log.innerHTML += `<div class="bubble dos confirm">Made a fresh room: ${escapeHtml(name)}. ${items.length} thing${items.length === 1 ? '' : 's'} in it, all held.<br><span class="mini-btn" onclick="openRoom('${room.id}')">Open ${escapeHtml(name)}</span></div>`;
@@ -4697,7 +4697,7 @@
       rooms.unshift(room);
     }
     list.splice(i, 1);
-    room.loops.push({ text: ev.name, resolved: false }); room.log.unshift({ source: ev.source || 'typed', ts: Date.now(), text });
+    room.loops.push(newLoop(ev.name)); room.log.unshift({ source: ev.source || 'typed', ts: Date.now(), text });
     save(); try { renderCal(); renderRoomList(); renderSideRooms(); renderHomeReturn(); } catch (e) {}
     if (row) row.remove();
     sortedReply(log, `Moved to ${room.name}.`, [chipBtn(roomChip(room), `openRoom('${room.id}')`), chipBtn("I'm Stuck", "go('stuck')")]);
@@ -4762,7 +4762,7 @@
       if (it.dest === 'today') { toToday(it); continue; }
       const room = roomFor(it);
       if (room) {
-        if (!room.loops.some(l => l.text.toLowerCase() === it.text.toLowerCase())) room.loops.push({ text: it.text, resolved: false });
+        if (!room.loops.some(l => l.text.toLowerCase() === it.text.toLowerCase())) room.loops.push(newLoop(it.text));
         if (!touched.includes(room)) touched.push(room);
         continue;
       }
@@ -4847,8 +4847,8 @@
       const room = rooms.find(r => r.id === d.room_id);
       if (!room) return heuristicCapture(text, source, log);
       room.log.unshift({ source, ts: Date.now(), text: note });
-      (d.loops_to_add || []).forEach(t => { if (t && !room.loops.some(l => l.text.toLowerCase() === t.toLowerCase())) room.loops.push({ text: t, resolved: false }); });
-      (d.loops_to_resolve || []).forEach(t => { const l = room.loops.find(l => l.text.toLowerCase() === String(t).toLowerCase()); if (l) l.resolved = true; });
+      (d.loops_to_add || []).forEach(t => { if (t && !room.loops.some(l => l.text.toLowerCase() === t.toLowerCase())) room.loops.push(newLoop(t)); });
+      (d.loops_to_resolve || []).forEach(t => { const l = room.loops.find(l => l.text.toLowerCase() === String(t).toLowerCase()); if (l) completeLoop(room, l, { log: false }); });
       if (d.brief) room.brief = d.brief;
       save(); renderRoomList(); renderHomeReturn(); if (currentRoom && currentRoom.id === room.id) renderRoomView();
       if (log.id === 'chatLog') { sortedReply(log, `Got it. Filed in ${room.name}.`, [chipBtn(roomChip(room), `openRoom('${room.id}')`), chipBtn("I'm Stuck", "go('stuck')")]); return; }
@@ -4864,7 +4864,7 @@
       }
       const room = { id: 'r' + Date.now(), name: d.room_name || obNameFrom(note, obSplitLines(note).concat(obSplitDump(note))), one_liner: d.one_liner || note,
         brief: d.brief || `New room. First note: \u201c${note}\u201d — the Brief will grow from here.`,
-        loops: (d.loops_to_add || []).filter(Boolean).map(t => ({ text: t, resolved: false })), log: [{ source, ts: Date.now(), text: note }], link: null };
+        loops: (d.loops_to_add || []).filter(Boolean).map(t => (newLoop(t))), log: [{ source, ts: Date.now(), text: note }], link: null };
       rooms.unshift(room); save(); renderRoomList(); renderHomeReturn();
       if (log.id === 'chatLog') { sortedReply(log, `Got it. Made a room: ${room.name}.`, [chipBtn(roomChip(room), `openRoom('${room.id}')`), chipBtn("I'm Stuck", "go('stuck')")]); return; }
       log.innerHTML += `<div class="bubble dos confirm">${reply || 'Made a room: ' + escapeHtml(room.name) + '.'}<br><span class="mini-btn" onclick="openRoom('${room.id}')">Open ${escapeHtml(room.name)}</span></div>`;
@@ -5180,7 +5180,7 @@
     const keep = [], move = []; let blocks = 0;
     ahead.forEach(e => { if (e.kind === 'fixed') keep.push(e); else if (e.kind === 'buffer') { /* re-added below */ } else if (blocks < keepN) { keep.push(e); blocks++; } else move.push(e); });
     const tm = new Date(today); tm.setDate(tm.getDate() + 1); const tmList = dayList(tm);
-    move.forEach(e => { const dur = e.end - e.start; const st = nextFreeSlot(tmList, dur, 9); if (st !== null) tmList.push({ start: st, end: st + dur, name: e.name, kind: e.kind }); });
+    move.forEach(e => { const dur = e.end - e.start; const st = nextFreeSlot(tmList, dur, 9); if (st !== null) tmList.push({ start: st, end: st + dur, name: e.name, kind: e.kind, ...(e.taskId ? { taskId: e.taskId } : {}), ...(e.room ? { room: e.room } : {}) }); });
     const rebuilt = [...list.filter(e => e.end <= nowH), ...keep];
     keep.sort((a, b) => a.start - b.start).forEach((e, i) => { const next = keep[i + 1]; const bEnd = e.end + 0.25; if ((!next || next.start >= bEnd) && bEnd <= DAY_END) rebuilt.push({ start: e.end, end: bEnd, name: 'breathing room', kind: 'buffer' }); });
     events[dkey(today)] = rebuilt; save(); renderCal();
@@ -5194,7 +5194,7 @@
     missed.forEach(e => { const i = list.indexOf(e); if (i >= 0) list.splice(i, 1); });
     let tomorrow = 0;
     const tm = new Date(today); tm.setDate(tm.getDate() + 1); const tmList = dayList(tm);
-    missed.forEach(e => { const dur = e.end - e.start; const st = nextFreeSlot(list, dur); if (st !== null) list.push({ start: st, end: st + dur, name: e.name, kind: 'block' }); else { const s2 = nextFreeSlot(tmList, dur, 9); if (s2 !== null) { tmList.push({ start: s2, end: s2 + dur, name: e.name, kind: 'block' }); tomorrow++; } } });
+    missed.forEach(e => { const dur = e.end - e.start; const st = nextFreeSlot(list, dur); if (st !== null) list.push({ start: st, end: st + dur, name: e.name, kind: 'block', ...(e.taskId ? { taskId: e.taskId } : {}), ...(e.room ? { room: e.room } : {}) }); else { const s2 = nextFreeSlot(tmList, dur, 9); if (s2 !== null) { tmList.push({ start: s2, end: s2 + dur, name: e.name, kind: 'block', ...(e.taskId ? { taskId: e.taskId } : {}), ...(e.room ? { room: e.room } : {}) }); tomorrow++; } } });
     save(); renderCal();
     return `${missed.length} thing${missed.length === 1 ? '' : 's'} moved forward${tomorrow ? `, ${tomorrow} to tomorrow` : ''}. Nothing is overdue. It just moved.`;
   }
@@ -5205,15 +5205,15 @@
     const pane = document.getElementById('pane-lockdown'); if (!pane) return;
     const picking = !focusSession; pane.classList.toggle('picking', picking);
     const box = document.getElementById('lockdownPick'); box.hidden = !picking; if (!picking) return;
-    const rows = [], names = new Set();
-    (events[dkey(new Date())] || []).forEach(e => { if (e && !e.done && e.name) { names.add(e.name); const r = e.room ? rooms.find(x => x.id === e.room) : null; rows.push({ text: e.name, room: r }); } });
-    rooms.forEach(r => (r.loops || []).forEach((l, i) => { if (l && !l.resolved && l.text && !names.has(l.text)) rows.push({ text: l.text, room: r, idx: i }); }));
+    const rows = [], names = new Set(), taskIds = new Set();
+    (events[dkey(new Date())] || []).forEach(e => { if (e && !e.done && e.name) { names.add(e.name); const r = e.room ? rooms.find(x => x.id === e.room) : null; rows.push({ text: e.name, room: r, ev: e }); if (e.taskId) taskIds.add(e.taskId); } });
+    rooms.forEach(r => (r.loops || []).forEach((l, i) => { if (l && !l.resolved && l.text && !(l.id && taskIds.has(l.id)) && !names.has(l.text)) rows.push({ text: l.text, room: r, idx: i }); }));
     const MAX = 5, shown = rows.slice(0, MAX), more = rows.length - shown.length;
     const list = document.getElementById('lpList'); list.innerHTML = '';
     shown.forEach(x => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'lp-row';
       b.innerHTML = escapeHtml(x.text) + (x.room ? `<small>${escapeHtml(x.room.name)}</small>` : '');
-      b.onclick = () => { currentRoom = x.room || null; focusOnLoop(x.text, x.idx, undefined, { ready: true }); };
+      b.onclick = () => { currentRoom = x.room || null; focusOnLoop(x.text, x.idx, x.ev, { ready: true }); };
       list.appendChild(b);
     });
     const mb = document.getElementById('lpMore'); mb.hidden = more <= 0; if (more > 0) mb.textContent = `${more} more in Rooms`;
@@ -5237,9 +5237,12 @@
   let lockdownLoop = null; // the loop being sat with: { room, idx }, so "That's done." closes the right one
   // opts.ready: show the step with an explicit Start; no timer runs until it is pressed (used when a step is picked in Focus)
   function focusOnLoop(taskText, idx, ev, opts) {
-    const room = currentRoom;
-    if (room && !(idx >= 0)) idx = room.loops.findIndex(l => !l.resolved && l.text === taskText);
-    lockdownLoop = room && idx >= 0 && room.loops[idx] && !room.loops[idx].resolved ? { room, idx } : null;
+    let room = currentRoom;
+    const hit = ev && ev.taskId ? findLoopById(ev.taskId) : null;
+    if (hit) { room = hit.room; idx = hit.room.loops.indexOf(hit.loop); } // linked by id: no guessing from the title
+    else if (room && !(idx >= 0)) idx = room.loops.findIndex(l => !l.resolved && l.text === taskText);
+    lockdownLoop = room && idx >= 0 && room.loops[idx] && !room.loops[idx].resolved ? { room, idx, ev: ev || null } : null;
+    if (!lockdownLoop && ev) lockdownLoop = { room: null, idx: -1, ev }; // a block with no step: done still checks the block
     const roomLine = document.getElementById('lockdownRoom');
     roomLine.textContent = room ? room.name : ''; roomLine.hidden = !room;
     document.getElementById('lockdownDone').hidden = !lockdownLoop;
@@ -5254,16 +5257,74 @@
   }
 
   // one way to close a loop from a done button: resolved, a plain line in the log, a small buzz
+  // ---------- one task, one way to finish it (Phase 1, Oct 2026) ----------
+  // A task is a Room step (a loop). Its `id` is what a My day block points at with `taskId`, so the two always mean the same thing.
+  // Old steps and blocks have neither and keep working untouched; a step gets its id the first time something needs one.
+  // Nothing is ever linked by matching titles: three steps called "Email Dana" are three tasks.
+  function newTaskId() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function newLoop(text) { return { text, resolved: false, id: newTaskId() }; }
+  // point a block at a loop, giving an old loop its id the first time it is linked
+  function linkTask(ev, loop) { if (!loop.id) loop.id = newTaskId(); ev.taskId = loop.id; return ev; }
+  function findLoopById(id) {
+    if (!id) return null;
+    for (const room of rooms) { const loop = (room.loops || []).find(l => l && l.id === id); if (loop) return { room, loop }; }
+    return null;
+  }
+  function eventsForTask(id) {
+    const out = []; if (!id) return out;
+    Object.keys(events).forEach(k => { if (Array.isArray(events[k])) events[k].forEach(e => { if (e && e.taskId === id) out.push(e); }); });
+    return out;
+  }
+  // Finish a task from anywhere. Safe to repeat: the step closes and logs once, and every block that points at it is checked off.
+  // opts: seconds (a Focus session's length), log: false (the caller keeps its own notes), source (the log label)
+  function completeLoop(room, loop, opts = {}) {
+    if (!room || !loop) return false;
+    let changed = false;
+    if (!loop.resolved) {
+      loop.resolved = true; loop.doneAt = Date.now(); changed = true; // one finish = one moment
+      if (opts.log !== false) {
+        const mins = opts.seconds ? Math.max(1, Math.round(opts.seconds / 60)) : 0;
+        room.log.unshift({ source: opts.source || 'typed', ts: Date.now(), text: mins ? `Finished "${loop.text}" after ${mins} minute${mins === 1 ? '' : 's'}.` : `Finished "${loop.text}".` });
+      }
+    }
+    if (loop.id) eventsForTask(loop.id).forEach(e => { if (!e.done) { e.done = true; e.acked = true; changed = true; } });
+    if (changed) { save(); try { renderCal(); } catch (e) {} }
+    return changed;
+  }
+  // Finish a My day block, and the step it points at. A block with no step is just checked off.
+  function completeEvent(e) {
+    if (!e) return false;
+    let changed = false;
+    if (!e.done) { e.done = true; e.acked = true; changed = true; }
+    const hit = e.taskId ? findLoopById(e.taskId) : null;
+    if (hit) return completeLoop(hit.room, hit.loop, { source: 'calendar' }) || changed;
+    if (changed) { save(); try { renderCal(); } catch (x) {} }
+    return changed;
+  }
+  // Open it again: the step and every block that points at it. Every earlier line is kept, and one "Reopened" line is added.
+  function reopenLoop(room, loop) {
+    if (!room || !loop) return false;
+    let changed = false;
+    if (loop.resolved) { loop.resolved = false; delete loop.doneAt; changed = true; room.log.unshift({ source: 'typed', ts: Date.now(), text: `Reopened "${loop.text}".` }); }
+    if (loop.id) eventsForTask(loop.id).forEach(e => { if (e.done) { e.done = false; e.acked = false; changed = true; } });
+    if (changed) { save(); try { renderCal(); } catch (e) {} }
+    return changed;
+  }
+  function reopenEvent(e) {
+    if (!e) return false;
+    let changed = false;
+    if (e.done) { e.done = false; e.acked = false; changed = true; }
+    const hit = e.taskId ? findLoopById(e.taskId) : null;
+    if (hit) return reopenLoop(hit.room, hit.loop) || changed;
+    if (changed) { save(); try { renderCal(); } catch (x) {} }
+    return changed;
+  }
   function finishLoop(room, idx, seconds) {
     const loop = room && room.loops[idx];
     if (!loop || loop.resolved) return;
-    loop.resolved = true;
-    const mins = seconds ? Math.max(1, Math.round(seconds / 60)) : 0;
-    room.log.unshift({ source: 'focus', ts: Date.now(), text: mins ? `Finished "${loop.text}" after ${mins} minute${mins === 1 ? '' : 's'}.` : `Finished "${loop.text}".` });
-    save();
+    completeLoop(room, loop, { seconds, source: 'focus' });
     try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
-  }
-  // "That's done." on the room card: mint for a beat, then the next thing slides in
+  }  // "That's done." on the room card: mint for a beat, then the next thing slides in
   function doneNext(btn) {
     if (!currentRoom || btn.disabled) return;
     const idx = currentRoom.loops.findIndex(l => !l.resolved);
@@ -5279,8 +5340,9 @@
     const pane = document.getElementById('pane-lockdown');
     if (!lockdownLoop || pane.classList.contains('finished')) return;
     clearInterval(lockdownInterval); focusSession = false;
-    const { room, idx } = lockdownLoop; lockdownLoop = null;
-    finishLoop(room, idx, lockdownSeconds);
+    const { room, idx, ev } = lockdownLoop; lockdownLoop = null;
+    if (room) finishLoop(room, idx, lockdownSeconds);
+    if (ev && !ev.done) completeEvent(ev); // started from this block: it is done too, linked or not
     pane.classList.add('finished');
     setTimeout(() => {
       pane.classList.remove('finished');
@@ -5578,11 +5640,11 @@
       const past = e.anytime ? (due != null && ms >= due && dkey(new Date(e.createdAt)) === dk) : h >= e.end + 0.25;
       if (past) {
         const acts = [
-          { label: 'Done', primary: true, run: () => { e.done = true; save(); renderCal(); } },
+          { label: 'Done', primary: true, run: () => { completeEvent(e); } },
           { label: 'Anytime', run: () => { e.anytime = true; e.start = 0; e.end = 0; delete e.time; delete e.point; e.createdAt = Date.now(); save(); renderCal(); } },
         ];
         if (style === 'structure' && !e.anytime) acts.splice(1, 0, { label: '+30m', run: () => { const i = dayList(today).indexOf(e); if (i >= 0) bumpEvent(i); } });
-        if (style === 'push') { acts[0].primary = false; acts.unshift({ label: 'Start focus', primary: true, run: () => { const room = e.room ? rooms.find(r => r.id === e.room) : null; if (room) { currentRoom = room; } else currentRoom = null; focusOnLoop(e.name); } }); }
+        if (style === 'push') { acts[0].primary = false; acts.unshift({ label: 'Start focus', primary: true, run: () => { const room = e.room ? rooms.find(r => r.id === e.room) : null; if (room) { currentRoom = room; } else currentRoom = null; focusOnLoop(e.name, undefined, e); } }); }
         queueToast({ key: `grace:${dk}:${e.name}`,
           html: style === 'gentle' ? `${name} can wait. Nothing is lost.` : `${name} is still open. If today wasn't the day for it, that's completely fine.`,
           actions: acts });
@@ -5609,7 +5671,7 @@
   setInterval(toastTick, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) toastTick(); });
   setTimeout(toastTick, 4000);
-  function nxToggleEvent(i) { const e = dayList(today)[i]; if (!e) return; e.done = !e.done; if (e.done) { try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {} } save(); renderCal(); }
+  function nxToggleEvent(i) { const e = dayList(today)[i]; if (!e) return; if (e.done) reopenEvent(e); else { completeEvent(e); try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {} } }
   function nxAddToday() {
     const inp = document.getElementById('nxDayInput'); const text = (inp.value || '').trim(); if (!text) return;
     const room = document.getElementById('nxDayRoom').value || null;
@@ -5723,7 +5785,7 @@
     } else {
       const r = rooms.find(x => x.id === e.room);
       if (r) {
-        if (!r.loops.some(l => !l.resolved && l.text.toLowerCase() === e.name.toLowerCase())) r.loops.push({ text: e.name, resolved: false });
+        if (!r.loops.some(l => !l.resolved && l.text.toLowerCase() === e.name.toLowerCase())) r.loops.push(newLoop(e.name));
         r.log.unshift({ source: 'auto-routed', ts: Date.now(), text: `Back in the room from the day: ${e.name}.` });
         calNote(`${e.name} is back in ${r.name}, waiting. Not lost.`);
       } else {
@@ -5737,7 +5799,7 @@
   function puntRowTomorrow(i) { if (applyPunt('tomorrow', i)) renderCal(); }
   function markBlockDone(i) {
     const list = dayList(selectedDay); const e = list[i]; if (!e) return;
-    e.done = true; e.acked = true; calNote(`${e.name} is done. Nice.`); save(); renderCal();
+    completeEvent(e); calNote(`${e.name} is done. Nice.`); save(); renderCal();
   }
   function keepBlockToday(i) {
     const list = dayList(selectedDay); const e = list[i]; if (!e) return;
@@ -5834,10 +5896,10 @@
     items.forEach((i, n) => {
       if (cap && n >= cap) { // past the cap: it stays in its room as an open step, not on the day
         const room = i.src && i.src.room ? rooms.find(r => r.id === i.src.room) : null;
-        if (room) { if (!room.loops.some(l => !l.resolved && l.text === i.name)) room.loops.push({ text: i.name, resolved: false }); i.src.broughtOver = true; }
+        if (room) { if (!room.loops.some(l => !l.resolved && l.text === i.name)) room.loops.push(newLoop(i.name)); i.src.broughtOver = true; }
         return; // no room to hold it: it waits for the next "Bring them over"
       }
-      list.push({ name: i.name, kind: 'block', anytime: true, start: 0, end: 0, createdAt: Date.now(), ...(i.src && i.src.room ? { room: i.src.room } : {}) });
+      list.push({ name: i.name, kind: 'block', anytime: true, start: 0, end: 0, createdAt: Date.now(), ...(i.src && i.src.room ? { room: i.src.room } : {}), ...(i.src && i.src.taskId ? { taskId: i.src.taskId } : {}) });
       if (i.src) i.src.broughtOver = true; else used.add(i.c);
     });
     carried = carried.filter(c => !used.has(c));
@@ -6101,10 +6163,10 @@
     const now = Date.now(), h = x => now - x * 3600e3;
     const d = new Date(), hr = d.getHours() + d.getMinutes() / 60, at = x => Math.max(0, Math.min(23.5, Math.round(x * 4) / 4));
     const smp = [
-      { id: 's-mom', sample: true, name: "Mom's 60th", one_liner: "Dinner at Rosa's on the 12th", brief: "Table for eight at Rosa's is booked for 7. Still need the gift. She keeps mentioning that blue scarf from the market.", loops: [{ text: 'Order the blue scarf', resolved: false }, { text: 'Ask Dani to split the cake', resolved: false }, { text: 'Book the table', resolved: true }], log: [{ source: 'voice', ts: h(9), text: "She brought up the blue scarf again. That's the gift." }], link: null, lastVisited: h(9) },
-      { id: 's-pitch', sample: true, name: 'Pitch deck', one_liner: 'Friday with the Harbor team', brief: "Tuesday's draft had the better opener. Slides 4 to 7 need the new numbers.", loops: [{ text: 'Swap in the new numbers on slide 4', resolved: false }], log: [{ source: 'typed', ts: h(20), text: 'Kept the Tuesday draft in case the new one goes sideways.' }], link: { url: 'https://figma.com/', title: 'Deck in Figma' }, lastVisited: h(2) },
-      { id: 's-home', sample: true, name: 'Home', one_liner: 'The lease, the leak, the landlord', brief: 'Leak photos sent. No reply yet.', loops: [{ text: 'Follow up with the landlord', resolved: false }], log: [{ source: 'typed', ts: h(30), text: 'Sent the photos of the ceiling.' }], link: null, lastVisited: h(3) },
-      { id: 's-email', sample: true, name: 'Email I never sent', one_liner: 'To Dana, about Friday', brief: 'Draft is written. Hovering over send.', loops: [{ text: 'Read it once, then send', resolved: false }], log: [{ source: 'typed', ts: h(40), text: 'Draft is in my notes.' }], link: null, lastVisited: h(4) },
+      { id: 's-mom', sample: true, name: "Mom's 60th", one_liner: "Dinner at Rosa's on the 12th", brief: "Table for eight at Rosa's is booked for 7. Still need the gift. She keeps mentioning that blue scarf from the market.", loops: [newLoop('Order the blue scarf'), newLoop('Ask Dani to split the cake'), { text: 'Book the table', resolved: true }], log: [{ source: 'voice', ts: h(9), text: "She brought up the blue scarf again. That's the gift." }], link: null, lastVisited: h(9) },
+      { id: 's-pitch', sample: true, name: 'Pitch deck', one_liner: 'Friday with the Harbor team', brief: "Tuesday's draft had the better opener. Slides 4 to 7 need the new numbers.", loops: [newLoop('Swap in the new numbers on slide 4')], log: [{ source: 'typed', ts: h(20), text: 'Kept the Tuesday draft in case the new one goes sideways.' }], link: { url: 'https://figma.com/', title: 'Deck in Figma' }, lastVisited: h(2) },
+      { id: 's-home', sample: true, name: 'Home', one_liner: 'The lease, the leak, the landlord', brief: 'Leak photos sent. No reply yet.', loops: [newLoop('Follow up with the landlord')], log: [{ source: 'typed', ts: h(30), text: 'Sent the photos of the ceiling.' }], link: null, lastVisited: h(3) },
+      { id: 's-email', sample: true, name: 'Email I never sent', one_liner: 'To Dana, about Friday', brief: 'Draft is written. Hovering over send.', loops: [newLoop('Read it once, then send')], log: [{ source: 'typed', ts: h(40), text: 'Draft is in my notes.' }], link: null, lastVisited: h(4) },
     ];
     const day = [
       { name: 'Reply to Ana', kind: 'block', start: at(hr - 2), end: at(hr - 1.5), done: true, room: 's-email' },
@@ -6867,7 +6929,7 @@
       rooms.unshift(obRoom);
     }
     obRoom.name = d.name; obRoom.one_liner = items[0] || d.text;
-    obRoom.loops = items.map(t => ({ text: t, resolved: false }));
+    obRoom.loops = items.map(t => (newLoop(t)));
     lastRoomId = obRoom.id; try { localStorage.setItem('nenemi.lastRoom', obRoom.id); } catch (e) {}
     save(); renderRoomList(); renderHomeReturn(); renderSideRooms();
   }
@@ -6884,6 +6946,7 @@
         ev = { name: t, kind: 'block', room: obRoom.id, start: startH, end: Math.min(24, startH + 0.5), point: true, createdAt: Date.now() };
         obFirstEv = ev;
       } else ev = { name: t, kind: 'block', room: obRoom.id, anytime: true, start: 0, end: 0, createdAt: Date.now() + i };
+      const stepForEv = obRoom.loops.find(l => l.text === t); if (stepForEv) linkTask(ev, stepForEv); // born together: linked
       normalizeEvent(ev); list.push(ev); obDayEvs.push(ev);
     });
     save(); renderCal();
@@ -7136,7 +7199,7 @@
     el.querySelectorAll('button').forEach(b => b.onclick = () => {
       el.hidden = true;
       if (b.dataset.a === 'day') { go('day'); return; }
-      if (room) { currentRoom = room; openRoom(room.id); } focusOnLoop(ev.name);
+      if (room) { currentRoom = room; openRoom(room.id); } focusOnLoop(ev.name, undefined, ev);
     });
     el.hidden = false;
   }
