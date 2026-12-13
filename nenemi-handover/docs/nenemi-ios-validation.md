@@ -1,3 +1,5 @@
+> **Update Dec 2026:** the status-bar bridge is rebuilt in code (`DARK_PANES` + `syncChrome()` in the page, `NenemiChrome` + `preferredStatusBarStyle` in `SceneDelegate.swift`; page-side behaviour tested in `tests/status-bar.spec.ts`). **The Swift has never been compiled or run**: build it in Xcode and verify on a real iPhone (dark text on the white Porch, light text on Stuck, Focus and Human support, older shells without the plugin ignore the call). The paragraph below describes the state before this.
+>
 > **Rebuilt Dec 2026.** The original branch was lost; the redesign was rebuilt on `main` (branch `claude/redesign-rebuild`). The native status-bar bridge this document describes in section 1 (`NenemiChrome` in `SceneDelegate.swift`, `syncChrome()` in the page) was **not** rebuilt, so section 1 is still entirely open and the white Porch must not reach existing App Store users until it is rebuilt and verified on a real iPhone.
 
 # iPhone validation requirements for the redesign
