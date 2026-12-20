@@ -3,7 +3,7 @@
   "appName": "Nenemi",
   "webDir": "www",
   "server": {
-    "url": "https://app.mynenemi.com/?open=1",
+    "url": "https://preview.mynenemi.com/?open=1",
     "allowNavigation": [
       "app.mynenemi.com",
       "www.mynenemi.com",
