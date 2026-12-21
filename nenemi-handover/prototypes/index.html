@@ -2767,6 +2767,20 @@
     .tl-scroll { max-height: 400px; }
     .nx-onday-form .nx-button { flex: 1 1 auto; }
   }
+
+  /* Pick it up later (Dec 2026): a quiet sheet, one suggestion, the person steers in their own words */
+  #laterSheet { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: flex-end; justify-content: center; }
+  .lt-scrim { position: absolute; inset: 0; background: rgba(16,42,32,.32); }
+  .lt-sheet { position: relative; width: min(440px, 100%); background: #FFFFFF; color: var(--brand-forest, #102A20); border: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); font-family: Inter, sans-serif; }
+  @media (min-width: 720px) { #laterSheet { align-items: center; } .lt-sheet { border-radius: var(--radius); } }
+  .lt-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; color: rgba(16,42,32,.64); }
+  .lt-what { font-size: 18px; font-weight: 700; margin: 6px 0 2px; }
+  .lt-when { font-size: 22px; font-weight: 700; margin: 10px 0 14px; }
+  .lt-field { display: block; margin-bottom: 12px; }
+  .lt-field span { display: block; font-size: 12px; color: rgba(16,42,32,.64); margin-bottom: 4px; }
+  .lt-field input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit; font-size: 16px; color: inherit; background: #FFFFFF; }
+  .lt-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .lt-actions .nx-button { flex: 1 1 auto; min-height: 44px; }
 </style>
 </head>
 <body>
@@ -4193,11 +4207,13 @@
       <div class="carry-actions">
         <button type="button" class="carry-btn primary" onclick="recapDone(${i})">Done</button>
         <button type="button" class="carry-btn" onclick="recapTomorrow(${i})">Tomorrow</button>
+        <button type="button" class="carry-btn" onclick="recapLater(${i})">Pick it up later</button>
         <button type="button" class="carry-btn ghost" onclick="recapLetGo(${i})">Let it go</button>
       </div>
       <div class="carry-note">It only comes back if you choose Tomorrow.</div>`;
   }
   function recapDone(i) { const e = dayList(today)[i]; if (e) completeEvent(e); renderNotes(); }
+  function recapLater(i) { const e = dayList(today)[i]; if (e) laterOpen([{ name: e.name, ev: e, room: e.room ? rooms.find(r => r.id === e.room) : null, loop: e.taskId && e.room ? (findLoopById(e.taskId) || {}).loop : null }]); }
   function recapLetGo(i) { const l = dayList(today); if (l[i]) { l.splice(i, 1); save(); } renderNotes(); }
   function recapTomorrow(i) {
     const l = dayList(today); const e = l[i]; if (!e) { renderNotes(); return; }
@@ -4322,7 +4338,7 @@
     fresh.forEach(([r, l]) => { l.dayAsk = 1; }); save();
     const ids = fresh.map(([r, l]) => l.id), one = ids.length === 1;
     queueToast({ key: 'dayask:' + ids[0], html: one ? 'Want this on your day?' : 'Want these on your day?',
-      actions: [{ label: one ? 'Put it on today' : 'Put them on today', primary: true, run: () => putStepsOnDay(ids) }, { label: 'Not now', run: () => {} }] });
+      actions: [{ label: one ? 'Put it on today' : 'Put them on today', primary: true, run: () => putStepsOnDay(ids) }, { label: 'Pick it up later', run: () => laterOpen(ids.map(id => { const h = findLoopById(id); return h ? { name: h.loop.text, loop: h.loop, room: h.room } : null; }).filter(Boolean)) }, { label: 'Not now', run: () => {} }] });
   }
   function putStepsOnDay(ids) {
     selectedDay = new Date(today);
@@ -4336,8 +4352,99 @@
   function onDayBlock(loop) {
     const evs = loop && loop.id ? dayList(today).filter(e => e.taskId === loop.id && !e.done) : [];
     if (evs.length) { const e = normalizeEvent(evs[0]); return `<p class="nx-onday"><span>On my day</span>${e.anytime ? 'Anytime today' : escapeHtml(fmtRange(e))}</p>`; }
-    return `<form class="nx-onday-form" onsubmit="event.preventDefault(); rvPutOnDay();"><label class="nx-time-field"><span>Time</span><input id="rvDayTime" type="time" aria-label="A time today, optional"></label><button class="nx-button" type="submit">Add to my day</button></form>`;
+    const later = loop && loop.id ? laterEvent(loop.id) : null;
+    if (later) { const e = normalizeEvent(later.e); return `<p class="nx-onday"><span>Picking it up</span>${escapeHtml(laterDayLabel(later.date))}${e.anytime ? '' : ', ' + escapeHtml(fmtAmPm(e.start))}</p>`; }
+    return `<form class="nx-onday-form" onsubmit="event.preventDefault(); rvPutOnDay();"><label class="nx-time-field"><span>Time</span><input id="rvDayTime" type="time" aria-label="A time today, optional"></label><button class="nx-button" type="submit">Add to my day</button><button class="nx-button" type="button" onclick="rvLater()">Pick it up later</button></form>`;
   }
+  // ---------- Pick it up later: a step goes to another day with a note for future me ----------
+  const LATER_PARTS = { morning: 9, afternoon: 13, evening: 18 };
+  const LATER_DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  // Friday (and the weekend) offer Monday; any other day offers tomorrow
+  function laterDefault() { const d = new Date(today); const w = d.getDay(); d.setDate(d.getDate() + (w === 5 ? 3 : w === 6 ? 2 : 1)); return d; }
+  function laterDayLabel(d) {
+    const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+    if (diff === 1) return 'Tomorrow';
+    const wk = d.toLocaleDateString('en-US', { weekday: 'long' });
+    return diff > 6 ? wk + ', ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : wk;
+  }
+  // "Monday afternoon", "tomorrow at 3", "next week", "thursday 9:30am": the words steer, nothing else is asked
+  function laterParse(text) {
+    const t = String(text || '').toLowerCase(), out = { date: null, part: null, hour: null };
+    const base = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    if (/\btomorrow\b/.test(t)) { out.date = new Date(base); out.date.setDate(base.getDate() + 1); }
+    else if (/\bnext week\b/.test(t)) { out.date = new Date(base); out.date.setDate(base.getDate() + ((8 - base.getDay()) % 7 || 7)); }
+    else { const m = /\b(sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?)\b/.exec(t);
+      if (m) { const w = LATER_DAYS.indexOf(m[1].slice(0, 3)); out.date = new Date(base); out.date.setDate(base.getDate() + (((w - base.getDay()) + 7) % 7 || 7)); } }
+    if (/morning/.test(t)) out.part = 'morning'; else if (/afternoon/.test(t)) out.part = 'afternoon'; else if (/evening|tonight/.test(t)) out.part = 'evening';
+    const tm = /\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/.exec(t) || /\bat\s+(\d{1,2})(?::(\d{2}))?\b/.exec(t);
+    if (tm) { let h = +tm[1]; const mi = tm[2] ? +tm[2] : 0, ap = tm[3]; if (ap === 'pm' && h < 12) h += 12; else if (ap === 'am' && h === 12) h = 0; else if (!ap && h < 8) h += 12; if (h < 24) out.hour = h + mi / 60; }
+    return out;
+  }
+  // the first open space that day, from the part of the day said (or 9), without placing anything
+  function laterSlot(c) {
+    if (c.hour != null) return c.hour;
+    const from = c.part ? LATER_PARTS[c.part] : 9;
+    return nextFreeSlot(dayList(c.date), 0.65, from);
+  }
+  function laterEvent(id) {
+    const tk = dkey(today); let best = null;
+    Object.keys(events).sort().forEach(k => { if (k > tk && !best && Array.isArray(events[k])) { const e = events[k].find(x => x && x.taskId === id && !x.done); if (e) { const [y, m, d] = k.split('-').map(Number); best = { e, date: new Date(y, m - 1, d) }; } } });
+    return best;
+  }
+  let laterCtx = null;
+  function laterOpen(items) {
+    items = (items || []).filter(Boolean); if (!items.length) return;
+    items.forEach(it => { if (it.loop) { it.loop.dayAsk = 1; if (!it.loop.id) it.loop.id = newTaskId(); } });
+    laterCtx = { items, date: laterDefault(), part: null, hour: null };
+    let host = document.getElementById('laterSheet');
+    if (!host) { host = document.createElement('div'); host.id = 'laterSheet'; document.body.appendChild(host); }
+    const one = items.length === 1;
+    host.innerHTML = `<div class="lt-scrim" onclick="laterClose()"></div><form class="lt-sheet" role="dialog" aria-label="Pick it up later" onsubmit="event.preventDefault(); laterConfirm();">
+      <div class="lt-label">PICK IT UP LATER</div>
+      <div class="lt-what">${escapeHtml(one ? items[0].name : items.length + ' things')}</div>
+      <div class="lt-when" id="laterWhen" aria-live="polite"></div>
+      <label class="lt-field"><span>Say it any way</span><input id="laterSay" type="text" autocomplete="off" placeholder="Monday afternoon" oninput="laterSteer(this.value)"></label>
+      <label class="lt-field"><span>Where you left off (optional)</span><input id="laterNote" type="text" autocomplete="off" placeholder="Landed on the second paragraph"></label>
+      <div class="lt-actions"><button class="nx-button dark" type="submit" id="laterGo">Put it there</button><button class="nx-button" type="button" onclick="laterClose()">Never mind</button></div></form>`;
+    laterPaint();
+    setTimeout(() => { const i = document.getElementById('laterSay'); if (i) i.focus(); }, 30);
+  }
+  function laterSteer(text) {
+    const p = laterParse(text); const c = laterCtx; if (!c) return;
+    c.date = p.date || laterDefault(); c.part = p.part; c.hour = p.hour; laterPaint();
+  }
+  function laterPaint() {
+    const c = laterCtx; if (!c) return; const slot = laterSlot(c);
+    const w = document.getElementById('laterWhen'), g = document.getElementById('laterGo');
+    const label = laterDayLabel(c.date);
+    if (w) w.textContent = slot === null ? `${label} is full. It goes anytime that day.` : `${label}, ${fmtAmPm(slot)}.`;
+    if (g) g.textContent = `Put it on ${label === 'Tomorrow' ? 'tomorrow' : label}`;
+  }
+  function laterClose() { const h = document.getElementById('laterSheet'); if (h) h.remove(); laterCtx = null; }
+  function laterConfirm() {
+    const c = laterCtx; if (!c) return;
+    const note = ((document.getElementById('laterNote') || {}).value || '').trim().slice(0, 140);
+    const label = laterDayLabel(c.date), lower = label === 'Tomorrow' ? 'tomorrow' : label;
+    const dayStart = c.hour == null ? (c.part ? LATER_PARTS[c.part] : 9) : null;
+    let when = null;
+    c.items.forEach(it => {
+      selectedDay = new Date(c.date);
+      if (it.ev) { // an open block from today moves, nothing is copied
+        const src = dayList(today), at = src.indexOf(it.ev); if (at >= 0) src.splice(at, 1);
+        const dur = it.ev.anytime ? 0.67 : Math.max(0.25, it.ev.end - it.ev.start), s = c.hour != null ? c.hour : nextFreeSlot(dayList(c.date), dur + 0.25, dayStart);
+        Object.assign(it.ev, s === null ? { anytime: true, start: 0, end: 0, point: false } : { anytime: false, start: s, end: Math.min(24, s + dur), point: false }); delete it.ev.time; it.ev.done = false; it.ev.acked = false;
+        if (note) it.ev.walkIn = note; normalizeEvent(it.ev); dayList(c.date).push(it.ev); when = s;
+      } else {
+        const r = placeItems([{ name: it.name, kind: 'block', start: c.hour, minutes: 40, avoiding: false, priority: false, due: null, energy: 'high', room_id: it.room ? it.room.id : null, loop: it.loop, source: 'room', walk_in: note || null }], dayStart);
+        if (r.placed[0]) when = r.placed[0].s;
+        if (it.room) it.room.log.unshift({ source: 'auto-routed', ts: Date.now(), text: `Picking up "${it.name}" ${lower}${when != null ? ', ' + fmtAmPm(when) : ''}.${note ? ' Left off: ' + note : ''}` });
+      }
+    });
+    selectedDay = new Date(today); laterClose(); save();
+    try { renderCal(); renderRoomList(); renderNotes(); if (currentRoom && document.getElementById('pane-roomview').classList.contains('active')) renderRoomView(); } catch (x) {}
+    queueToast({ key: 'later:' + Date.now(), html: `Held for ${lower}${when != null ? ', ' + fmtAmPm(when) : ''}. It stays out of the way until then.`, actions: [] });
+  }
+  function rvLater() { if (!currentRoom) return; const next = currentRoom.loops.find(l => !l.resolved); if (next) laterOpen([{ name: next.text, loop: next, room: currentRoom }]); }
   function rvPutOnDay() {
     if (!currentRoom) return;
     const next = currentRoom.loops.find(l => !l.resolved); if (!next) return;

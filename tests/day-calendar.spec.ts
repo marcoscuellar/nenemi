@@ -27,11 +27,11 @@ async function serve(context: BrowserContext, { route = null as null | ((b: any)
   });
   await context.addInitScript(`try { localStorage.setItem('nenemi.onboarded', '1'); localStorage.setItem('nenemi.seen', '1'); } catch (e) {}`);
 }
-async function start(browser: any, opts: any = {}, size = { width: 390, height: 844 }) {
+async function start(browser: any, opts: any = {}, size = { width: 390, height: 844 }, at = NOW) {
   const ctx = await browser.newContext({ viewport: size, hasTouch: size.width < 700 });
   const page = await ctx.newPage(); const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::ERR|503/.test(m.text())) errors.push(m.text()); });
-  await page.clock.install({ time: new Date(NOW) });
+  await page.clock.install({ time: new Date(at) });
   await serve(ctx, opts);
   await page.goto(ORIGIN + '/'); await page.locator('#nxSplash').waitFor({ state: 'detached', timeout: 8000 }); await page.waitForTimeout(400);
   return { ctx, page, errors };
@@ -206,5 +206,73 @@ test('a dump the Porch routes into a room asks once for all of its steps', async
   await page.locator('.nx-toast-btn', { hasText: 'Put them on today' }).click(); await page.waitForTimeout(400);
   const ev = await todayEvents(page);
   expect(ev.filter((e: any) => /receipts|Print the return/.test(e.name) && !e.anytime && e.taskId).length).toBe(2);
+  expect(errors).toEqual([]); await ctx.close();
+});
+
+// Pick it up later: a step goes to another day (Monday from a Friday) with a note, and the person can steer it in their own words
+const FRI = '2026-06-12T17:00:00', WED = NOW;
+const laterRows = (page: Page, id: string) => page.evaluate((id) => { const out: any[] = []; Object.keys(events).forEach(k => (events[k] || []).forEach((e: any) => { if (e.taskId === id) out.push({ day: k, start: e.start, anytime: !!e.anytime, walkIn: e.walkIn || null }); })); return out; }, id);
+
+test('Friday: "Pick it up later" offers Monday, takes a note, and the step stays out of today', async ({ browser }) => {
+  const { ctx, page, errors } = await start(browser, {}, undefined, FRI);
+  await withRoom(page);
+  await page.evaluate("openRoom('rT')"); await page.waitForTimeout(300);
+  await page.getByRole('button', { name: 'Pick it up later' }).first().click();
+  await expect(page.locator('#laterWhen')).toHaveText('Monday, 9am.');
+  await page.fill('#laterNote', 'Halfway through the second page');
+  await page.locator('#laterGo').click();
+  await expect(page.locator('#laterSheet')).toHaveCount(0);
+  const id = await page.evaluate(() => rooms.find(r => r.id === 'rT').loops[0].id);
+  const rows = await laterRows(page, id);
+  expect(rows).toEqual([{ day: '2026-06-15', start: 9, anytime: false, walkIn: 'Halfway through the second page' }]);
+  expect(await todayEvents(page)).toEqual([]);
+  const log = await page.evaluate(() => rooms.find(r => r.id === 'rT').log.map((l: any) => l.text).join(' | '));
+  expect(log).toContain('Picking up "Find the form" Monday, 9am.'); expect(log).toContain('Halfway through the second page');
+  await expect(page.locator('.nx-onday')).toContainText('Monday, 9am');
+  expect(errors).toEqual([]); await ctx.close();
+});
+
+test('another day: tomorrow is the offer, and "Thursday afternoon" steers it; "Never mind" changes nothing', async ({ browser }) => {
+  const { ctx, page, errors } = await start(browser, {}, undefined, WED);
+  await withRoom(page);
+  await page.evaluate("openRoom('rT')"); await page.waitForTimeout(300);
+  await page.getByRole('button', { name: 'Pick it up later' }).first().click();
+  await expect(page.locator('#laterWhen')).toHaveText('Tomorrow, 9am.');
+  await page.fill('#laterSay', 'Thursday afternoon'); // June 10 is a Wednesday, so Thursday is tomorrow
+  await expect(page.locator('#laterWhen')).toHaveText('Tomorrow, 1pm.');
+  await page.fill('#laterSay', 'next monday at 3pm');
+  await expect(page.locator('#laterWhen')).toHaveText('Monday, 3pm.');
+  const before = await page.evaluate(() => JSON.stringify(events));
+  await page.getByRole('button', { name: 'Never mind' }).click();
+  await expect(page.locator('#laterSheet')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.stringify(events))).toBe(before);
+  expect(errors).toEqual([]); await ctx.close();
+});
+
+test('the "Want this on your day?" ask has Pick it up later, and a later step is never asked again', async ({ browser }) => {
+  const { ctx, page, errors } = await start(browser, {}, undefined, FRI);
+  await withRoom(page);
+  await page.evaluate(() => { const r = rooms.find(x => x.id === 'rT'); const l = newLoop('Call the bank'); r.loops.push(l); save(); (window as any).askOnDay([[r, l]]); });
+  await expect(page.locator('.nx-toast')).toContainText('Want this on your day?');
+  await page.locator('.nx-toast-btn', { hasText: 'Pick it up later' }).click();
+  await expect(page.locator('#laterWhen')).toHaveText('Monday, 9am.');
+  await page.locator('#laterGo').click();
+  const rows = await laterRows(page, await page.evaluate(() => rooms.find(r => r.id === 'rT').loops.find((l: any) => l.text === 'Call the bank').id));
+  expect(rows.length).toBe(1); expect(rows[0].day).toBe('2026-06-15');
+  expect(await page.evaluate(() => rooms.find(r => r.id === 'rT').loops.find((l: any) => l.text === 'Call the bank').dayAsk)).toBe(1);
+  expect(errors).toEqual([]); await ctx.close();
+});
+
+test('Close the day: a leftover block moves to Monday, not copied, with its note', async ({ browser }) => {
+  const { ctx, page, errors } = await start(browser, {}, undefined, FRI);
+  await page.evaluate(() => { events[dkey(today)] = [{ name: 'Send the invoice', kind: 'block', start: 15, end: 15.5, createdAt: 1 }]; save(); });
+  await page.evaluate("go('notes')"); await page.waitForTimeout(300);
+  await page.getByRole('button', { name: 'Pick it up later' }).click();
+  await expect(page.locator('#laterWhen')).toHaveText('Monday, 9am.');
+  await page.fill('#laterNote', 'Amount is in the email');
+  await page.locator('#laterGo').click();
+  expect(await page.evaluate(() => (events[dkey(today)] || []).length)).toBe(0);
+  const mon = await page.evaluate(() => (events['2026-06-15'] || []).map((e: any) => ({ name: e.name, start: e.start, walkIn: e.walkIn })));
+  expect(mon).toEqual([{ name: 'Send the invoice', start: 9, walkIn: 'Amount is in the email' }]);
   expect(errors).toEqual([]); await ctx.close();
 });
