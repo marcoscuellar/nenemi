@@ -558,8 +558,9 @@ test('Planner cues: walk-in, intention, pace', async ({ context, page }, info) =
   expect(await page.evaluate('profile.pace')).toBe('easy');
   // a pace said out loud holds for that day and goes to the planner
   await page.evaluate("planDay('deep work day, finish the slides')");
-  await expect.poll(() => plans.length).toBe(1);
-  expect(plans[0].pace).toBe('deep');
+  // the Porch dump already asked the planner once (its day items get real times); the spoken pace is the second call
+  await expect.poll(() => plans.length).toBe(2);
+  expect(plans[1].pace).toBe('deep');
   // done rows drop the cue; clearing the day drops the intention
   await page.evaluate("dayList(today).find(e => e.name === 'Finish the report').done = true; renderCal();");
   await expect(page.locator('.nx-walkin').filter({ visible: true })).toHaveCount(0);
